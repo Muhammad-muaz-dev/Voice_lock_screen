@@ -1,0 +1,87 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/app_bg"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_lg">
+
+        <TextView
+            android:id="@+id/timeTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_max"
+            android:gravity="center"
+            android:fontFamily="@font/sora_bold"
+            android:textSize="20sp"
+            android:textColor="@color/textPrimary"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <com.futurecode.voicelockscreen.ui.custom.TimeDialView
+            android:id="@+id/timeDial"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/spacing_xxl"
+            android:importantForAccessibility="no"
+            app:layout_constraintWidth_max="320dp"
+            app:layout_constraintDimensionRatio="H,1:1"
+            app:layout_constraintTop_toBottomOf="@id/timeTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Short, context-aware hint; also shows validation feedback. -->
+        <TextView
+            android:id="@+id/timeHint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:gravity="center"
+            android:textColor="@color/textSecondary"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/time_lock_hint_setup"
+            app:layout_constraintTop_toBottomOf="@id/timeDial"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Digital readout chip, updated live from TimeDialView.onTimeChanged. -->
+        <TextView
+            android:id="@+id/timeReadout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_xxl"
+            android:background="@drawable/bg_time_chip"
+            android:fontFamily="@font/sora_bold"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="152dp"
+            android:paddingHorizontal="@dimen/spacing_xxl"
+            android:paddingVertical="@dimen/spacing_md"
+            android:textColor="@color/primary"
+            android:textSize="34sp"
+            android:accessibilityLiveRegion="polite"
+            app:layout_constraintTop_toBottomOf="@id/timeHint"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <ImageView
+            android:id="@+id/timeBack"
+            android:layout_width="@dimen/spacing_max"
+            android:layout_height="@dimen/spacing_max"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="@dimen/spacing_md"
+            android:src="@drawable/ic_arrow_back_line"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

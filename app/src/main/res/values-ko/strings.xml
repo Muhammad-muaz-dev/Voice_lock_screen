@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">환경설정</string>
     <string name="settings_section_support">지원 및 개인정보 보호</string>
     <string name="lock_quote_passion">하는 일을 사랑하면 나머지는 저절로 따라옵니다.</string>
+    <string name="time_lock_hint_setup">바늘을 맞추고 가운데를 눌러 저장</string>
+    <string name="time_lock_hint_unlock">시간을 맞추고 가운데를 누르세요</string>
 </resources>

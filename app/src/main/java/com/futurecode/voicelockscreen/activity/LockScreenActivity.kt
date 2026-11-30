@@ -31,7 +31,11 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.lifecycleScope
+import com.futurecode.voicelockscreen.ui.afterlogin.bindTimeUnlock
 import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ui.afterlogin.VoiceOfflineDialog
+import com.futurecode.voicelockscreen.utils.CameraSpeech
 import com.futurecode.voicelockscreen.databinding.ViewLockScreenBinding
 import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecurePatternStore
@@ -59,6 +63,9 @@ class LockScreenActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         configureLockWindow()
         super.onCreate(savedInstanceState)
+        supportFragmentManager.setFragmentResultListener(VoiceOfflineDialog.RESULT, this) { _, _ ->
+            startVoiceUnlock()
+        }
         getSystemService(NotificationManager::class.java)
             .cancel(LockService.LOCK_ALERT_NOTIFICATION_ID)
         binding = ViewLockScreenBinding.inflate(layoutInflater)
@@ -112,9 +119,25 @@ class LockScreenActivity : BaseActivity() {
             didStartVoiceForCurrentResume = true
             val fingerprint = intent.getBooleanExtra(EXTRA_FINGERPRINT, false)
             intent.removeExtra(EXTRA_FINGERPRINT)
+            val initialMethod = intent.getStringExtra(EXTRA_INITIAL_METHOD)
+            intent.removeExtra(EXTRA_INITIAL_METHOD)
             val startUnlock = Runnable {
                 if (!didStartVoiceForCurrentResume || isFinishing || isDestroyed) return@Runnable
-                if (fingerprint) startFingerprintUnlock() else startVoiceUnlock()
+                when (initialMethod) {
+                    LockMethod.TIME.name -> showTimeUnlock()
+                    LockMethod.PIN.name -> {
+                        selectedMethod = LockMethod.PIN
+                        LockScreenUi.select(binding, selectedMethod)
+                        showPinUnlockDialog()
+                    }
+                    LockMethod.PATTERN.name -> {
+                        selectedMethod = LockMethod.PATTERN
+                        LockScreenUi.select(binding, selectedMethod)
+                        showPatternUnlockDialog()
+                    }
+                    else -> if (fingerprint) startFingerprintUnlock()
+                    else startVoiceUnlock(showOfflineDialog = initialMethod == LockMethod.VOICE.name)
+                }
             }
             val handoff = IntentCompat.getParcelableExtra(intent, EXTRA_FIRST_FRAME_RECEIVER, ResultReceiver::class.java)
             intent.removeExtra(EXTRA_FIRST_FRAME_RECEIVER)
@@ -193,6 +216,7 @@ class LockScreenActivity : BaseActivity() {
 
     private fun openSelectedUnlockMethod() {
         when (selectedMethod) {
+            LockMethod.TIME -> showTimeUnlock()
             LockMethod.PIN -> showPinUnlockDialog()
             LockMethod.PATTERN -> showPatternUnlockDialog()
             LockMethod.VOICE -> startVoiceUnlock()
@@ -200,7 +224,13 @@ class LockScreenActivity : BaseActivity() {
         }
     }
 
-    private fun startVoiceUnlock() {
+    private fun startVoiceUnlock(showOfflineDialog: Boolean = true) {
+        if (showOfflineDialog) {
+            if (!VoiceOfflineDialog.check(this, supportFragmentManager)) return
+        } else if (!CameraSpeech.hasInternet(this)) {
+            binding.tvSpeakHint.setText(R.string.voice_offline_title)
+            return
+        }
         if (!SecureVoiceStore.hasPhrase(this)) {
             binding.tvSpeakHint.text = getString(R.string.save_voice_first)
             return
@@ -275,6 +305,14 @@ class LockScreenActivity : BaseActivity() {
         patternView.onPatternComplete = patternComplete@{ sequence ->
             if (isUnlocking) return@patternComplete
             viewModel.verifyPattern(applicationContext, sequence)
+        }
+    }
+
+    private fun showTimeUnlock() {
+        bindTimeUnlock(showFallbackOverlay(R.layout.view_time_lock), lifecycleScope, showBack = false, onFailure = {
+            viewModel.recordIntruderFailure(this, "time")
+        }) {
+            unlockAndClose(removeFallback = true)
         }
     }
 
@@ -373,6 +411,7 @@ class LockScreenActivity : BaseActivity() {
                 }
 
                 override fun onAuthenticationFailed() {
+                    viewModel.recordIntruderFailure(this@LockScreenActivity, "fingerprint")
                     binding.tvSpeakHint.text = getString(R.string.fingerprint_failed)
                     Toast.makeText(this@LockScreenActivity, R.string.fingerprint_failed, Toast.LENGTH_SHORT).show()
                 }
@@ -415,16 +454,19 @@ class LockScreenActivity : BaseActivity() {
     companion object {
         private const val TAG = "LockScreenActivity"
         private const val EXTRA_FINGERPRINT = "lock_fingerprint_requested"
+        private const val EXTRA_INITIAL_METHOD = "lock_initial_method"
         private const val EXTRA_FIRST_FRAME_RECEIVER = "lock_first_frame_receiver"
         private const val BIOMETRIC_AUTHENTICATORS = BiometricManager.Authenticators.BIOMETRIC_WEAK
 
         fun newIntent(
             context: Context,
             fingerprint: Boolean = false,
-            firstFrameReceiver: ResultReceiver? = null
+            firstFrameReceiver: ResultReceiver? = null,
+            initialMethod: LockMethod? = null
         ): Intent {
             return Intent(context, LockScreenActivity::class.java).apply {
                 putExtra(EXTRA_FINGERPRINT, fingerprint)
+                initialMethod?.let { putExtra(EXTRA_INITIAL_METHOD, it.name) }
                 firstFrameReceiver?.let { putExtra(EXTRA_FIRST_FRAME_RECEIVER, it) }
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)

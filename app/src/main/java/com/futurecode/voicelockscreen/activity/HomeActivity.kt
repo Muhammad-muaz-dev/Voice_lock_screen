@@ -18,7 +18,6 @@ import androidx.navigation.fragment.NavHostFragment
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.databinding.ActivityHomeBinding
 import com.futurecode.voicelockscreen.security.AppLockState
-import com.futurecode.voicelockscreen.utils.setLightStatusBarWithDarkIcons
 
 class HomeActivity : BaseActivity() { // Assumed mapping, adjust if you inherit directly from AppCompatActivity
 
@@ -35,9 +34,7 @@ class HomeActivity : BaseActivity() { // Assumed mapping, adjust if you inherit 
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val darkBackgroundColor = android.graphics.Color.parseColor("#0B1020")
-        val lightBackgroundColor = getColor(R.color.bg)
-        window.setLightStatusBarWithDarkIcons(lightBackgroundColor)
+        configureBrandedSystemBars()
 
         // FIXED: Ab runtime binding safely initialized frame reference se fragment container fetch karega
         val navHostFragment = supportFragmentManager
@@ -51,30 +48,27 @@ class HomeActivity : BaseActivity() { // Assumed mapping, adjust if you inherit 
         val defaultLightNavigationBars = WindowCompat.getInsetsController(window, window.decorView)
             .isAppearanceLightNavigationBars
         val defaultNavigationContrast = Build.VERSION.SDK_INT >= 29 && window.isNavigationBarContrastEnforced
-        var wasThemePreview = false
+        var wasEdgeToEdge = false
         var previousDestinationId: Int? = null
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val switchingTabs = previousDestinationId?.let(mainTabs::contains) == true &&
                 destination.id in mainTabs
             previousDestinationId = destination.id
+            val home = destination.id == R.id.homeFragment
             val themePreview = destination.id == R.id.themePreviewFragment
+            val edgeToEdge = home || themePreview
             val darkPreview = destination.id == R.id.screenPreviewFragment ||
                 destination.id == R.id.customThemeFragment
             val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-            if (themePreview != wasThemePreview) {
-                WindowCompat.setDecorFitsSystemWindows(window, !themePreview)
-                window.navigationBarColor = if (themePreview) android.graphics.Color.TRANSPARENT else defaultNavigationBarColor
-                insetsController.isAppearanceLightNavigationBars = !themePreview && defaultLightNavigationBars
+            if (edgeToEdge != wasEdgeToEdge) {
+                window.navigationBarColor = if (edgeToEdge) android.graphics.Color.TRANSPARENT else defaultNavigationBarColor
                 if (Build.VERSION.SDK_INT >= 29) {
-                    window.isNavigationBarContrastEnforced = !themePreview && defaultNavigationContrast
+                    window.isNavigationBarContrastEnforced = !edgeToEdge && defaultNavigationContrast
                 }
-                wasThemePreview = themePreview
+                wasEdgeToEdge = edgeToEdge
             }
-            window.statusBarColor = when {
-                themePreview -> android.graphics.Color.TRANSPARENT
-                darkPreview -> darkBackgroundColor
-                else -> lightBackgroundColor
-            }
+            insetsController.isAppearanceLightNavigationBars = home || (!themePreview && defaultLightNavigationBars)
+            window.statusBarColor = android.graphics.Color.TRANSPARENT
             insetsController.isAppearanceLightStatusBars = !darkPreview && !themePreview
             // Full-screen previews draw edge to edge; every other screen keeps the inset padding.
             FullBleed.set(this, darkPreview || themePreview || destination.id in mainTabs)
@@ -125,7 +119,7 @@ class HomeActivity : BaseActivity() { // Assumed mapping, adjust if you inherit 
 
     private fun updateSharedBanner() {
         val destinationId = navController.currentDestination?.id ?: return
-        val eligible = destinationId in mainTabs && AdsConfig.homeBanner
+        val eligible = destinationId in mainTabs && destinationId != R.id.homeFragment && AdsConfig.homeBanner
         val visible = eligible && bannerLoaded
         if (binding.sharedBannerSlot.isVisible != visible) {
             binding.sharedBannerSlot.isVisible = visible

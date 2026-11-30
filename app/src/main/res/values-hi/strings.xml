@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">प्राथमिकताएँ</string>
     <string name="settings_section_support">सहायता और निजता</string>
     <string name="lock_quote_passion">जो करते हो, उससे प्यार करो। बाकी सब अपने आप होगा।</string>
+    <string name="time_lock_hint_setup">सुइयाँ सेट करें, सेव के लिए बीच दबाएँ</string>
+    <string name="time_lock_hint_unlock">अपना समय सेट करें, बीच दबाएँ</string>
 </resources>

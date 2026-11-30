@@ -1,47 +1,43 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
+import android.content.pm.PackageManager
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.Manifest
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
-import android.content.pm.PackageManager
-import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.animation.DecelerateInterpolator
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.doOnLayout
+import androidx.core.view.updatePadding
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.core.view.isVisible
-import androidx.recyclerview.widget.RecyclerView
-import com.futurecode.voicelockscreen.adapter.HomeWallpaperAdapter
-import com.futurecode.voicelockscreen.api.wallpaper.WallpaperRepository
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.launch
 import androidx.navigation.fragment.findNavController
-import com.futurecode.voicelockscreen.R
-import com.futurecode.voicelockscreen.ads.AdPlacement
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.FragmentHomeBinding
+import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ui.intruder.IntruderSettings
 import com.futurecode.voicelockscreen.security.SecureVoiceStore
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.utils.DarkDialogs
 import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
-import com.futurecode.voicelockscreen.utils.bindBottomTabs
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
 
-    private var voicePulse: AnimatorSet? = null
-    private var homeThemesJob: Job? = null
+    private var voiceRippleAnimator: AnimatorSet? = null
 
     private val notificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -55,18 +51,19 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         setupNotificationResultListener()
         setupBackNavigation()
         setupHeaderActions()
-        updateVoiceAnimationColor()
-        setupVoiceCardActions()
+        setupHomeInsets()
+        setupHeadlineGradient()
+        setupVoiceOrbAction()
+        childFragmentManager.setFragmentResultListener(VoiceOfflineDialog.RESULT, viewLifecycleOwner) { _, _ ->
+            onVoiceOrbTapped()
+        }
         setupFeatureActions()
-        setupHomeThemes()
-        AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.homeNativeAdContainer)
-        bindBottomTabs(binding.bottomNav, 0)
-        setupSwitchActions()
     }
 
     override fun onResume() {
         super.onResume()
-        updateVoiceLockSwitches()
+        startVoiceRipples()
+        renderVoiceLockState()
 
         binding.root.post {
             if (bindingOrNull == null) return@post
@@ -76,34 +73,64 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         }
     }
 
-    private fun updateVoiceAnimationColor() {
-        val color = ContextCompat.getColor(requireContext(), R.color.primary)
-        val glowColor = ColorUtils.setAlphaComponent(color, 0x33)
-        val section = binding.voiceSection
+    override fun onPause() {
+        voiceRippleAnimator?.cancel()
+        voiceRippleAnimator = null
+        voiceRipples().forEach { it.alpha = 0f }
+        super.onPause()
+    }
 
-        fun tintShape(view: View, fillColor: Int, strokeWidthDp: Float = 0f) {
-            val shape = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(fillColor)
-            }
-            if (strokeWidthDp > 0f) {
-                shape.setStroke(
-                    (strokeWidthDp * resources.displayMetrics.density).toInt(),
-                    color
-                )
-            }
-            view.background = shape
+    private fun voiceRipples() = listOf(binding.voiceRipple1, binding.voiceRipple2, binding.voiceRipple3)
+
+    private fun startVoiceRipples() {
+        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) return
+        val cycleDuration = 2400L
+        val ripples = voiceRipples()
+        voiceRippleAnimator = AnimatorSet().apply {
+            playTogether(ripples.mapIndexed { index, ripple ->
+                ObjectAnimator.ofPropertyValuesHolder(
+                    ripple,
+                    PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.5f),
+                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 1.5f),
+                    PropertyValuesHolder.ofFloat(View.ALPHA, 0.8f, 0f)
+                ).apply {
+                    duration = cycleDuration
+                    startDelay = index * cycleDuration / ripples.size
+                    interpolator = DecelerateInterpolator()
+                    repeatCount = ValueAnimator.INFINITE
+                }
+            })
+            start()
         }
+    }
 
-        tintShape(section.voiceMic, color)
-        tintShape(section.voiceRingInner, glowColor)
-        tintShape(section.voiceRingOuter, ColorUtils.setAlphaComponent(color, 0x14))
-        (section.voiceRingOuter.background as GradientDrawable).setStroke(
-            resources.displayMetrics.density.toInt(),
-            glowColor
-        )
-        listOf(section.voicePulse, section.voicePulse2, section.voicePulse3).forEach {
-            tintShape(it, glowColor, 1.5f)
+
+    private fun setupHomeInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.homeScroll) { scroll, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            scroll.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(binding.homeScroll)
+    }
+
+    private fun setupHeadlineGradient() {
+        val headline = binding.voiceHeadline
+        headline.doOnLayout {
+            val textLayout = headline.layout ?: return@doOnLayout
+            val left = (0 until textLayout.lineCount).minOf { textLayout.getLineLeft(it) }
+            val right = (0 until textLayout.lineCount).maxOf { textLayout.getLineRight(it) }
+            val context = headline.context
+            val ink = context.getColor(R.color.home_ink)
+            headline.paint.shader = LinearGradient(
+                left, 0f, right, 0f,
+                intArrayOf(ink, ink, context.getColor(R.color.home_title_start), context.getColor(R.color.home_title_end)),
+                floatArrayOf(0f, 0.32f, 0.35f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            headline.invalidate()
         }
     }
 
@@ -143,14 +170,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         bindNavigation(binding.ivPremium, R.id.action_homeFragment_to_premiumFragment)
     }
 
-    private fun setupVoiceCardActions() {
-        // The toggle (and the mic orb) turn unlock-by-voice on and off.
-        val toggle = View.OnClickListener {
-            handleUnlockSwitchChanged(!VoiceLockSwitchStore.isUnlockEffective(requireContext()))
-        }
-        binding.voiceSection.switchVoice.setOnClickListener(toggle)
-        binding.voiceSection.voiceMic.setOnClickListener(toggle)
+    private fun setupVoiceOrbAction() {
+        binding.voiceOrb.setOnClickListener { onVoiceOrbTapped() }
     }
+
+    private fun onVoiceOrbTapped() {
+        val enable = !VoiceLockSwitchStore.isUnlockEffective(requireContext())
+        if (enable && !VoiceOfflineDialog.check(requireContext(), childFragmentManager)) return
+        handleUnlockSwitchChanged(enable)
+    }
+
 
     private fun setupFeatureActions() {
         bindNavigation(binding.cardCamera, R.id.action_homeFragment_to_cameraVoiceFragment)
@@ -161,11 +190,23 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                 R.id.action_homeFragment_to_pinLockFragment
             )
         }
-        binding.patternLock.setOnClickListener {
+        val openPattern = {
             openFeatureWithPermission(
                 PermissionFragment.TARGET_PATTERN,
                 R.id.action_homeFragment_to_patternLockFragment
             )
+        }
+        binding.pinLock.setOnLongClickListener {
+            openPattern()
+            true
+        }
+        ViewCompat.replaceAccessibilityAction(
+            binding.pinLock,
+            AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
+            getString(R.string.pattern_lock)
+        ) { _, _ ->
+            openPattern()
+            true
         }
         binding.fingerLock.setOnClickListener {
             openFeatureWithPermission(
@@ -174,66 +215,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             )
         }
 
-       // bindNavigation(binding.btnSeeAllThemes, R.id.action_homeFragment_to_seeAllthemesFragment)
-    }
-
-    private fun setupHomeThemes() {
-        val adapter = HomeWallpaperAdapter(
-            onWallpaperClick = { wallpaper ->
-                findNavController().navigate(
-                    R.id.themePreviewFragment,
-                    ThemePreviewFragment.wallpaperArgs(wallpaper)
-                )
-            },
-            onRetryThemes = { /*loadHomeThemes(forceRefresh = true)*/ }
-        ).apply {
-            stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT
-        }
-      //  binding.rvHomeThemes.adapter = adapter
-       // loadHomeThemes()
-    }
-
-/*
-    private fun loadHomeThemes(forceRefresh: Boolean = false) {
-        if (homeThemesJob?.isActive == true) return
-        val adapter = binding.rvHomeThemes.adapter as HomeWallpaperAdapter
-        adapter.submitList(List(HOME_THEME_PLACEHOLDERS) { HomeWallpaperAdapter.Tile.Loading })
-        binding.tvHomeThemesMessage.isVisible = false
-
-        homeThemesJob = viewLifecycleOwner.lifecycleScope.launch {
-            val result = runCatching {
-                val category = WallpaperRepository.categories(forceRefresh).firstOrNull()
-                    ?: return@runCatching emptyList()
-                WallpaperRepository.wallpapers(category.id, forceRefresh).items
-            }
-            currentCoroutineContext().ensureActive()
-
-            val tiles = result.fold(
-                onSuccess = { wallpapers -> wallpapers.map { HomeWallpaperAdapter.Tile.Preview(it) } },
-                onFailure = { List(HOME_THEME_PLACEHOLDERS) { HomeWallpaperAdapter.Tile.Retry } }
+        bindNavigation(binding.themesShortcut, R.id.action_homeFragment_to_themesFragment)
+        bindNavigation(binding.themesBanner, R.id.action_homeFragment_to_themesFragment)
+        binding.timeLock.setOnClickListener { openFeatureWithPermission(PermissionFragment.TARGET_TIME, R.id.timeLockFragment) }
+        binding.intruderSelfie.setOnClickListener {
+            val settings = IntruderSettings(requireContext())
+            findNavController().navigate(
+                if (settings.onboarded) R.id.intruderSelfieListFragment else R.id.intruderOnboardingFragment
             )
-            adapter.submitList(tiles) {
-                adapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.ALLOW
-            }
-            binding.tvHomeThemesMessage.isVisible = result.isSuccess && tiles.isEmpty()
         }
     }
-*/
 
-    override fun onDestroyView() {
-        homeThemesJob?.cancel()
-       // binding.rvHomeThemes.adapter = null
-        super.onDestroyView()
+    private fun showUnavailable(@StringRes feature: Int) {
+        Toast.makeText(
+            requireContext(),
+            getString(R.string.home_feature_unavailable, getString(feature)),
+            Toast.LENGTH_SHORT
+        ).show()
     }
 
     private fun bindNavigation(view: View, @IdRes destination: Int) {
         view.setOnClickListener {
             findNavController().navigate(destination)
         }
-    }
-
-    private fun setupSwitchActions() {
-        updateVoiceLockSwitches()
     }
 
     private fun handleUnlockSwitchChanged(enabled: Boolean) {
@@ -244,81 +248,35 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             return
         }
         if (!enabled) {
-            LockService.stop(requireContext())
-            updateVoiceLockSwitches()
+            if (!com.futurecode.voicelockscreen.security.AppLockState.hasAnyLockEnabled(requireContext())) LockService.stop(requireContext())
+            renderVoiceLockState()
             return
         }
         if (!hasRequiredPermissions()) {
             openPermissionScreen(PermissionFragment.TARGET_HOME)
-            updateVoiceLockSwitches()
+            renderVoiceLockState()
             return
         }
 
         maybeAskNotifications()
         LockService.startIfNeeded(requireContext())
-        updateVoiceLockSwitches()
+        renderVoiceLockState()
     }
 
-    private fun updateVoiceLockSwitches() {
+    private fun renderVoiceLockState() {
         val context = requireContext()
-        renderVoiceCard(
-            hasPhrase = SecureVoiceStore.hasPhrase(context),
-            active = VoiceLockSwitchStore.isUnlockEffective(context)
+        val active = VoiceLockSwitchStore.isUnlockEffective(context)
+        binding.voiceStatus.isActivated = active
+        binding.voiceStatus.setText(if (active) R.string.home_voice_status_active else R.string.home_not_active)
+
+        val label = getString(
+            when {
+                active -> R.string.home_voice_turn_off
+                SecureVoiceStore.hasPhrase(context) -> R.string.home_voice_turn_on
+                else -> R.string.home_set_voice_lock
+            }
         )
-    }
-
-    private fun renderVoiceCard(hasPhrase: Boolean, active: Boolean) {
-        val status = when {
-            !hasPhrase -> R.string.home_voice_status_line_setup
-            active -> R.string.home_voice_status_line_on
-            else -> R.string.home_voice_status_line_off
-        }
-        binding.voiceSection.switchVoice.isChecked = active
-        binding.voiceSection.tvVoiceSubtitle.setText(status)
-        binding.voiceSection.voiceMic.alpha = 1f
-        binding.voiceSection.voiceMic.contentDescription = getString(R.string.home_voice_accessibility_status, getString(R.string.home_voice_title), getString(status))
-        startVoiceWaves()
-    }
-
-    /**
-     * Waves around the mic: three rings keep expanding out of the orb and fading, staggered so a
-     * new one starts every third of a cycle. Runs while Home is visible.
-     */
-    private fun startVoiceWaves() {
-        if (voicePulse != null) return
-        val waves = listOf(binding.voiceSection.voicePulse, binding.voiceSection.voicePulse2, binding.voiceSection.voicePulse3)
-        voicePulse = AnimatorSet().apply {
-            playTogether(waves.flatMapIndexed { index, wave ->
-                val delay = index * WAVE_DURATION_MS / waves.size
-                listOf(
-                    pulseAnimator(wave, View.SCALE_X, 1f, WAVE_SCALE, delay),
-                    pulseAnimator(wave, View.SCALE_Y, 1f, WAVE_SCALE, delay),
-                    pulseAnimator(wave, View.ALPHA, WAVE_START_ALPHA, 0f, delay)
-                )
-            })
-            start()
-        }
-    }
-
-    private fun pulseAnimator(
-        target: View,
-        property: android.util.Property<View, Float>,
-        from: Float,
-        to: Float,
-        delay: Long
-    ) = ObjectAnimator.ofFloat(target, property, from, to).apply {
-        duration = WAVE_DURATION_MS
-        startDelay = delay
-        repeatCount = ValueAnimator.INFINITE
-        interpolator = DecelerateInterpolator()
-    }
-
-    private fun stopVoiceWaves() {
-        voicePulse?.cancel()
-        voicePulse = null
-        bindingOrNull?.let { b ->
-            listOf(b.voiceSection.voicePulse, b.voiceSection.voicePulse2, b.voiceSection.voicePulse3).forEach { it.alpha = 0f }
-        }
+        binding.voiceOrb.contentDescription = label
     }
 
     private fun openFeatureWithPermission(target: String, @IdRes destination: Int) {
@@ -357,15 +315,4 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         NotificationPermissionDialog().show(parentFragmentManager, NotificationPermissionDialog.TAG)
     }
 
-    override fun onPause() {
-        stopVoiceWaves()
-        super.onPause()
-    }
-
-    private companion object {
-        const val HOME_THEME_PLACEHOLDERS = 4
-        const val WAVE_SCALE = 1.75f
-        const val WAVE_START_ALPHA = 0.8f
-        const val WAVE_DURATION_MS = 2400L
-    }
 }

@@ -381,13 +381,9 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
     private fun restoreSystemBars() {
         val activity = activity ?: return
         val window = activity.window
-        window.statusBarColor = if (previousStatusBarColor == Color.TRANSPARENT) {
-            ContextCompat.getColor(activity, R.color.bg)
-        } else {
-            previousStatusBarColor
-        }
+        window.statusBarColor = previousStatusBarColor
         if (previousNavigationBarColor != Color.TRANSPARENT) window.navigationBarColor = previousNavigationBarColor
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         FullBleed.set(activity, false)
         val controller = WindowCompat.getInsetsController(window, window.decorView)
         controller.isAppearanceLightStatusBars = previousLightStatusBar

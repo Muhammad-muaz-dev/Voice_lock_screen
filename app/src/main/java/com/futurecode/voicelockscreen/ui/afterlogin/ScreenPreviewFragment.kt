@@ -3,6 +3,7 @@ package com.futurecode.voicelockscreen.ui.afterlogin
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
 import android.speech.RecognitionListener
 import android.speech.SpeechRecognizer
 import android.view.Gravity
@@ -22,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.fragment.findNavController
 import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ui.intruder.IntruderSession
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.ViewLockScreenBinding
 import com.futurecode.voicelockscreen.security.AppLockState
@@ -37,6 +39,7 @@ import com.futurecode.voicelockscreen.ui.custom.PatternLockView
 import com.futurecode.voicelockscreen.utils.CredentialUnlockUi
 import com.futurecode.voicelockscreen.utils.getTimeBasedGreetingRes
 class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreenBinding::inflate) {
+    private val intruderSession = IntruderSession()
 
     //tvGreeting
     private var selectedMethod = LockMethod.VOICE
@@ -48,6 +51,9 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        childFragmentManager.setFragmentResultListener(VoiceOfflineDialog.RESULT, viewLifecycleOwner) { _, _ ->
+            startVoiceUnlock()
+        }
         enterPreviewMode()
         ThemeWallpaperStore.applyTo(binding.imgWallpaper, requireContext())
         LockScreenUi.bind(binding, onHelp = {
@@ -98,7 +104,7 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
             isAppearanceLightStatusBars = previousLightStatusBars
             show(WindowInsetsCompat.Type.statusBars())
         }
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = previousStatusBarColor
         window.navigationBarColor = previousNavigationBarColor
     }
@@ -106,6 +112,7 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
 
     private fun openSelectedUnlockMethod() {
         when (selectedMethod) {
+            LockMethod.TIME -> showTimeUnlock()
             LockMethod.PIN -> showPinUnlockDialog()
             LockMethod.PATTERN -> showPatternUnlockDialog()
             LockMethod.VOICE -> startVoiceUnlock()
@@ -143,6 +150,7 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
                 }
 
                 override fun onAuthenticationFailed() {
+                    intruderSession.recordFailure(requireContext(), viewLifecycleOwner.lifecycleScope, "fingerprint")
                     binding.tvSpeakHint.text = getString(R.string.fingerprint_failed)
                     Toast.makeText(requireContext(), R.string.fingerprint_failed, Toast.LENGTH_SHORT).show()
                 }
@@ -169,11 +177,13 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
             return
         }
         CredentialUnlockUi.bindPin(showFallbackOverlay(R.layout.dialog_pin_unlock), SecurePinStore.getPinLength(requireContext())) { pin ->
+            val wasLockedOut = SecurePinStore.getLockoutRemainingTime(requireContext()) > 0L
             if (SecurePinStore.verifyPin(requireContext(), pin)) {
                 Toast.makeText(requireContext(), R.string.pin_unlocked, Toast.LENGTH_SHORT).show()
                 removeFallbackOverlay()
                 unlockAndClose()
             } else {
+                if (!wasLockedOut) intruderSession.recordFailure(requireContext(), viewLifecycleOwner.lifecycleScope, "pin")
                 Toast.makeText(requireContext(), R.string.pin_wrong, Toast.LENGTH_SHORT).show()
             }
         }
@@ -190,12 +200,14 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
         val status = dialogView.findViewById<TextView>(R.id.tvPatternStatus)
 
         patternView.onPatternComplete = { sequence ->
+            val wasLockedOut = SecurePatternStore.getLockoutRemainingTime(requireContext()) > 0L
             if (SecurePatternStore.verifyPattern(requireContext(), sequence)) {
                 binding.tvSpeakHint.text = getString(R.string.pattern_unlocked)
                 Toast.makeText(requireContext(), R.string.pattern_unlocked, Toast.LENGTH_SHORT).show()
                 removeFallbackOverlay()
                 unlockAndClose()
             } else {
+                if (!wasLockedOut) intruderSession.recordFailure(requireContext(), viewLifecycleOwner.lifecycleScope, "pattern")
                 status.text = getString(R.string.pattern_wrong)
                 binding.tvSpeakHint.text = getString(R.string.pattern_wrong)
                 Toast.makeText(requireContext(), R.string.pattern_wrong, Toast.LENGTH_SHORT).show()
@@ -203,6 +215,14 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
             }
         }
 
+    }
+
+    private fun showTimeUnlock() {
+        bindTimeUnlock(showFallbackOverlay(R.layout.view_time_lock), viewLifecycleOwner.lifecycleScope, showBack = false, onFailure = {
+            intruderSession.recordFailure(requireContext(), viewLifecycleOwner.lifecycleScope, "time")
+        }) {
+            unlockAndClose()
+        }
     }
 
     private fun showFallbackOverlay(layoutRes: Int): View {
@@ -269,6 +289,7 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
     }
 
     private fun startVoiceUnlock() {
+        if (!VoiceOfflineDialog.check(requireContext(), childFragmentManager)) return
         if (!SecureVoiceStore.hasPhrase(requireContext())) {
             Toast.makeText(requireContext(), R.string.save_voice_first, Toast.LENGTH_SHORT).show()
             return
@@ -312,6 +333,7 @@ class ScreenPreviewFragment : BaseFragment<ViewLockScreenBinding>(ViewLockScreen
                         Toast.makeText(requireContext(), R.string.voice_unlocked, Toast.LENGTH_SHORT).show()
                         unlockAndClose()
                     } else {
+                        if (spoken.isNotBlank()) intruderSession.recordFailure(requireContext(), viewLifecycleOwner.lifecycleScope, "voice")
                         showTryAgain()
                     }
                 }

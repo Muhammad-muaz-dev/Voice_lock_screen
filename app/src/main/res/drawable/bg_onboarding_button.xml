@@ -3,6 +3,7 @@
     <corners android:radius="26dp" />
     <gradient
         android:angle="135"
+        android:centerColor="@color/brand_gradient_center"
         android:endColor="@color/gradient_purple_end"
         android:startColor="@color/brand_purple" />
 </shape>

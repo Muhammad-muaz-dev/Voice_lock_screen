@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">Tercihler</string>
     <string name="settings_section_support">Destek ve gizlilik</string>
     <string name="lock_quote_passion">Yaptığın işi sev, gerisi gelir.</string>
+    <string name="time_lock_hint_setup">Kolları ayarla, kaydetmek için ortaya dokun</string>
+    <string name="time_lock_hint_unlock">Saatini ayarla, ortaya dokun</string>
 </resources>

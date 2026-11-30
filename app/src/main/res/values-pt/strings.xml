@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">Preferências</string>
     <string name="settings_section_support">Apoio e privacidade</string>
     <string name="lock_quote_passion">Ama o que fazes e o resto virá por acréscimo.</string>
+    <string name="time_lock_hint_setup">Ajuste os ponteiros, toque no centro</string>
+    <string name="time_lock_hint_unlock">Acerte a hora, toque no centro</string>
 </resources>

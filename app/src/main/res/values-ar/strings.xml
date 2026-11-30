@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">التفضيلات</string>
     <string name="settings_section_support">الدعم والخصوصية</string>
     <string name="lock_quote_passion">أحب ما تفعله، وسيتبع ذلك كل شيء.</string>
+    <string name="time_lock_hint_setup">اضبط العقارب، ثم اضغط المركز للحفظ</string>
+    <string name="time_lock_hint_unlock">اضبط وقتك، ثم اضغط المركز</string>
 </resources>

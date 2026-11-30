@@ -9,10 +9,12 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.databinding.ViewLockScreenBinding
+import com.futurecode.voicelockscreen.security.SecureTimeStore
 import java.text.SimpleDateFormat
 import java.util.Date
 
 enum class LockMethod(@StringRes val hint: Int) {
+    TIME(R.string.time_lock_unlock),
     PIN(R.string.pin_unlock),
     PATTERN(R.string.draw_pattern_to_unlock),
     VOICE(R.string.tap_microphone),
@@ -40,6 +42,7 @@ object LockScreenUi {
         binding.quoteCard.isVisible = show
         binding.tvGreeting.isVisible = show
 
+        binding.methodTime.isVisible = SecureTimeStore.hasPin(context)
         if (onUnlock != null) {
             binding.lockHelp.setOnClickListener {
                 if (onHelp != null) onHelp()
@@ -48,7 +51,8 @@ object LockScreenUi {
             listOf(
                 binding.methodPin to LockMethod.PIN,
                 binding.methodPattern to LockMethod.PATTERN,
-                binding.methodFingerprint to LockMethod.FINGERPRINT
+                binding.methodFingerprint to LockMethod.FINGERPRINT,
+                binding.methodTime to LockMethod.TIME
             ).forEach { (button, method) ->
                 button.isClickable = true
                 button.isFocusable = true
@@ -71,12 +75,13 @@ object LockScreenUi {
             ViewCompat.requestApplyInsets(binding.root)
         } else {
             // Wallpaper previews are visual only. Keep the controls visible and the viewport scrollable.
-            listOf(binding.lockHelp, binding.methodPin, binding.methodPattern, binding.methodFingerprint, binding.micRings)
+            listOf(binding.lockHelp, binding.methodPin, binding.methodPattern, binding.methodFingerprint, binding.methodTime, binding.micRings)
                 .forEach { it.isClickable = false; it.isFocusable = false }
         }
     }
 
     fun select(binding: ViewLockScreenBinding, method: LockMethod) {
+        binding.methodTime.isSelected = method == LockMethod.TIME
         binding.methodPin.isSelected = method == LockMethod.PIN
         binding.methodPattern.isSelected = method == LockMethod.PATTERN
         binding.methodFingerprint.isSelected = method == LockMethod.FINGERPRINT

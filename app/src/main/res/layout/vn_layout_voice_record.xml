@@ -1,71 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:background="@color/bg" android:layout_width="match_parent" android:layout_height="match_parent"
- 
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/vn_dp_8">
-        <androidx.appcompat.widget.AppCompatImageView android:id="@+id/ivBack" android:layout_width="@dimen/vn_dp_36" android:layout_height="@dimen/vn_dp_36" android:src="@drawable/vn_ic_back" android:layout_marginStart="@dimen/vn_dp_8" />
-        <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Headline_XSM_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvTitle" android:textSize="20sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vn_text_voice_setup" android:includeFontPadding="false" android:layout_marginStart="@dimen/vn_dp_4" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="@dimen/spacing_lg">
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvCreateYourVoicePassword" android:textSize="20sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/vn_dp_16" android:text="@string/vn_text_create_your_voice_password" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tvCreateYourVoicePasswordDesc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_24" android:layout_marginTop="@dimen/vn_dp_4" android:layout_marginRight="@dimen/vn_dp_24" android:text="@string/vn_text_create_your_voice_password_desc" android:layout_marginHorizontal="@dimen/vn_dp_24" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePassword" />
+    <Space android:id="@+id/gap13" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginTop="@dimen/vn_dp_10" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePasswordDesc" />
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Regular" android:textColor="@color/vn_neutral01" android:textColorHint="@color/vn_neutral05" android:id="@+id/tvRecorded" android:background="@drawable/vn_bg_radius_16_neutral10" android:layout_width="0dp" android:layout_height="150dp" android:layout_marginLeft="@dimen/vn_dp_16" android:layout_marginTop="@dimen/vn_dp_10" android:layout_marginRight="@dimen/vn_dp_16" android:hint="@string/vn_text_recorded_text_will_appear_here" android:layout_marginHorizontal="@dimen/vn_dp_16" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/gap13" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/llChooseLanguage" android:background="@drawable/vn_bg_radius_1000_stroke_primary01" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_16" android:layout_marginRight="@dimen/vn_dp_16" android:layout_marginBottom="@dimen/vn_dp_8" android:layout_marginHorizontal="@dimen/vn_dp_16" app:layout_constraintBottom_toTopOf="@+id/tvExplainLanguage" app:layout_constraintEnd_toEndOf="@+id/tvRecorded" app:layout_constraintStart_toStartOf="@+id/tvRecorded">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="@dimen/vn_dp_24" android:layout_height="@dimen/vn_dp_24" android:src="@drawable/vn_ic_mic_language" android:layout_marginEnd="@dimen/vn_dp_2" />
+        <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_MD_Medium" android:textColor="@color/vn_neutral01" android:gravity="center" android:id="@+id/tvSpeechLanguage" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="@dimen/vn_dp_20" android:layout_height="@dimen/vn_dp_20" android:src="@drawable/vn_ic_arrow_down" android:layout_marginEnd="@dimen/vn_dp_2" />
     </LinearLayout>
-    <androidx.core.widget.NestedScrollView android:id="@+id/scrollView" android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" android:layout_weight="1.0">
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingBottom="@dimen/spacing_lg">
-            <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvCreateYourVoicePassword" android:textSize="20sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/vn_dp_16" android:text="@string/vn_text_create_your_voice_password" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tvCreateYourVoicePasswordDesc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_24" android:layout_marginTop="@dimen/vn_dp_4" android:layout_marginRight="@dimen/vn_dp_24" android:text="@string/vn_text_create_your_voice_password_desc" android:layout_marginHorizontal="@dimen/vn_dp_24" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePassword" />
-            <Space android:id="@+id/gap13" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginTop="@dimen/vn_dp_10" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePasswordDesc" />
-            <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Regular" android:textColor="@color/vn_neutral01" android:textColorHint="@color/vn_neutral05" android:id="@+id/tvRecorded" android:background="@drawable/vn_bg_radius_16_neutral10" android:layout_width="0dp" android:layout_height="150dp" android:layout_marginLeft="@dimen/vn_dp_16" android:layout_marginTop="@dimen/vn_dp_10" android:layout_marginRight="@dimen/vn_dp_16" android:hint="@string/vn_text_recorded_text_will_appear_here" android:layout_marginHorizontal="@dimen/vn_dp_16" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/gap13" />
-            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/llChooseLanguage" android:background="@drawable/vn_bg_radius_1000_stroke_primary01" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_16" android:layout_marginRight="@dimen/vn_dp_16" android:layout_marginBottom="@dimen/vn_dp_8" android:layout_marginHorizontal="@dimen/vn_dp_16" app:layout_constraintBottom_toTopOf="@+id/tvExplainLanguage" app:layout_constraintEnd_toEndOf="@+id/tvRecorded" app:layout_constraintStart_toStartOf="@+id/tvRecorded">
-                <androidx.appcompat.widget.AppCompatImageView android:layout_width="@dimen/vn_dp_24" android:layout_height="@dimen/vn_dp_24" android:src="@drawable/vn_ic_mic_language" android:layout_marginEnd="@dimen/vn_dp_2" />
-                <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_MD_Medium" android:textColor="@color/vn_neutral01" android:gravity="center" android:id="@+id/tvSpeechLanguage" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                <androidx.appcompat.widget.AppCompatImageView android:layout_width="@dimen/vn_dp_20" android:layout_height="@dimen/vn_dp_20" android:src="@drawable/vn_ic_arrow_down" android:layout_marginEnd="@dimen/vn_dp_2" />
-            </LinearLayout>
-            <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tvExplainLanguage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_16" android:layout_marginRight="@dimen/vn_dp_16" android:layout_marginBottom="@dimen/vn_dp_16" android:text="@string/vn_text_explain_choose_language" android:layout_marginHorizontal="@dimen/vn_dp_16" app:layout_constraintBottom_toBottomOf="@+id/tvRecorded" app:layout_constraintEnd_toEndOf="@+id/tvRecorded" app:layout_constraintStart_toStartOf="@+id/tvRecorded" />
-            <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_warning" android:gravity="center" android:id="@+id/tvWarning" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_51" android:layout_marginTop="@dimen/vn_dp_8" android:layout_marginRight="@dimen/vn_dp_51" android:text="@string/vn_text_warning_no_voice_detected" android:layout_marginHorizontal="@dimen/vn_dp_51" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvRecorded" />
-            <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progressBar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:max="100" android:progress="0" android:indeterminate="false" app:indicatorColor="@color/vn_primary02" app:indicatorSize="@dimen/vn_dp_70" app:layout_constraintBottom_toBottomOf="@+id/ivRecording" app:layout_constraintEnd_toEndOf="@+id/ivRecording" app:layout_constraintStart_toStartOf="@+id/ivRecording" app:layout_constraintTop_toTopOf="@+id/ivRecording" app:trackColor="@android:color/transparent" app:trackCornerRadius="@dimen/vn_dp_8" app:trackThickness="@dimen/vn_dp_4" />
-            <androidx.appcompat.widget.AppCompatImageView android:id="@+id/ivRecord" android:layout_width="@dimen/vn_dp_70" android:layout_height="@dimen/vn_dp_70" android:layout_marginTop="@dimen/vn_dp_4" android:src="@drawable/vn_ic_record" android:scaleType="centerCrop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvWarning" />
-            <androidx.appcompat.widget.AppCompatImageView android:id="@+id/ivRecording" android:visibility="gone" android:layout_width="@dimen/vn_dp_70" android:layout_height="@dimen/vn_dp_70" android:layout_marginTop="@dimen/vn_dp_4" android:src="@drawable/vn_ic_bg_recording" android:scaleType="centerCrop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvWarning" />
-            <com.airbnb.lottie.LottieAnimationView android:id="@+id/animRecording" android:visibility="gone" android:layout_width="@dimen/vn_dp_48" android:layout_height="@dimen/vn_dp_48" app:layout_constraintBottom_toBottomOf="@+id/ivRecording" app:layout_constraintEnd_toEndOf="@+id/ivRecording" app:layout_constraintStart_toStartOf="@+id/ivRecording" app:layout_constraintTop_toTopOf="@+id/ivRecording" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/vn_wave_animation" />
-            <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvTapToRecord" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/vn_dp_8" android:text="@string/vn_text_tap_to_record" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/ivRecord" />
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvExplainRecord"
-                style="@style/VN.Text_SM_Regular"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/vn_dp_51"
-                android:layout_marginTop="@dimen/vn_dp_4"
-                android:gravity="center"
-                android:text="@string/vn_text_explain_record"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvTapToRecord" />
-
-            <FrameLayout
-                android:id="@+id/voiceSetupNativeAdContainer"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/spacing_lg"
-                android:layout_marginTop="@dimen/spacing_xxl"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvExplainRecord" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tvExplainLanguage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_16" android:layout_marginRight="@dimen/vn_dp_16" android:layout_marginBottom="@dimen/vn_dp_16" android:text="@string/vn_text_explain_choose_language" android:layout_marginHorizontal="@dimen/vn_dp_16" app:layout_constraintBottom_toBottomOf="@+id/tvRecorded" app:layout_constraintEnd_toEndOf="@+id/tvRecorded" app:layout_constraintStart_toStartOf="@+id/tvRecorded" />
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_warning" android:gravity="center" android:id="@+id/tvWarning" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/vn_dp_51" android:layout_marginTop="@dimen/vn_dp_8" android:layout_marginRight="@dimen/vn_dp_51" android:text="@string/vn_text_warning_no_voice_detected" android:layout_marginHorizontal="@dimen/vn_dp_51" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvRecorded" />
+    <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progressBar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:max="100" android:progress="0" android:indeterminate="false" app:indicatorColor="@color/vn_primary02" app:indicatorSize="@dimen/vn_dp_70" app:layout_constraintBottom_toBottomOf="@+id/ivRecording" app:layout_constraintEnd_toEndOf="@+id/ivRecording" app:layout_constraintStart_toStartOf="@+id/ivRecording" app:layout_constraintTop_toTopOf="@+id/ivRecording" app:trackColor="@android:color/transparent" app:trackCornerRadius="@dimen/vn_dp_8" app:trackThickness="@dimen/vn_dp_4" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@+id/ivRecord" android:layout_width="@dimen/vn_dp_70" android:layout_height="@dimen/vn_dp_70" android:layout_marginTop="@dimen/vn_dp_4" android:src="@drawable/vn_ic_record" android:scaleType="centerCrop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvWarning" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@+id/ivRecording" android:visibility="gone" android:layout_width="@dimen/vn_dp_70" android:layout_height="@dimen/vn_dp_70" android:layout_marginTop="@dimen/vn_dp_4" android:src="@drawable/vn_ic_bg_recording" android:scaleType="centerCrop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvWarning" />
+    <com.airbnb.lottie.LottieAnimationView android:id="@+id/animRecording" android:visibility="gone" android:layout_width="@dimen/vn_dp_48" android:layout_height="@dimen/vn_dp_48" app:layout_constraintBottom_toBottomOf="@+id/ivRecording" app:layout_constraintEnd_toEndOf="@+id/ivRecording" app:layout_constraintStart_toStartOf="@+id/ivRecording" app:layout_constraintTop_toTopOf="@+id/ivRecording" app:lottie_autoPlay="true" app:lottie_loop="true" app:lottie_rawRes="@raw/vn_wave_animation" />
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvTapToRecord" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/vn_dp_8" android:text="@string/vn_text_tap_to_record" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/ivRecord" />
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/btnContinue"
-        style="@style/VN.Text_LG_SemiBold"
-        android:layout_width="match_parent"
+        android:id="@+id/tvExplainRecord"
+        style="@style/VN.Text_SM_Regular"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/vn_dp_16"
-        android:layout_marginTop="@dimen/vn_dp_8"
-        android:layout_marginBottom="@dimen/vn_dp_12"
-        android:alpha="0.5"
-        android:background="@drawable/vn_bg_radius_100_primary01"
-        android:enabled="false"
+        android:layout_marginHorizontal="@dimen/vn_dp_51"
+        android:layout_marginTop="@dimen/vn_dp_4"
         android:gravity="center"
-        android:minHeight="@dimen/vn_dp_48"
-        android:paddingVertical="@dimen/vn_dp_14"
-        android:text="@string/vn_text_continue"
-        android:textColor="@color/vn_white" />
-</LinearLayout>
+        android:text="@string/vn_text_explain_record"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTapToRecord" />
+</androidx.constraintlayout.widget.ConstraintLayout>

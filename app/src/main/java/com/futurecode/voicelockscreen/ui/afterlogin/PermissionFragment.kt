@@ -68,7 +68,7 @@ class PermissionFragment : BaseFragment<FragmentPermissionBinding>(FragmentPermi
     // region Setup
 
     private fun needs(): List<Need> = when (target) {
-        TARGET_PIN, TARGET_PATTERN, TARGET_FINGERPRINT -> listOf(Need.PHONE, Need.OVERLAY)
+        TARGET_PIN, TARGET_PATTERN, TARGET_FINGERPRINT, TARGET_TIME -> listOf(Need.PHONE, Need.OVERLAY)
         else -> listOf(Need.MICROPHONE, Need.PHONE, Need.OVERLAY)
     }
 
@@ -165,6 +165,7 @@ class PermissionFragment : BaseFragment<FragmentPermissionBinding>(FragmentPermi
             return
         }
         val destination = when (target) {
+            TARGET_TIME -> R.id.timeLockFragment
             TARGET_PIN -> R.id.pinLockFragment
             TARGET_PATTERN -> R.id.patternLockFragment
             TARGET_FINGERPRINT -> R.id.fingerprintLockFragment
@@ -209,6 +210,7 @@ class PermissionFragment : BaseFragment<FragmentPermissionBinding>(FragmentPermi
         const val ARG_TARGET = "permission_target"
         const val TARGET_COMPLETE = "complete"
         const val TARGET_VOICE = "voice"
+        const val TARGET_TIME = "time"
         const val TARGET_PIN = "pin"
         const val TARGET_PATTERN = "pattern"
         const val TARGET_FINGERPRINT = "fingerprint"

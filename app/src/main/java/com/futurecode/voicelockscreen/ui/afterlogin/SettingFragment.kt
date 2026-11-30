@@ -19,6 +19,7 @@ import com.futurecode.voicelockscreen.databinding.FragmentSettingBinding
 import com.futurecode.voicelockscreen.databinding.ItemSettingsRowBinding
 import com.futurecode.voicelockscreen.db.PrefManager
 import com.futurecode.voicelockscreen.ui.prelogin.LanguageFragment
+import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecureVoiceStore
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.utils.LockPermissionHelper
@@ -105,7 +106,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
         val enable = !VoiceLockSwitchStore.isUnlockEffective(context)
         VoiceLockSwitchStore.setUnlockEnabled(context, enable)
         when {
-            !enable -> LockService.stop(context)
+            !enable -> if (!AppLockState.hasAnyLockEnabled(context)) LockService.stop(context)
             !SecureVoiceStore.hasPhrase(context) -> findNavController().navigate(R.id.voiceSetupFragment)
             !VoiceLockSwitchStore.hasRequiredPermissions(context) -> findNavController().navigate(
                 R.id.permissionFragment,

@@ -2,6 +2,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <gradient
         android:angle="0"
-        android:endColor="@color/primary"
-        android:startColor="@color/primaryHighlight" />
+        android:endColor="@color/brand_gradient_end"
+        android:centerColor="@color/brand_gradient_center"
+        android:startColor="@color/brand_gradient_start" />
 </shape>

@@ -10,6 +10,7 @@ object AppLockState {
     private const val KEY_LOCK_REQUESTED_AFTER_PHONE_UNLOCK = "lock_requested_after_phone_unlock"
 
     fun hasAnyLockEnabled(context: Context): Boolean {
+        if (SecureTimeStore.hasPin(context) && VoiceLockSwitchStore.hasLockPermissions(context)) return true
         if (!VoiceLockSwitchStore.isUnlockEffective(context)) return false
 
         return SecurePinStore.hasPin(context) ||

@@ -6,13 +6,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg">
+    android:background="@drawable/app_bg">
     <ImageView
         android:id="@+id/imgWallpaper"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/lock_preview_wallpaper"
+        android:src="@drawable/app_bg"
         android:scaleType="centerCrop"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -197,8 +197,22 @@
                     android:foreground="?attr/selectableItemBackgroundBorderless"
                     android:padding="@dimen/spacing_md"
                     android:src="@drawable/vn_ic_fingerprint_lock_screen"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/methodTime"
                     app:layout_constraintStart_toEndOf="@id/methodPattern"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:tint="@color/white" />
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/methodTime"
+                    android:layout_width="@dimen/lock_shortcut_size"
+                    android:layout_height="@dimen/lock_shortcut_size"
+                    android:background="@drawable/bg_lock_shortcut"
+                    android:contentDescription="@string/home_time_lock"
+                    android:padding="@dimen/spacing_md"
+                    android:src="@drawable/ic_home_clock"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@id/methodFingerprint"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:tint="@color/white" />

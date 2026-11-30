@@ -1,0 +1,100 @@
+<resources>
+    <color name="brand">@color/primary</color>
+    <color name="ds_primary">@color/primary</color>
+    <color name="ds_surface">@color/surface</color>
+    <color name="gradient_end">@color/brand_gradient_end</color>
+    <color name="gradient_start">@color/brand_gradient_start</color>
+    <color name="home_surface_elevated">@color/surface</color>
+    <color name="intruder_bg">@color/surface</color>
+    <color name="intruder_button_secondary">@color/primary</color>
+    <color name="intruder_primary">@color/primary</color>
+    <color name="intruder_primary_light">@color/primary_dark</color>
+    <color name="intruder_stroke">@color/border</color>
+    <color name="intruder_surface">@color/surface</color>
+    <color name="intruder_text_muted">@color/textSecondary</color>
+    <color name="intruder_text_primary">@color/textPrimary</color>
+    <color name="intruder_text_secondary">@color/textSecondary</color>
+    <style name="ShapeAppearance.AppsLocker.IntruderRounded24" parent="">
+        <item name="cornerFamily">rounded</item>
+
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="IntruderPermissionRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">68dp</item>
+        <item name="android:background">@drawable/bg_intruder_permission_row</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+
+    </style>
+    <style name="IntruderPermissionIcon">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_intruder_permission_icon</item>
+    </style>
+    <style name="IntruderPermissionText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="IntruderPermissionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="android:textColor">@color/intruder_text_primary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="IntruderPermissionChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@drawable/bg_intruder_chip</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:textColor">@color/intruder_primary_light</item>
+        <item name="android:textSize">9sp</item>
+    </style>
+    <style name="IntruderPermissionSubtitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="android:textColor">@color/intruder_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="IntruderPermissionStatus">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:padding">3dp</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="tint">@color/intruder_text_secondary</item>
+    </style>
+    <style name="IntruderPrimaryButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_cta_gradient</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="android:gravity">center</item>
+
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

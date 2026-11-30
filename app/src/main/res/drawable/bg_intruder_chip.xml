@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small "Required" / "Recommended" tag beside a permission title -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/primary_light" />
+    <corners android:radius="50dp" />
+</shape>

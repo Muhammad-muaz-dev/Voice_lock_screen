@@ -277,4 +277,6 @@
     <string name="settings_section_preferences">基本設定</string>
     <string name="settings_section_support">サポートとプライバシー</string>
     <string name="lock_quote_passion">やることを愛せば、あとは自然についてくる。</string>
+    <string name="time_lock_hint_setup">針を合わせて中央をタップで保存</string>
+    <string name="time_lock_hint_unlock">時刻を合わせて中央をタップ</string>
 </resources>

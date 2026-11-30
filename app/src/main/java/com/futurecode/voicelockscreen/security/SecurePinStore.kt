@@ -10,20 +10,26 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-object SecurePinStore {
-    private const val ANDROID_KEYSTORE = "AndroidKeyStore"
-    private const val KEY_ALIAS = "voice_lock_screen_pin_key"
-    private const val TRANSFORMATION = "AES/GCM/NoPadding"
-    private const val PREFS = "secure_pin_store"
-    private const val KEY_PIN_CIPHER = "pin_cipher"
-    private const val KEY_PIN_IV = "pin_iv"
-    private const val KEY_PIN_LENGTH = "pin_length"
-    private const val KEY_ATTEMPTS = "fail_attempts"
-    private const val KEY_LOCKOUT_TIME = "lockout_timestamp"
-    private const val GCM_TAG_LENGTH = 128
-    private const val MAX_ATTEMPTS = 5
-    private const val LOCKOUT_DURATION_MS = 30 * 60 * 1000L // 30 minutes
+object SecurePinStore : SecureNumericCredential("secure_pin_store", "voice_lock_screen_pin_key")
 
+internal object SecureTimeStore : SecureNumericCredential("secure_time_store", "voice_lock_screen_time_key")
+
+open class SecureNumericCredential internal constructor(private val PREFS: String, private val KEY_ALIAS: String) {
+    private companion object {
+        private const val ANDROID_KEYSTORE = "AndroidKeyStore"
+        private const val TRANSFORMATION = "AES/GCM/NoPadding"
+        private const val KEY_PIN_CIPHER = "pin_cipher"
+        private const val KEY_PIN_IV = "pin_iv"
+        private const val KEY_PIN_LENGTH = "pin_length"
+        private const val KEY_ATTEMPTS = "fail_attempts"
+        private const val KEY_LOCKOUT_TIME = "lockout_timestamp"
+        private const val GCM_TAG_LENGTH = 128
+        private const val MAX_ATTEMPTS = 5
+        private const val LOCKOUT_DURATION_MS = 30 * 60 * 1000L // 30 minutes
+
+    }
+
+    @Synchronized
     fun savePin(context: Context, pin: String) {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
@@ -39,6 +45,7 @@ object SecurePinStore {
             .apply()
     }
 
+    @Synchronized
     fun verifyPin(context: Context, pin: String): Boolean {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -54,8 +61,8 @@ object SecurePinStore {
         if (isCorrect) {
             prefs.edit().putInt(KEY_ATTEMPTS, 0).putLong(KEY_LOCKOUT_TIME, 0L).apply()
         } else {
-            val attempts = prefs.getInt(KEY_ATTEMPTS, 0) + 1
-            val editor = prefs.edit().putInt(KEY_ATTEMPTS, attempts)
+            val attempts = if (lockoutTime > 0) 1 else prefs.getInt(KEY_ATTEMPTS, 0) + 1
+            val editor = prefs.edit().putInt(KEY_ATTEMPTS, attempts).putLong(KEY_LOCKOUT_TIME, 0L)
             if (attempts >= MAX_ATTEMPTS) {
                 editor.putLong(KEY_LOCKOUT_TIME, System.currentTimeMillis() + LOCKOUT_DURATION_MS)
             }
@@ -79,6 +86,11 @@ object SecurePinStore {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getInt(KEY_PIN_LENGTH, 4)
             .let { if (it == 6) 6 else 4 }
+    }
+
+    @Synchronized
+    fun clear(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply()
     }
 
     private fun decryptPin(context: Context): String? {

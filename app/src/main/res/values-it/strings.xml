@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">Preferenze</string>
     <string name="settings_section_support">Assistenza e privacy</string>
     <string name="lock_quote_passion">Ama quello che fai e il resto verrà da sé.</string>
+    <string name="time_lock_hint_setup">Regola le lancette, tocca il centro</string>
+    <string name="time_lock_hint_unlock">Imposta l\'ora, tocca il centro</string>
 </resources>

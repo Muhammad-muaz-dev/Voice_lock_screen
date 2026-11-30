@@ -22,7 +22,7 @@ import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
 import com.futurecode.voicelockscreen.utils.VoiceLanguagePicker
 import java.util.Locale
 
-/** Records the voice password. The recovery question is its own next step. */
+/** Records and reviews the voice password before the recovery and permissions flow. */
 class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoiceSetupBinding::inflate) {
 
     private var phrase = ""
@@ -41,12 +41,17 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        childFragmentManager.setFragmentResultListener(VoiceOfflineDialog.RESULT, viewLifecycleOwner) { _, _ ->
+            startListening()
+        }
         VoiceNoteUi.lightStatusBar(this)
         phrase = savedInstanceState?.getString(KEY_PHRASE).orEmpty()
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, back)
 
+        binding.stepBack.setOnClickListener { goBack() }
+        binding.review.continueVoice.setOnClickListener { saveVoiceKey() }
+        binding.review.recordAgain.setOnClickListener { returnToRecording() }
         with(binding.record) {
-            ivBack.setOnClickListener { goBack() }
             tvSpeechLanguage.text = VoiceLanguagePicker.label(requireContext())
             llChooseLanguage.setOnClickListener {
                 if (listening) return@setOnClickListener
@@ -56,10 +61,9 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
             }
             ivRecord.setOnClickListener { requestListening() }
             ivRecording.setOnClickListener { stopListening() }
-            btnContinue.setOnClickListener { saveVoiceKey() }
         }
         renderRecord(warning = false)
-        AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.record.voiceSetupNativeAdContainer)
+        AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.voiceSetupNativeAdContainer)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -68,15 +72,25 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
     }
 
     private fun goBack() {
+        if (phrase.isNotBlank()) {
+            returnToRecording()
+            return
+        }
         if (listening) {
-            speechSession?.cancel()
             finishListening()
+            speechSession?.cancel()
         }
         findNavController().popBackStack()
     }
 
     private fun renderRecord(warning: Boolean) {
-        val r = bindingOrNull?.record ?: return
+        val ui = bindingOrNull ?: return
+        val r = ui.record
+        val review = !listening && phrase.isNotBlank()
+        r.root.isVisible = !review
+        ui.review.root.isVisible = review
+        ui.stepTitle.setText(if (review) R.string.voice_setup_review_step else R.string.voice_setup_record_step)
+        ui.review.voiceKey.text = phrase
         r.tvRecorded.text = if (listening) r.tvRecorded.text else phrase
         val empty = r.tvRecorded.text.isNullOrBlank()
         r.llChooseLanguage.isVisible = empty && !listening
@@ -86,9 +100,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         r.ivRecording.isVisible = listening
         r.animRecording.isVisible = listening
         r.progressBar.isVisible = listening
-        r.btnContinue.isEnabled = !listening && normalizePhrase(phrase).isNotBlank()
-        r.btnContinue.alpha = if (r.btnContinue.isEnabled) 1f else 0.5f
-        back.isEnabled = listening
+        back.isEnabled = listening || review
         if (listening) r.animRecording.playAnimation() else r.animRecording.cancelAnimation()
     }
 
@@ -105,6 +117,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
 
     private fun startListening() {
         if (bindingOrNull == null || listening) return
+        if (!VoiceOfflineDialog.check(requireContext(), childFragmentManager)) return
         if (!SpeechSession.isAvailable(requireContext())) {
             VoiceNoteUi.errorToast(requireContext(), R.string.vn_speech_not_available)
             return
@@ -159,11 +172,13 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         override fun onEvent(eventType: Int, params: Bundle?) = Unit
 
         override fun onPartialResults(partialResults: Bundle?) {
+            if (!listening) return
             val text = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
             bindingOrNull?.record?.tvRecorded?.text = text
         }
 
         override fun onResults(results: Bundle?) {
+            if (!listening) return
             finishListening()
             if (bindingOrNull == null) return
             val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty().trim()
@@ -171,6 +186,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         }
 
         override fun onError(error: Int) {
+            if (!listening) return
             finishListening()
             val context = context ?: return
             if (bindingOrNull == null) return
@@ -193,8 +209,14 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         }
 
         phrase = heard.trim()
-        record.tvRecorded.text = phrase
         renderRecord(warning = false)
+        binding.stepScroll.scrollTo(0, 0)
+    }
+
+    private fun returnToRecording() {
+        phrase = ""
+        renderRecord(warning = false)
+        binding.stepScroll.scrollTo(0, 0)
     }
 
     private fun saveVoiceKey() {
@@ -226,8 +248,8 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
 
     override fun onPause() {
         if (listening) {
-            speechSession?.cancel()
             finishListening()
+            speechSession?.cancel()
             refresh()
         }
         super.onPause()

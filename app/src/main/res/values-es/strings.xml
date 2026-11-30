@@ -277,4 +277,6 @@
     <string name="settings_section_preferences">Preferencias</string>
     <string name="settings_section_support">Ayuda y privacidad</string>
     <string name="lock_quote_passion">Ama lo que haces y lo demás llegará.</string>
+    <string name="time_lock_hint_setup">Ajusta las agujas, toca el centro</string>
+    <string name="time_lock_hint_unlock">Pon tu hora, toca el centro</string>
 </resources>

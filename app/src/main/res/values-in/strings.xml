@@ -60,4 +60,6 @@
     <string name="settings_section_preferences">Preferensi</string>
     <string name="settings_section_support">Bantuan dan privasi</string>
     <string name="lock_quote_passion">Cintai apa yang kamu lakukan, dan sisanya akan mengikuti.</string>
+    <string name="time_lock_hint_setup">Atur jarum, ketuk tengah untuk simpan</string>
+    <string name="time_lock_hint_unlock">Atur waktumu, ketuk tengah</string>
 </resources>

@@ -20,6 +20,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ui.intruder.IntruderSettings
 import com.futurecode.voicelockscreen.activity.LockScreenActivity
 import com.futurecode.voicelockscreen.databinding.ViewLockScreenBinding
 import com.futurecode.voicelockscreen.security.AppLockState
@@ -94,9 +95,9 @@ class LockOverlayWindow(private val context: Context) {
 
     private fun openSelectedMethod() {
         when (selectedMethod) {
-            LockMethod.PIN -> showPinFallback()
-            LockMethod.PATTERN -> showPatternFallback()
-            LockMethod.VOICE, LockMethod.FINGERPRINT -> openLockActivity()
+            LockMethod.PIN -> if (IntruderSettings(context).enabled) openLockActivity() else showPinFallback()
+            LockMethod.PATTERN -> if (IntruderSettings(context).enabled) openLockActivity() else showPatternFallback()
+            LockMethod.VOICE, LockMethod.FINGERPRINT, LockMethod.TIME -> openLockActivity()
         }
     }
 
@@ -204,7 +205,8 @@ class LockOverlayWindow(private val context: Context) {
                 LockScreenActivity.newIntent(
                     context,
                     fingerprint = selectedMethod == LockMethod.FINGERPRINT,
-                    firstFrameReceiver = handoff
+                    firstFrameReceiver = handoff,
+                    initialMethod = selectedMethod
                 )
             )
         }.onFailure {

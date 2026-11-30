@@ -7,47 +7,38 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
     android:fitsSystemWindows="true">
 
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="@dimen/spacing_max"
+        android:layout_height="@dimen/spacing_max"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/back"
+        android:padding="@dimen/spacing_md"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back_line"
+        android:tint="@color/textPrimary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvTitle"
         style="@style/Text.VoiceLock.titleXL"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/vn_dp_14"
-        android:layout_marginEnd="@dimen/vn_dp_12"
+        android:layout_marginEnd="@dimen/spacing_lg"
         android:fontFamily="@font/sora_bold"
-        android:text="@string/tab_voice_lock"
+        android:text="@string/tab_themes"
         android:textColor="@color/textPrimary"
         android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="@+id/ivPremium"
-        app:layout_constraintEnd_toStartOf="@id/ivPremium"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:id="@+id/ivPremium"
-        android:layout_width="@dimen/vn_dp_30"
-        android:layout_height="@dimen/vn_dp_30"
-        android:layout_marginEnd="@dimen/vn_dp_8"
-        android:contentDescription="@string/upgrade_to_premium"
-        android:src="@drawable/vn_ic_iap"
-        app:layout_constraintBottom_toBottomOf="@id/ivSettings"
-        app:layout_constraintEnd_toStartOf="@id/ivSettings"
-        app:layout_constraintTop_toTopOf="@id/ivSettings" />
-
-    <ImageView
-        android:id="@+id/ivSettings"
-        android:layout_width="@dimen/vn_dp_30"
-        android:layout_height="@dimen/vn_dp_30"
-        android:layout_marginEnd="@dimen/vn_dp_16"
-        android:contentDescription="@string/setting"
-        android:src="@drawable/vn_ic_setting"
-        app:layout_constraintBottom_toBottomOf="@id/tvTitle"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvTitle" />
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
+
 
     <ScrollView
         android:paddingTop="@dimen/card_shadow_gutter"
@@ -60,10 +51,10 @@
         android:paddingBottom="@dimen/card_shadow_gutter"
         android:overScrollMode="never"
         android:scrollbars="none"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle">
+        app:layout_constraintTop_toBottomOf="@id/btnBack">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:clipToPadding="false"
@@ -361,12 +352,4 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
-    <include
-        android:id="@+id/bottomNav"
-        layout="@layout/include_bottom_tabs"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

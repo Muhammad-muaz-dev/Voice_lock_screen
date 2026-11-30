@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_ink">@color/primary_text</color>
+    <color name="home_muted_ink">@color/secondary_text</color>
+    <color name="home_icon_violet">@color/primary</color>
+    <color name="home_fingerprint">#FF4B86</color>
+    <color name="home_gold">#FFA500</color>
+    <color name="home_gradient_start">@color/brand_gradient_start</color>
+    <color name="home_gradient_center">@color/brand_gradient_center</color>
+    <color name="home_gradient_end">@color/brand_gradient_end</color>
+    <color name="home_title_start">#66108D</color>
+    <color name="home_title_end">#A10B78</color>
+    <color name="home_ring_outer">#198E40F1</color>
+    <color name="home_ring_inner">#308E40F1</color>
+    <color name="home_header_glass">#BCFFFFFF</color>
+    <color name="home_glass">#46FFFFFF</color>
+    <color name="home_chip_glass">#24FFFFFF</color>
+    <color name="home_banner_glass">#68FFFFFF</color>
+    <color name="home_glass_border">#25A86ACC</color>
+
+    <style name="Text.VoiceLock.Home.Brand" parent="Text.VoiceLock.titleXL">
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/home_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.VoiceLock.Home.Headline" parent="Text.VoiceLock.headline">
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/home_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.VoiceLock.Home.Status" parent="Text.VoiceLock.bodyM">
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/home_muted_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.VoiceLock.Home.Feature" parent="Text.VoiceLock.titleS">
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/home_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.VoiceLock.Home.BannerTitle" parent="Text.VoiceLock.titleM">
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/home_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>
