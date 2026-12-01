@@ -9,7 +9,7 @@
     android:background="@drawable/bg_settings_card"
     android:padding="@dimen/spacing_lg">
 
-    <ImageView
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/ivOptionIcon"
         android:layout_width="34dp"
         android:layout_height="34dp"
@@ -17,7 +17,6 @@
         android:scaleType="centerCrop"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/primary"
         tools:src="@drawable/ic_pin" />
 
     <TextView

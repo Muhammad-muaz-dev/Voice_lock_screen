@@ -78,12 +78,12 @@
     <string name="permissions_required">Permissions Required</string>
     <string name="allow_required_permissions">Allow Required Permissions</string>
     <string name="permissions_desc">Enable these permissions so Voice Screen Lock can work correctly.</string>
-    <string name="phone_call_access">Phone Call Access</string>
-    <string name="phone_call_desc">Pause the lock screen during calls.</string>
-    <string name="display_over_other_apps">Display Over Other Apps</string>
+    <string name="phone_call_access">Phone calls</string>
+    <string name="phone_call_desc">Pause locking during calls.</string>
+    <string name="display_over_other_apps">Display over apps</string>
     <string name="display_over_desc">Shows the voice lock screen above other apps.</string>
-    <string name="microphone_access">Microphone Access</string>
-    <string name="microphone_desc">Record a voice password to unlock by voice.</string>
+    <string name="microphone_access">Microphone</string>
+    <string name="microphone_desc">Unlock with your voice.</string>
     <string name="privacy_protected">Your privacy is protected</string>
     <string name="privacy_desc">We only use these permissions for Voice Screen Lock features.</string>
     <string name="permissions_enabled_count">%1$d of %2$d permissions enabled</string>
@@ -325,8 +325,8 @@
     <string name="payment_failed_body">Your payment didn’t go through.</string>
     <string name="try_again">Try again</string>
     <string name="hide_option">Hide option</string>
-    <string name="want_security_alerts">Don’t miss important alerts</string>
-    <string name="security_alerts_body">Allow the app to send notifications about unlock attempts, failed tries, or other security events</string>
+    <string name="want_security_alerts">Allow notifications</string>
+    <string name="security_alerts_body">Get alerts about unlock attempts.</string>
     <string name="allow">Allow</string>
     <string name="exit_app_title">Are you sure you want to leave?</string>
     <string name="exit">Exit</string>
@@ -356,7 +356,7 @@
     <string name="camera_two_steps">Two quick steps to control the camera with your voice.</string>
     <string name="camera_step_1">Wake up the camera. Say “Open Camera”.</string>
     <string name="camera_step_2">Then say a command like Take Photo or Video Mode.</string>
-    <string name="camera_access">Camera Access</string>
+    <string name="camera_access">Camera</string>
     <string name="camera_access_desc">So we can take photos and record video.</string>
     <string name="confirm_your_voice">Confirm Your Voice</string>
     <string name="say_open_camera">Say “Open Camera”</string>
@@ -451,14 +451,12 @@
     <string name="pro_feature_unavailable">&#8212;</string>
     <string name="pro_price_summary">Rs 2,550.00/week after FREE 3-day trial</string>
     <string name="pro_legal_disclosure">By continuing you agree to our &lt;u&gt;Terms&lt;/u&gt; and &lt;u&gt;Privacy&lt;/u&gt; policies. Subscription is billed after the trial ends and will auto-renew. Cancel subscription anytime before trial ends to avoid charges.</string>
-    <string name="display_over_other_apps_desc">Show your lock screen over other apps.</string>
+    <string name="display_over_other_apps_desc">Show the lock screen.</string>
 
     <!-- Open Camera by Voice flow -->
-    <string name="camera_permissions_heading">Additional permissions required</string>
-    <string name="camera_permissions_description">Camera and microphone access let you open the camera and use voice commands. Display access keeps the voice controls visible over other apps.</string>
-    <string name="camera_access_row_desc">To take photos and record videos</string>
-    <string name="camera_microphone_access_desc">To hear and recognize your camera voice commands</string>
-    <string name="camera_display_access_desc">To show the camera controls while you are using other screens</string>
+    <string name="camera_access_row_desc">Take photos and videos.</string>
+    <string name="camera_microphone_access_desc">Use voice commands.</string>
+    <string name="camera_display_access_desc">Show camera controls.</string>
     <string name="camera_permission_denied">Allow camera and microphone to use voice camera.</string>
     <string name="camera_enable_permission">Enable Permission</string>
     <string name="camera_enable_permission_desc">Find “%1$s” and turn it on to use this feature</string>

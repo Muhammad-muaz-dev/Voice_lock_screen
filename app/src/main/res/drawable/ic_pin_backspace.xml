@@ -1,4 +1,5 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
@@ -6,15 +7,37 @@
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M8.5,5.5H19C20.1,5.5 21,6.4 21,7.5V16.5C21,17.6 20.1,18.5 19,18.5H8.5L3,12Z"
-        android:strokeColor="@color/white"
+
         android:strokeWidth="1.6"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="3"
+                android:startY="5"
+                android:endX="21"
+                android:endY="21"
+                android:startColor="@color/brand_gradient_start"
+                android:centerColor="@color/brand_gradient_center"
+                android:endColor="@color/brand_gradient_end" />
+        </aapt:attr>
+    </path>
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M11.5,9.5L16.5,14.5M16.5,9.5L11.5,14.5"
-        android:strokeColor="@color/white"
+
         android:strokeWidth="1.6"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="3"
+                android:startY="5"
+                android:endX="21"
+                android:endY="21"
+                android:startColor="@color/brand_gradient_start"
+                android:centerColor="@color/brand_gradient_center"
+                android:endColor="@color/brand_gradient_end" />
+        </aapt:attr>
+    </path>
 </vector>

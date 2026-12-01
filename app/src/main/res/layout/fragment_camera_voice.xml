@@ -110,41 +110,10 @@
                     android:layout_marginTop="@dimen/spacing_xs"
                     android:importantForAccessibility="no"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/img_camera_permission_hero"
-                    app:tint="@color/primary"
+                    android:src="@drawable/ic_permission_hero"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvPermissionHeading"
-                    style="@style/Text.VoiceLock.titleL"
-                    android:textSize="20sp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:fontFamily="@font/sora_medium"
-                    android:gravity="center"
-                    android:text="@string/camera_permissions_heading"
-                    android:textColor="@color/primary_text"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/permissionHero" />
-
-                <TextView
-                    android:id="@+id/tvPermissionDescription"
-                    style="@style/Text.VoiceLock.bodyL"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:fontFamily="@font/sora_regular"
-                    android:gravity="center"
-                    android:text="@string/camera_permissions_description"
-                    android:textColor="@color/textSecondary"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvPermissionHeading" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:elevation="@dimen/elevation_card"
@@ -157,7 +126,7 @@
                     android:paddingVertical="@dimen/spacing_md"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvPermissionDescription">
+                    app:layout_constraintTop_toBottomOf="@id/permissionHero">
 
                     <!-- Camera -->
                     <androidx.constraintlayout.widget.ConstraintLayout
@@ -180,13 +149,12 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
-                            <ImageView
+                            <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                android:src="@drawable/ic_camera_simple"
-                                app:tint="@color/primary" />
+                                android:src="@drawable/ic_camera_simple" />
                         </FrameLayout>
 
                         <TextView
@@ -255,13 +223,12 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
-                            <ImageView
+                            <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                android:src="@drawable/ic_camera_mic_outline"
-                                app:tint="@color/primary" />
+                                android:src="@drawable/ic_camera_mic_outline" />
                         </FrameLayout>
 
                         <TextView
@@ -331,13 +298,12 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
-                            <ImageView
+                            <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
                                 android:importantForAccessibility="no"
-                                android:src="@drawable/ic_camera_layers"
-                                app:tint="@color/primary" />
+                                android:src="@drawable/ic_camera_layers" />
                         </FrameLayout>
 
                         <TextView

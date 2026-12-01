@@ -11,7 +11,7 @@
     android:fitsSystemWindows="true"
     tools:context=".ui.afterlogin.SettingFragment">
 
-    <ImageView
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/ivBack"
         android:layout_width="28dp"
         android:layout_height="28dp"

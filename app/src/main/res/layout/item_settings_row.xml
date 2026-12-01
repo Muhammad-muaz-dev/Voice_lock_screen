@@ -11,7 +11,7 @@
     android:paddingStart="@dimen/spacing_lg"
     android:paddingEnd="@dimen/spacing_lg">
 
-    <ImageView
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/ivIcon"
         android:layout_width="36dp"
         android:layout_height="36dp"
@@ -21,7 +21,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/primary"
         tools:src="@drawable/ic_settings_bell" />
 
     <TextView
@@ -55,7 +54,7 @@
         app:trackTint="@drawable/selector_permission_track_card"
         tools:visibility="visible" />
 
-    <ImageView
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/ivChevron"
         android:layout_width="24dp"
         android:layout_height="24dp"
@@ -63,8 +62,7 @@
         android:src="@drawable/ic_chevron_right"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/textSecondary" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/trailingStart"

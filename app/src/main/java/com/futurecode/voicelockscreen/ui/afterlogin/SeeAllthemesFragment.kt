@@ -1,6 +1,7 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
 import android.graphics.Rect
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +13,11 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.ads.AdPlacement
 import com.futurecode.voicelockscreen.ads.AdsConfig
@@ -26,7 +31,9 @@ import com.futurecode.voicelockscreen.databinding.ItemWallpaperCategoryBinding
 import com.futurecode.voicelockscreen.databinding.VnItemThemeVerticalBinding
 import com.futurecode.voicelockscreen.databinding.VnItemUploadImageBinding
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 
 /**
  * Lock screen themes from the themes API: category chips, then an "Upload image" header and a
@@ -38,7 +45,7 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
     private var selectedCategoryId: Int? = null
     private var hasNextPage = false
     private var loadJob: Job? = null
-    private var pagingInFlight = false
+    private var pagingJob: Job? = null
 
     private val categoryAdapter = CategoryAdapter()
     private val wallpaperAdapter = WallpaperAdapter()
@@ -84,7 +91,7 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
         })
         binding.rvThemes.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                if (dy <= 0 || !hasNextPage || pagingInFlight) return
+                if (dy <= 0 || !hasNextPage || pagingJob?.isActive == true) return
                 if (grid.findLastVisibleItemPosition() >= wallpaperAdapter.itemCount - PAGING_THRESHOLD) loadNextPage()
             }
         })
@@ -96,9 +103,10 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
 
     private fun loadCategories(forceRefresh: Boolean) {
         loadJob?.cancel()
-        showState(loading = true)
+        showLoading()
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
             val result = runCatching { WallpaperRepository.categories(forceRefresh) }
+            ensureActive()
             val loaded = result.getOrNull()
             if (loaded.isNullOrEmpty()) {
                 showState(message = if (result.isFailure) R.string.themes_load_error else R.string.themes_empty, retry = true)
@@ -115,9 +123,11 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
         categoryAdapter.notifyDataSetChanged()
         scrollChipIntoView(categoryId)
         loadJob?.cancel()
-        showState(loading = true)
+        showLoading()
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
-            val page = runCatching { WallpaperRepository.wallpapers(categoryId, forceRefresh) }.getOrElse {
+            val result = runCatching { WallpaperRepository.wallpapers(categoryId, forceRefresh) }
+            ensureActive()
+            val page = result.getOrElse {
                 showState(message = R.string.themes_load_error, retry = true)
                 return@launch
             }
@@ -131,26 +141,35 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
 
     private fun loadNextPage() {
         val categoryId = selectedCategoryId ?: return
-        pagingInFlight = true
-        viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { WallpaperRepository.loadNextPage(categoryId) }.onSuccess { page ->
+        pagingJob = viewLifecycleOwner.lifecycleScope.launch {
+            yield()
+            wallpaperAdapter.setPagingPlaceholders(visible = true)
+            val result = runCatching { WallpaperRepository.loadNextPage(categoryId) }
+            ensureActive()
+            wallpaperAdapter.setPagingPlaceholders(visible = false)
+            result.onSuccess { page ->
                 if (selectedCategoryId == categoryId) {
                     hasNextPage = page.hasNext
                     wallpaperAdapter.submit(page.items, appendedPage = true)
                 }
             }
-            pagingInFlight = false
         }
     }
 
-    /** Loading spinner, message (+ optional retry) or content; the chips stay visible when loaded. */
-    private fun showState(loading: Boolean = false, @StringRes message: Int? = null, retry: Boolean = false) {
+    private fun showLoading() {
+        hasNextPage = false
+        pagingJob?.cancel()
+        wallpaperAdapter.showPlaceholders()
+        showState()
+        binding.rvThemes.scrollToPosition(0)
+    }
+
+    private fun showState(@StringRes message: Int? = null, retry: Boolean = false) {
         val b = bindingOrNull ?: return
-        b.progressThemes.isVisible = loading
         b.tvThemesMessage.isVisible = message != null
         message?.let { b.tvThemesMessage.setText(it) }
         b.btnThemesRetry.isVisible = retry
-        b.rvThemes.isVisible = !loading && (message == null || !retry)
+        b.rvThemes.isVisible = !retry
         b.rvCategories.isVisible = categories.isNotEmpty()
     }
 
@@ -192,6 +211,8 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
     private inner class WallpaperAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         private var items: List<Wallpaper> = emptyList()
         private var showNativeAds = false
+        private var showingPlaceholders = false
+        private var showingPagingPlaceholders = false
 
         inner class UploadHolder(val b: VnItemUploadImageBinding) : RecyclerView.ViewHolder(b.root)
         inner class ThemeHolder(val b: VnItemThemeVerticalBinding) : RecyclerView.ViewHolder(b.root)
@@ -199,13 +220,30 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
             var clearAd: (() -> Unit)? = null
         }
 
+        fun showPlaceholders() {
+            if (showingPlaceholders) return
+            showingPlaceholders = true
+            showingPagingPlaceholders = false
+            showNativeAds = false
+            items = emptyList()
+            notifyDataSetChanged()
+        }
+
+        fun setPagingPlaceholders(visible: Boolean) {
+            if (showingPagingPlaceholders == visible) return
+            showingPagingPlaceholders = visible
+            if (visible) notifyItemRangeInserted(contentCount, GRID_COLUMNS)
+            else notifyItemRangeRemoved(contentCount, GRID_COLUMNS)
+        }
+
         fun submit(newItems: List<Wallpaper>, appendedPage: Boolean = false) {
             val previousCount = itemCount
             val adsAllowed = AdsConfig.adsAllowed
-            val canAppend = appendedPage && showNativeAds == adsAllowed &&
+            val canAppend = appendedPage && !showingPlaceholders && showNativeAds == adsAllowed &&
                 newItems.size >= items.size && newItems.subList(0, items.size) == items
             items = newItems
             showNativeAds = adsAllowed
+            showingPlaceholders = false
             if (canAppend) {
                 val addedCount = itemCount - previousCount
                 if (addedCount > 0) notifyItemRangeInserted(previousCount, addedCount)
@@ -215,16 +253,23 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
         }
 
         fun themeIndex(position: Int): Int =
-            position - 1 - if (showNativeAds) position / (THEMES_PER_AD + 1) else 0
+            position - 1 - if (showNativeAds) {
+                minOf(position / (THEMES_PER_AD + 1), items.size / THEMES_PER_AD)
+            } else 0
 
         override fun getItemViewType(position: Int) = when {
             position == 0 -> TYPE_UPLOAD
-            showNativeAds && position % (THEMES_PER_AD + 1) == 0 -> TYPE_NATIVE_AD
+            showNativeAds && position < contentCount &&
+                position % (THEMES_PER_AD + 1) == 0 -> TYPE_NATIVE_AD
             else -> TYPE_THEME
         }
 
+        private val contentCount: Int
+            get() = items.size + 1 + if (showNativeAds) items.size / THEMES_PER_AD else 0
+
         override fun getItemCount() =
-            items.size + 1 + if (showNativeAds) items.size / THEMES_PER_AD else 0
+            if (showingPlaceholders) 1 + LOADING_CELL_COUNT
+            else contentCount + if (showingPagingPlaceholders) GRID_COLUMNS else 0
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val inflater = LayoutInflater.from(parent.context)
@@ -241,19 +286,7 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
                     findNavController().navigate(R.id.customThemeFragment, null, VoiceNoteUi.slideNavOptions)
                 }
                 is ThemeHolder -> {
-                    val wallpaper = items[themeIndex(position)]
-                    Glide.with(holder.b.ivTheme)
-                        .load(wallpaper.fileUrl)
-                        .diskCacheStrategy(DiskCacheStrategy.ALL)
-                        // Decode at cell size: originals are up to ~2 MB.
-                        .override(THUMB_WIDTH_PX, THUMB_HEIGHT_PX)
-                        .placeholder(R.color.vn_neutral09)
-                        .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade())
-                        .centerCrop()
-                        .into(holder.b.ivTheme)
-                    holder.b.ivTheme.contentDescription = wallpaper.title ?: getString(R.string.preview)
-                    holder.b.ivPremium.isVisible = wallpaper.isPremium && !prefManager.isPro
-                    holder.b.root.setOnClickListener { openPreview(wallpaper) }
+                    bindTheme(holder, items.getOrNull(themeIndex(position)))
                 }
                 is NativeAdHolder -> {
                     holder.clearAd?.invoke()
@@ -262,10 +295,49 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
             }
         }
 
+        private fun bindTheme(holder: ThemeHolder, wallpaper: Wallpaper?) {
+            val b = holder.b
+            val glide = Glide.with(b.ivTheme)
+            glide.clear(b.ivTheme)
+            b.ivTheme.contentDescription = wallpaper?.let { it.title ?: getString(R.string.preview) }
+            b.ivPremium.isVisible = wallpaper?.isPremium == true && !prefManager.isPro
+            b.wallpaperShimmer.isVisible = true
+            b.root.setOnClickListener(wallpaper?.let { theme -> View.OnClickListener { openPreview(theme) } })
+            b.root.isClickable = wallpaper != null
+            if (wallpaper == null) return
+
+            glide.load(wallpaper.fileUrl)
+                .diskCacheStrategy(DiskCacheStrategy.ALL)
+                .override(THUMB_WIDTH_PX, THUMB_HEIGHT_PX)
+                .placeholder(R.color.vn_neutral09)
+                .error(R.color.vn_neutral09)
+                .centerCrop()
+                .listener(object : RequestListener<Drawable> {
+                    override fun onLoadFailed(
+                        e: GlideException?, model: Any?, target: Target<Drawable>, isFirstResource: Boolean
+                    ): Boolean {
+                        b.wallpaperShimmer.isVisible = false
+                        return false
+                    }
+
+                    override fun onResourceReady(
+                        resource: Drawable, model: Any, target: Target<Drawable>?,
+                        dataSource: DataSource, isFirstResource: Boolean
+                    ): Boolean {
+                        b.wallpaperShimmer.isVisible = false
+                        return false
+                    }
+                })
+                .into(b.ivTheme)
+        }
+
         override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
-            if (holder is NativeAdHolder) {
-                holder.clearAd?.invoke()
-                holder.clearAd = null
+            when (holder) {
+                is ThemeHolder -> Glide.with(holder.b.ivTheme).clear(holder.b.ivTheme)
+                is NativeAdHolder -> {
+                    holder.clearAd?.invoke()
+                    holder.clearAd = null
+                }
             }
             super.onViewRecycled(holder)
         }
@@ -276,6 +348,7 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
     private companion object {
         const val KEY_CATEGORY = "wallpaper_category"
         const val GRID_COLUMNS = 2
+        const val LOADING_CELL_COUNT = 4
         const val PAGING_THRESHOLD = 6
         const val TYPE_UPLOAD = 0
         const val TYPE_THEME = 1

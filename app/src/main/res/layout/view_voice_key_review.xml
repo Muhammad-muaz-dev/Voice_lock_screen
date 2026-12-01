@@ -2,8 +2,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:clipToPadding="false"
     android:paddingHorizontal="@dimen/spacing_lg"
-    android:paddingTop="@dimen/spacing_xl">
+    android:paddingTop="@dimen/spacing_xl"
+    android:paddingBottom="@dimen/spacing_md">
 
     <TextView
         style="@style/Text.VoiceLock.titleXL"
@@ -16,20 +18,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:id="@+id/voiceKeyIcon"
-        android:layout_width="42dp"
-        android:layout_height="42dp"
-        android:layout_marginTop="@dimen/spacing_lg"
-        android:background="@drawable/bg_credential_info"
-        android:padding="@dimen/spacing_sm"
-        android:importantForAccessibility="no"
-        android:src="@drawable/vn_ic_person_voice"
-        app:tint="@color/primary"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/reviewTitle" />
 
     <TextView
         style="@style/Text.VoiceLock.headline"
@@ -45,7 +33,7 @@
         android:fontFamily="@font/sora_semibold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/voiceKeyIcon" />
+        app:layout_constraintTop_toBottomOf="@id/reviewTitle" />
 
     <androidx.appcompat.widget.AppCompatButton
         style="@style/Text.VoiceLock.buttonL"

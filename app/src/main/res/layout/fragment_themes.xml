@@ -10,7 +10,7 @@
     android:fitsSystemWindows="true">
 
 
-    <ImageButton
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/btnBack"
         android:layout_width="@dimen/spacing_max"
         android:layout_height="@dimen/spacing_max"
@@ -20,7 +20,6 @@
         android:padding="@dimen/spacing_md"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_arrow_back_line"
-        android:tint="@color/textPrimary"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -123,7 +122,7 @@
                                 android:textColor="@color/vn_neutral05" />
                         </LinearLayout>
 
-                        <ImageView
+                        <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                             android:id="@+id/ivAiQuoteSparkle"
                             android:layout_width="@dimen/vn_dp_24"
                             android:layout_height="@dimen/vn_dp_24"
@@ -157,13 +156,12 @@
                                 android:paddingEnd="@dimen/vn_dp_14"
                                 android:paddingBottom="@dimen/vn_dp_14">
 
-                                <ImageView
+                                <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                                     android:layout_width="@dimen/vn_dp_12"
                                     android:layout_height="@dimen/vn_dp_12"
                                     android:layout_marginTop="@dimen/vn_dp_4"
                                     android:contentDescription="@null"
-                                    android:src="@drawable/vn_ic_quote"
-                                    app:tint="@color/vn_primary01" />
+                                    android:src="@drawable/vn_ic_quote" />
 
                                 <TextView
                                     android:id="@+id/tvSampleQuote"
@@ -179,18 +177,17 @@
                                     android:text="@string/vn_th_sample_quote"
                                     android:textColor="@color/vn_primary01" />
 
-                                <ImageView
+                                <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                                     android:layout_width="@dimen/vn_dp_12"
                                     android:layout_height="@dimen/vn_dp_12"
                                     android:layout_gravity="bottom|end"
                                     android:contentDescription="@null"
                                     android:rotation="180"
-                                    android:src="@drawable/vn_ic_quote"
-                                    app:tint="@color/vn_primary01" />
+                                    android:src="@drawable/vn_ic_quote" />
                             </FrameLayout>
                         </FrameLayout>
 
-                        <ImageView
+                        <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                             android:id="@+id/btnAiQuoteNext"
                             android:layout_width="@dimen/vn_dp_40"
                             android:layout_height="@dimen/vn_dp_40"
@@ -199,8 +196,7 @@
                             android:background="@drawable/vn_bg_radius_1000_white"
                             android:contentDescription="@string/ai_quote"
                             android:padding="@dimen/vn_dp_6"
-                            android:src="@drawable/vn_ic_arrow_right_gray"
-                            app:tint="@color/vn_black" />
+                            android:src="@drawable/vn_ic_arrow_right_gray" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -267,7 +263,7 @@
                                 android:textColor="@color/vn_neutral05" />
                         </LinearLayout>
 
-                        <ImageView
+                        <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                             android:id="@+id/ivLockThemeSparkle"
                             android:layout_width="@dimen/vn_dp_24"
                             android:layout_height="@dimen/vn_dp_24"
@@ -326,7 +322,7 @@
                             android:layout_height="0dp"
                             android:layout_weight="1" />
 
-                        <ImageView
+                        <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                             android:id="@+id/btnLockThemeNext"
                             android:layout_width="@dimen/vn_dp_40"
                             android:layout_height="@dimen/vn_dp_40"
@@ -335,8 +331,7 @@
                             android:background="@drawable/vn_bg_radius_1000_white"
                             android:contentDescription="@string/lock_screen_theme"
                             android:padding="@dimen/vn_dp_6"
-                            android:src="@drawable/vn_ic_arrow_right_gray"
-                            app:tint="@color/vn_black" />
+                            android:src="@drawable/vn_ic_arrow_right_gray" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

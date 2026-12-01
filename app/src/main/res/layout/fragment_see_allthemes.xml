@@ -11,7 +11,7 @@
     android:fitsSystemWindows="true"
     tools:context=".ui.afterlogin.SeeAllthemesFragment">
 
-    <ImageView
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/ivBack"
         android:layout_width="48dp"
         android:layout_height="48dp"
@@ -72,18 +72,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/rvCategories" />
-
-    <ProgressBar
-        android:id="@+id/progressThemes"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:indeterminateTint="@color/primary"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rvCategories"
-        tools:visibility="visible" />
 
     <TextView
         android:id="@+id/tvThemesMessage"

@@ -1,5 +1,17 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="56dp" android:height="56dp" android:viewportWidth="56" android:viewportHeight="56">
-<path android:fillColor="@color/primary" android:pathData="M28,6 C25,6 25,9 25,11 C17,13 14,20 14,29 L11,40 L45,40 L42,29 C42,20 39,13 31,11 C31,9 31,6 28,6 M23,44 A5,5 0,0 0,33,44 Z"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt" android:width="56dp" android:height="56dp" android:viewportWidth="56" android:viewportHeight="56">
+    <path android:pathData="M28,6 C25,6 25,9 25,11 C17,13 14,20 14,29 L11,40 L45,40 L42,29 C42,20 39,13 31,11 C31,9 31,6 28,6 M23,44 A5,5 0,0 0,33,44 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="11"
+                android:startY="6"
+                android:endX="45"
+                android:endY="49"
+                android:startColor="@color/brand_gradient_start"
+                android:centerColor="@color/brand_gradient_center"
+                android:endColor="@color/brand_gradient_end" />
+        </aapt:attr>
+    </path>
 <path android:fillColor="@color/surfaceElevated" android:pathData="M44,9 A9,9 0,1 1,44,27 A9,9 0,1 1,44,9"/>
 <path android:fillColor="@color/error" android:pathData="M44,12 A6,6 0,1 1,44,24 A6,6 0,1 1,44,12"/>
 </vector>

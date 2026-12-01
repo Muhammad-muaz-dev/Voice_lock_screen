@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/progress">
+        <rotate
+            android:fromDegrees="-90"
+            android:toDegrees="-90">
+            <shape
+                android:innerRadiusRatio="2.26"
+                android:shape="ring"
+                android:thickness="@dimen/spacing_xs"
+                android:useLevel="true">
+                <gradient
+                    android:type="sweep"
+                    android:startColor="@color/brand_gradient_start"
+                    android:centerColor="@color/brand_gradient_center"
+                    android:endColor="@color/brand_gradient_end" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

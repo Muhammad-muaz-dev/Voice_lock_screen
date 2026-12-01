@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="@dimen/spacing_max"
+            android:height="@dimen/spacing_max"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <group
+                android:name="spinner"
+                android:pivotX="24"
+                android:pivotY="24">
+                <path
+                    android:pathData="M24,4 A20,20 0,1 1,4 24"
+                    android:strokeWidth="4"
+                    android:strokeLineCap="round">
+                    <aapt:attr name="android:strokeColor">
+                        <gradient
+                            android:startX="4"
+                            android:startY="4"
+                            android:endX="44"
+                            android:endY="44"
+                            android:startColor="@color/brand_gradient_start"
+                            android:centerColor="@color/brand_gradient_center"
+                            android:endColor="@color/brand_gradient_end" />
+                    </aapt:attr>
+                </path>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="spinner">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:valueType="floatType"
+                android:duration="1000"
+                android:interpolator="@android:interpolator/linear"
+                android:repeatCount="infinite" />
+        </aapt:attr>
+    </target>
+</animated-vector>

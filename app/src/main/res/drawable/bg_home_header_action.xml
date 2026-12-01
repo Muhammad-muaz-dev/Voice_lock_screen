@@ -2,6 +2,6 @@
     android:inset="3dp">
     <shape android:shape="rectangle">
         <solid android:color="@color/home_header_glass" />
-        <corners android:radius="12dp" />
+        <corners android:radius="8dp" />
     </shape>
 </inset>

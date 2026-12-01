@@ -49,7 +49,7 @@
             app:cornerRadius="@dimen/radius_xl"
             app:iconGravity="textStart"
             app:iconSize="@dimen/spacing_md"
-            app:iconTint="@color/primary_dark"
+            app:iconTint="@null"
             app:strokeColor="@color/radioRing" />
 
         <com.google.android.material.button.MaterialButton
@@ -70,7 +70,7 @@
             app:cornerRadius="@dimen/radius_xl"
             app:iconGravity="textStart"
             app:iconSize="@dimen/spacing_md"
-            app:iconTint="@color/primary_dark"
+            app:iconTint="@null"
             app:strokeColor="@color/radioRing" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -285,8 +285,7 @@
         app:layout_constraintEnd_toEndOf="@id/entryKey9"
         android:padding="@dimen/spacing_xl"
         android:src="@drawable/ic_pin_backspace"
-        android:contentDescription="@string/pin_setup_delete"
-        app:tint="@color/textPrimary" />
+        android:contentDescription="@string/pin_setup_delete" />
 
     <TextView
         android:id="@+id/clearPin"

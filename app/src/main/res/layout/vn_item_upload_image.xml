@@ -27,14 +27,13 @@
             app:cardElevation="0dp"
             app:strokeColor="@android:color/transparent">
 
-            <ImageView
+            <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                 android:id="@+id/ivUploadArrowHead"
                 android:layout_width="@dimen/vn_dp_24"
                 android:layout_height="@dimen/vn_dp_24"
                 android:layout_margin="@dimen/vn_dp_12"
                 android:importantForAccessibility="no"
-                android:src="@drawable/vn_ic_upload"
-                app:tint="@color/vn_neutral01" />
+                android:src="@drawable/vn_ic_upload" />
         </com.google.android.material.card.MaterialCardView>
 
         <TextView

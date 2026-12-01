@@ -147,7 +147,8 @@ PIN and pattern enrollment use the shared screen background, a start-aligned tit
 back action, and a primary_light instruction panel. Center the entry or
 confirmation prompt below the panel. PIN entry uses a 4/6-digit segmented
 selector, 14 dp masked progress dots, 72 dp circular keypad targets, Delete,
-and Clear. Hide the selector during confirmation. Pattern enrollment uses a
+and Clear. Use the brand gradient for PIN icons and filled progress dots. Keep
+empty dots visually distinct. Hide the selector during confirmation. Pattern enrollment uses a
 square grid up to 304 dp wide, thin rings, violet centers, and an outlined
 Start over action during confirmation. Present validation feedback in the
 prompt using error text and the semantic error color.
@@ -163,6 +164,13 @@ provide keypad entry as an accessible alternative to dragging the hands.
 Use the shared backdrop for setup, photo history, photo details, and settings.
 Use the brand gradient for primary Intruder Selfie actions and keep photo previews
 in their original colors. Settings separates the attempt-limit card from the alert card. The attempt menu opens below the dropdown icon, and the voice and sound option sheets provide individual previews and a Save action.
+
+### Themes
+
+Use the brand gradient on Themes icons and an emphasized violet gradient for
+the selected category. Resting categories use a light gradient with dark text.
+Show shimmer in wallpaper cells while fetching the list, the next page, or an
+individual thumbnail. Use the same cell size and corner radius for loading and content.
 
 ### In-app camera
 
@@ -263,11 +271,12 @@ at 14 sp for the state chip and Sora regular at 14 sp for the banner subtitle.
 Settings uses a 138 dp minimum premium banner with existing theme previews at the
 left and native title/description/Upgrade action at the right. Group General
 settings and Other in rounded surface containers; each row is at least 68 dp with
-a 24 dp primaryLight icon, bodyL title, bodyS secondary description, and chevron.
+a leading icon on a primaryLight tile, bodyL title, bodyS secondary description, and chevron.
+Use the brand gradient on Settings row icons, chevrons, and the back arrow.
 Keep Rate Us inside the Other group as the fourth row. Content scrolls as needed.
 
 The home notification explanation is a bottom sheet: surfaceElevated, top radius
-24 dp, centered overlapping 104 dp badge with a violet bell and error-colored dot,
+24 dp, centered overlapping 104 dp badge with a brand-gradient bell and error-colored dot,
 titleXL heading, bodyL explanation, Later and Allow pills with 48 dp minimum touch
 height, and 62% dimming behind. Show once on home on Android 13+ when permission
 is missing and the explanation has not been answered. Later/cancellation records
@@ -317,4 +326,6 @@ The app theme sets only `android:fontFamily` (Sora family). Do not add the AppCo
 `android:fontFamily`, which silently forces every `sora_semibold`/`sora_bold` back to
 regular weight.
 
-Voice setup uses separate recording and voice-key review states. Final speech results open review automatically. Keep the shared native ad above the current step, without a step-indicator row. Review uses a bordered voice-key card, a primary Continue action, and a tinted Record Again action.
+Voice setup uses separate recording and voice-key review states. Final speech results open review automatically. Keep the shared native ad above the current step, without a step-indicator row. Use the brand gradient on the recording microphone orb, language picker icons, live waveform, and recording timer ring. The waveform sits on a primary_light disc while recording. Review uses a bordered voice-key card, a gradient Continue action, and a tinted Record Again action.
+
+App-rendered native ad CTAs use solid fills. The shared fallback uses primary, and configured placements can supply a solid color and its paired text color.

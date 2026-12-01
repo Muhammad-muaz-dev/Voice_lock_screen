@@ -9,7 +9,11 @@
     <item android:id="@android:id/progress">
         <scale android:scaleWidth="100%">
             <shape android:shape="rectangle">
-                <solid android:color="@color/primary" />
+                <gradient
+                    android:angle="0"
+                    android:startColor="@color/brand_gradient_start"
+                    android:centerColor="@color/brand_gradient_center"
+                    android:endColor="@color/brand_gradient_end" />
                 <corners android:radius="100dp" />
             </shape>
         </scale>
