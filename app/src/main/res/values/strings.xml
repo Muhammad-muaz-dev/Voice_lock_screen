@@ -872,6 +872,10 @@
     <string name="vn_th_topic_dreams_desc">Dreams and aspirations</string>
     <string name="vn_th_topic_hope_desc">Optimism and belief</string>
     <string name="language_system_default">System default</string>
+    <string name="language_choose_title">Choose Language</string>
+    <string name="language_default_section">Default</string>
+    <string name="language_other_section">Other languages</string>
+    <string name="language_default_description">Use your phone language</string>
     <string name="lockout_too_many_attempts">Too many attempts. Locked out.</string>
     <string name="home_voice_accessibility_status">%1$s. %2$s</string>
     <string name="lock_quote_passion">Love what you do, and the rest follows.</string>
@@ -902,6 +906,8 @@
     <string name="home_fingerprint">Fingerprint</string>
     <string name="home_time_lock">Time Lock</string>
     <string name="home_intruder_selfie">Intruder Selfie</string>
+    <string name="home_pattern">Pattern</string>
+    <string name="home_voice_reference_off">Turn on to protect your phone with your voice</string>
     <string name="home_not_active">Not Active</string>
     <string name="home_set_voice_lock">Set Voice Lock</string>
     <string name="home_personalize_lock">Personalize your lock</string>

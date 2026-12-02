@@ -7,8 +7,10 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.DimenRes
 import androidx.annotation.LayoutRes
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import com.futurecode.voicelockscreen.R
 import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.AdView
@@ -31,10 +33,11 @@ object AdViews {
         container: ViewGroup,
         ad: NativeAd,
         config: ScreenAdConfig,
-        @LayoutRes mediaLayout: Int = R.layout.layout_native_ad_media
+        @LayoutRes mediaLayout: Int = R.layout.layout_native_ad_media,
+        @DimenRes mediaSize: Int = 0
     ) {
         val layoutRes = if (config.nativeHasMedia) mediaLayout else R.layout.layout_native_ad_small
-        showNative(container, ad, layoutRes)
+        showNative(container, ad, layoutRes, mediaSize)
         container.findViewById<Button>(R.id.adCallToAction)?.let { styleCta(it, config) }
     }
 
@@ -42,20 +45,22 @@ object AdViews {
     fun showNativeShimmer(
         container: ViewGroup,
         config: ScreenAdConfig,
-        @LayoutRes mediaLayout: Int = R.layout.layout_native_ad_media
+        @LayoutRes mediaLayout: Int = R.layout.layout_native_ad_media,
+        @DimenRes mediaSize: Int = 0
     ) {
         val shimmerLayout = when {
             !config.nativeHasMedia -> R.layout.layout_native_ad_shimmer_small
             mediaLayout == R.layout.layout_native_ad_onboarding -> R.layout.layout_native_ad_shimmer_onboarding
             else -> R.layout.layout_native_ad_shimmer_media
         }
-        showNativeShimmer(container, shimmerLayout)
+        showNativeShimmer(container, shimmerLayout, mediaSize)
     }
 
     /** Inflates a format-specific loading skeleton into [container]. */
-    fun showNativeShimmer(container: ViewGroup, @LayoutRes layoutRes: Int) {
+    fun showNativeShimmer(container: ViewGroup, @LayoutRes layoutRes: Int, @DimenRes mediaSize: Int = 0) {
         clear(container)
         val shimmer = LayoutInflater.from(container.context).inflate(layoutRes, container, false)
+        resizeNativeMedia(shimmer.findViewById(R.id.adMediaSkeleton), mediaSize)
         container.addView(shimmer)
         container.isVisible = true
     }
@@ -64,8 +69,9 @@ object AdViews {
     private fun styleCta(cta: Button, config: ScreenAdConfig) {
         cta.background = android.graphics.drawable.GradientDrawable().apply {
             setColor(config.ctaColor)
-            cornerRadius = cta.resources.getDimension(R.dimen.radius_xs)
+            cornerRadius = cta.resources.getDimension(R.dimen.radius_xl)
         }
+        cta.backgroundTintList = null
         cta.setTextColor(config.ctaTextColor)
         val font = when (config.ctaTextStyle) {
             "bold" -> R.font.sora_bold
@@ -76,7 +82,12 @@ object AdViews {
         cta.typeface = androidx.core.content.res.ResourcesCompat.getFont(cta.context, font)
     }
 
-    fun showNative(container: ViewGroup, ad: NativeAd, @LayoutRes layoutRes: Int = R.layout.layout_native_ad_small) {
+    fun showNative(
+        container: ViewGroup,
+        ad: NativeAd,
+        @LayoutRes layoutRes: Int = R.layout.layout_native_ad_small,
+        @DimenRes mediaSize: Int = 0
+    ) {
         clear(container)
         val adView = LayoutInflater.from(container.context).inflate(layoutRes, container, false) as NativeAdView
         val headline = adView.findViewById<TextView>(R.id.adHeadline)
@@ -84,6 +95,7 @@ object AdViews {
         val icon = adView.findViewById<ImageView>(R.id.adIcon)
         val cta = adView.findViewById<Button>(R.id.adCallToAction)
         val media = adView.findViewById<MediaView?>(R.id.adMedia)
+        resizeNativeMedia(media, mediaSize)
 
         headline.text = ad.headline
         body.text = ad.body
@@ -103,6 +115,15 @@ object AdViews {
         container.tag = ad
         container.addView(adView)
         container.isVisible = true
+    }
+
+    private fun resizeNativeMedia(media: View?, @DimenRes mediaSize: Int) {
+        if (media == null || mediaSize == 0) return
+        val size = media.resources.getDimensionPixelSize(mediaSize)
+        media.updateLayoutParams {
+            width = size
+            height = size
+        }
     }
 
     /** Loads an anchored adaptive banner across [container]'s width. [onResult] tells whether it filled. */

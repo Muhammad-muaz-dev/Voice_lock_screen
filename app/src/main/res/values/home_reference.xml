@@ -17,10 +17,20 @@
     <color name="home_chip_glass">#24FFFFFF</color>
     <color name="home_banner_glass">#68FFFFFF</color>
     <color name="home_glass_border">#25A86ACC</color>
+    <color name="home_reference_glass_edge">#ADFFFFFF</color>
+    <color name="home_reference_glass_bottom">#52FFFFFF</color>
+    <color name="home_divider">#597130F4</color>
+    <color name="home_reference_switch_off">#AE9FC3</color>
+    <color name="home_reference_ring_end">#3CF32DC2</color>
+    <dimen name="home_reference_elevation">1dp</dimen>
+    <dimen name="home_reference_switch_width">52dp</dimen>
+    <dimen name="home_reference_switch_height">27dp</dimen>
+    <dimen name="home_reference_switch_thumb">22dp</dimen>
 
     <style name="Text.VoiceLock.Home.Brand" parent="Text.VoiceLock.titleXL">
         <item name="android:fontFamily">@font/sora_bold</item>
-        <item name="android:textSize">22sp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.025</item>
         <item name="android:textColor">@color/home_ink</item>
         <item name="android:includeFontPadding">false</item>
     </style>
@@ -28,13 +38,16 @@
     <style name="Text.VoiceLock.Home.Headline" parent="Text.VoiceLock.headline">
         <item name="android:fontFamily">@font/sora_bold</item>
         <item name="android:textSize">20sp</item>
+        <item name="android:lineHeight">24sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:letterSpacing">-0.025</item>
         <item name="android:textColor">@color/home_ink</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="Text.VoiceLock.Home.Status" parent="Text.VoiceLock.bodyM">
         <item name="android:fontFamily">@font/sora_semibold</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/home_muted_ink</item>
         <item name="android:includeFontPadding">false</item>
     </style>
@@ -42,14 +55,26 @@
     <style name="Text.VoiceLock.Home.Feature" parent="Text.VoiceLock.titleS">
         <item name="android:fontFamily">@font/sora_bold</item>
         <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">-0.035</item>
         <item name="android:textColor">@color/home_ink</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="Text.VoiceLock.Home.BannerTitle" parent="Text.VoiceLock.titleM">
         <item name="android:fontFamily">@font/sora_bold</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.025</item>
         <item name="android:textColor">@color/home_ink</item>
         <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Text.VoiceLock.Home.VoiceTitle" parent="Text.VoiceLock.Home.BannerTitle">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Text.VoiceLock.Home.BannerSubtitle" parent="Text.VoiceLock.Home.Status">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">20sp</item>
+        <item name="lineHeight">20sp</item>
     </style>
 </resources>

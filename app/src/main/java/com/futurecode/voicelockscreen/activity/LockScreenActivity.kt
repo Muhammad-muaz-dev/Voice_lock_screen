@@ -35,7 +35,6 @@ import androidx.lifecycle.lifecycleScope
 import com.futurecode.voicelockscreen.ui.afterlogin.bindTimeUnlock
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.ui.afterlogin.VoiceOfflineDialog
-import com.futurecode.voicelockscreen.utils.CameraSpeech
 import com.futurecode.voicelockscreen.databinding.ViewLockScreenBinding
 import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecurePatternStore
@@ -57,7 +56,7 @@ class LockScreenActivity : BaseActivity() {
     private val speechSession by lazy { SpeechSession(this) }
     private var fallbackOverlay: FrameLayout? = null
     private var isUnlocking = false
-    private var didStartVoiceForCurrentResume = false
+    private var didHandleLaunchForCurrentResume = false
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -115,14 +114,14 @@ class LockScreenActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!didStartVoiceForCurrentResume && fallbackOverlay == null && !isUnlocking) {
-            didStartVoiceForCurrentResume = true
+        if (!didHandleLaunchForCurrentResume && fallbackOverlay == null && !isUnlocking) {
+            didHandleLaunchForCurrentResume = true
             val fingerprint = intent.getBooleanExtra(EXTRA_FINGERPRINT, false)
             intent.removeExtra(EXTRA_FINGERPRINT)
             val initialMethod = intent.getStringExtra(EXTRA_INITIAL_METHOD)
             intent.removeExtra(EXTRA_INITIAL_METHOD)
             val startUnlock = Runnable {
-                if (!didStartVoiceForCurrentResume || isFinishing || isDestroyed) return@Runnable
+                if (!didHandleLaunchForCurrentResume || isFinishing || isDestroyed) return@Runnable
                 when (initialMethod) {
                     LockMethod.TIME.name -> showTimeUnlock()
                     LockMethod.PIN.name -> {
@@ -135,8 +134,9 @@ class LockScreenActivity : BaseActivity() {
                         LockScreenUi.select(binding, selectedMethod)
                         showPatternUnlockDialog()
                     }
+                    // The overlay supplies VOICE only after the user taps its microphone.
+                    LockMethod.VOICE.name -> startVoiceUnlock()
                     else -> if (fingerprint) startFingerprintUnlock()
-                    else startVoiceUnlock(showOfflineDialog = initialMethod == LockMethod.VOICE.name)
                 }
             }
             val handoff = IntentCompat.getParcelableExtra(intent, EXTRA_FIRST_FRAME_RECEIVER, ResultReceiver::class.java)
@@ -162,7 +162,7 @@ class LockScreenActivity : BaseActivity() {
     }
 
     override fun onPause() {
-        didStartVoiceForCurrentResume = false
+        didHandleLaunchForCurrentResume = false
         super.onPause()
     }
 
@@ -224,13 +224,8 @@ class LockScreenActivity : BaseActivity() {
         }
     }
 
-    private fun startVoiceUnlock(showOfflineDialog: Boolean = true) {
-        if (showOfflineDialog) {
-            if (!VoiceOfflineDialog.check(this, supportFragmentManager)) return
-        } else if (!CameraSpeech.hasInternet(this)) {
-            binding.tvSpeakHint.setText(R.string.voice_offline_title)
-            return
-        }
+    private fun startVoiceUnlock() {
+        if (!VoiceOfflineDialog.check(this, supportFragmentManager)) return
         if (!SecureVoiceStore.hasPhrase(this)) {
             binding.tvSpeakHint.text = getString(R.string.save_voice_first)
             return

@@ -31,7 +31,9 @@ class SecurityQuestionFragment :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        question = savedInstanceState?.getString(KEY_QUESTION) ?: prefs.getString(PREF_QUESTION, null)
+        question = savedInstanceState?.getString(KEY_QUESTION)
+            ?: prefs.getString(PREF_QUESTION, null)
+            ?: resources.getStringArray(R.array.security_questions).firstOrNull()
         binding.etAnswer.setText(savedInstanceState?.getString(KEY_ANSWER) ?: prefs.getString(PREF_ANSWER, ""))
         setupActions()
         render()

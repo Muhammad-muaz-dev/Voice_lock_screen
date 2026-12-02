@@ -91,7 +91,7 @@
             android:layout_width="0dp"
             android:layout_height="44dp"
             android:layout_marginTop="@dimen/spacing_sm"
-            app:shimmerCornerRadius="@dimen/radius_xs"
+            app:shimmerCornerRadius="@dimen/radius_xl"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

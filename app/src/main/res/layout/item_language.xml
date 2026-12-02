@@ -9,10 +9,9 @@
     android:layout_marginBottom="@dimen/spacing_sm"
     android:background="@drawable/bg_language_picker_row"
     android:clickable="true"
-    android:elevation="2dp"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    android:minHeight="@dimen/language_row_height"
+    android:minHeight="54dp"
     android:paddingHorizontal="@dimen/spacing_lg"
     android:paddingVertical="@dimen/spacing_sm">
 
@@ -31,7 +30,6 @@
         android:layout_height="@dimen/language_indicator_size"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_language_done"
-        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -46,9 +44,22 @@
         android:fontFamily="@font/sora_medium"
         android:textColor="@color/primary_text"
         android:textSize="16sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvLanguageSubtitle"
         app:layout_constraintEnd_toStartOf="@id/ivSelectedCheck"
         app:layout_constraintStart_toEndOf="@id/languageFlag"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="English" />
+
+    <TextView
+        android:id="@+id/tvLanguageSubtitle"
+        style="@style/Text.VoiceLock.bodyS"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/secondary_text"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/tvLanguageName"
+        app:layout_constraintStart_toStartOf="@id/tvLanguageName"
+        app:layout_constraintTop_toBottomOf="@id/tvLanguageName"
         tools:text="English" />
 </androidx.constraintlayout.widget.ConstraintLayout>

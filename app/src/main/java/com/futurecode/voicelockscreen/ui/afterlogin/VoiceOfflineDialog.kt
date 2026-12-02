@@ -16,7 +16,8 @@ class VoiceOfflineDialog : DialogFragment() {
         content.findViewById<View>(R.id.retryVoice).setOnClickListener {
             if (CameraSpeech.hasInternet(requireContext())) {
                 dismiss()
-                parentFragmentManager.setFragmentResult(RESULT, Bundle())
+                val resultKey = arguments?.getString(ARG_RESULT_KEY) ?: RESULT
+                parentFragmentManager.setFragmentResult(resultKey, Bundle())
             }
         }
         return dialog
@@ -24,11 +25,18 @@ class VoiceOfflineDialog : DialogFragment() {
 
     companion object {
         const val RESULT = "voice_offline_retry"
+        private const val ARG_RESULT_KEY = "result_key"
 
-        fun check(context: android.content.Context, manager: FragmentManager): Boolean {
+        fun check(
+            context: android.content.Context,
+            manager: FragmentManager,
+            resultKey: String = RESULT
+        ): Boolean {
             if (CameraSpeech.hasInternet(context)) return true
             if (!manager.isStateSaved && manager.findFragmentByTag(RESULT) == null) {
-                VoiceOfflineDialog().showNow(manager, RESULT)
+                VoiceOfflineDialog().apply {
+                    arguments = Bundle().apply { putString(ARG_RESULT_KEY, resultKey) }
+                }.showNow(manager, RESULT)
             }
             return false
         }

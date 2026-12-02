@@ -127,7 +127,7 @@ artwork, not touch areas.
 | Chip/tag | Compact rounded pill; violet for “New”, gold with dark text for “Pro”; icon optional. |
 | Bottom navigation | Light lavender bar flush to the screen sides and bottom; selected item uses a violet icon and bold label without an item background. Other items use ink icons/labels. Keep caption labels and consistent icon sizes. |
 | Waveform/progress | accentCyan signal bars on a dark background. Provide a text/state equivalent for recording or loading. |
-| Native ad loading | Keep the skeleton at the selected native-ad layout's exact outer and media bounds. Use `radius_xs` (8 dp) for ad container, media, icon, badge, CTA, and skeleton corners. Mirror the icon, badge, headline, description lines, and CTA geometry; animate blocks from `surfaceDisabled` to `surface`. Language and Onboarding native-ad CTAs use `primary_light` fill with `primary_text` labels. Hide the slot on load failure or when ads are disabled. Home and Language native ads use the same media layout. |
+| Native ad loading | Keep the skeleton at the selected native-ad layout's exact outer and media bounds. Use `radius_xs` (8 dp) for ad container, media, icon, badge, and their skeleton corners. Use radius_xl (24 dp) for CTA buttons and their skeletons. Mirror the icon, badge, headline, description lines, and CTA geometry; animate blocks from `surfaceDisabled` to `surface`. Language and Onboarding native-ad CTAs use `primary_light` fill with `primary_text` labels. Hide the slot on load failure or when ads are disabled. Home reuses the Themes native ad layout and skeleton. The Home slot sits between the feature grid and Themes card and is controlled by the `native_home` Remote Config Boolean. |
 | Divider | border color, 1 dp; align with the content it separates. |
 | Radio | Unselected radioRing outline; selected primarySelected ring and filled center. |
 | Permission dialog | Elevated rounded dark surface, short title and secondary explanation; subdued Cancel and gradient Allow; scrim behind. |
@@ -164,6 +164,23 @@ provide keypad entry as an accessible alternative to dragging the hands.
 Use the shared backdrop for setup, photo history, photo details, and settings.
 Use the brand gradient for primary Intruder Selfie actions and keep photo previews
 in their original colors. Settings separates the attempt-limit card from the alert card. The attempt menu opens below the dropdown icon, and the voice and sound option sheets provide individual previews and a Save action.
+
+### Home
+
+Home follows the Voice Lock HTML reference with the existing app backdrop and
+mic pulses. Keep the Home header fixed below the status bar and scroll the
+mic, feature grid, ad, and Themes card below it. Place a 50 dp minimum voice
+switch row above a two-column grid of
+56 dp minimum feature tiles with 12 dp row gaps, then a single 100 dp minimum
+Themes banner with the reference wallpaper artwork. Use soft lavender Home card
+surfaces with light borders, 1 dp elevation, and 85% shadow outline alpha.
+Use the feature accent colors on the icon backgrounds.
+Use the light violet `primary_light` fill for the Home switch badge.
+Keep labels wrappable and scale pressable surfaces to 96% over 150 ms.
+Keep Intruder Selfie on one line and scroll its label horizontally when it
+overflows the tile.
+The Home switch uses a 52 × 27 dp pill and a 22 dp thumb inside a 48 dp-high
+touch target. The thumb moves toward the trailing edge when enabled.
 
 ### Themes
 
@@ -203,19 +220,14 @@ Use `view_success_page` when the success screen fills its own viewport.
 
 ### Language picker extension
 
-The language picker uses white 48 dp minimum rows with 16 dp corners, 2 dp
-elevation, 16 dp horizontal padding, 8 dp vertical padding, and 8 dp row gaps.
-Use 28 dp circular flags and an 18 dp trailing check for the selected row.
-Regional choices are indented 32 dp. The flat app language screen uses leading
-circular flags, with a globe for System default. Keep every row white; the check
-and accessible selected state identify the current choice.
+The app language screen groups System default and Other languages in a scrolling
+list beneath a fixed title and confirmation tick. Use outlined white rows with
+24 dp corners, a circular flag, a native name and localized subtitle, and a
+trailing selection indicator. The selected row uses a light violet fill, violet
+border, and accessible selected state. Rows grow for wrapped labels and font
+scaling. Preselect System default when no locale is saved and apply the chosen
+locale when the header tick is pressed.
 
-Rows grow for wrapped labels/font scaling. Group rows toggle expansion; leaf
-rows select a locale. Apply the selected locale when Continue is pressed. Flags
-retain national colors and are decorative; language names label each row.
-Leave all languages unselected when no language preference exists; continuing
-without a choice uses the device language. Show the animated primary-colored hand
-beside English until the user chooses a language; size the hint at 36 × 33 dp.
 The security-question picker reuses the full-screen language-sheet shell with its
 close/title header, search field, rounded option rows, and bottom action.
 
@@ -248,25 +260,10 @@ Onboarding native ads with media use a 130 dp square media area next to a compac
 column for the advertiser icon, Ad badge, title, description, and CTA. Descriptions
 use up to two lines. The ad slot wraps its content and the CTA keeps a 48 dp touch target.
 The loading skeleton uses the same 130 dp media size and column geometry.
+The language placement uses the same layout with 140 dp square media in both
+the loaded ad and its skeleton, plus an 8 dp gap below the ad slot.
 
-### Home, settings, and notification extension
-
-Home uses the supplied lavender-pink reference and the full-bleed app_bg artwork.
-The scroll viewport respects Android status, navigation and cutout insets. The header
-uses a waveform wordmark and translucent premium and settings buttons. The centered
-voice hero scales to 39.9%, 33.4%, and 27.5% of the page width for its halo, inner ring, and orb. At the 360 dp reference width, those measure 144, 120, and 99 dp. Three staggered violet-to-pink circular ripples expand and fade behind the stationary microphone while Home is resumed. The side wave artwork stays still.
-The microphone orb opens enrollment and toggles a configured voice lock. The headline and state chip sit above two rows of three
-shortcuts. Each shortcut has a 65 dp glass circle, a 1 dp white outline and a centered
-wrapping label. A glass Themes banner pairs three wallpaper previews with the title,
-subtitle and arrow. Match the artwork and spacing against the 719 × 1600 reference at a 360 dp baseline. The status chip uses an 18 dp shield in a 36 dp minimum-height pill. Home omits the legacy bottom tab bar and ad placements to match
-this composition.
-
-The shared palette is defined in colors.xml, and Home typography and glass treatments are defined in home_reference.xml. The brand
-gradient runs from #5945F4 through #982DF2 to #F32DC2. Ink is #100D2D, secondary ink
-is #454064, shortcut violet is #7130F4, and the fingerprint accent is #FF4B86.
-Use Sora bold at 22 sp for the wordmark, 27 sp for the hero headline, 14 sp for shortcuts, and 18 sp for the banner title. Use Sora semibold
-at 14 sp for the state chip and Sora regular at 14 sp for the banner subtitle.
-
+### Settings and notification extension
 
 Settings uses a 138 dp minimum premium banner with existing theme previews at the
 left and native title/description/Upgrade action at the right. Group General

@@ -82,4 +82,5 @@
     <dimen name="onboarding_voice_mic_ring_outer">132dp</dimen>
     <dimen name="onboarding_voice_glow_size">228dp</dimen>
     <dimen name="native_ad_onboarding_media_size">130dp</dimen>
+    <dimen name="native_ad_language_media_size">140dp</dimen>
 </resources>
