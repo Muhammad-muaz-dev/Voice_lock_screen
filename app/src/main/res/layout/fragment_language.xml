@@ -74,8 +74,7 @@
             android:importantForAccessibility="no"
             android:scaleType="fitCenter"
             android:src="@drawable/img_camera_tap_hand"
-            android:visibility="gone"
-            app:tint="@color/primary" />
+            android:visibility="gone" />
     </FrameLayout>
 
     <!-- Native ad (preloaded on Splash). Hidden when off or not filled. -->

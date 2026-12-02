@@ -28,7 +28,6 @@ import androidx.navigation.fragment.findNavController
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.FragmentHomeBinding
 import com.futurecode.voicelockscreen.R
-import com.futurecode.voicelockscreen.ui.intruder.IntruderSettings
 import com.futurecode.voicelockscreen.security.SecureVoiceStore
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.utils.DarkDialogs
@@ -219,10 +218,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         bindNavigation(binding.themesBanner, R.id.action_homeFragment_to_themesFragment)
         binding.timeLock.setOnClickListener { openFeatureWithPermission(PermissionFragment.TARGET_TIME, R.id.timeLockFragment) }
         binding.intruderSelfie.setOnClickListener {
-            val settings = IntruderSettings(requireContext())
-            findNavController().navigate(
-                if (settings.onboarded) R.id.intruderSelfieListFragment else R.id.intruderOnboardingFragment
-            )
+            // Always open the Intruder home screen; it explains and requests permissions itself.
+            findNavController().navigate(R.id.intruderSelfieListFragment)
         }
     }
 

@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">Cintai apa yang kamu lakukan, dan sisanya akan mengikuti.</string>
     <string name="time_lock_hint_setup">Atur jarum, ketuk tengah untuk simpan</string>
     <string name="time_lock_hint_unlock">Atur waktumu, ketuk tengah</string>
+    <string name="time_lock_tutorial_drag">Geser jarum untuk mengatur waktu</string>
+    <string name="time_lock_tutorial_tap">Ketuk tengah untuk menyimpan</string>
+    <string name="time_lock_tutorial_next">Berikutnya</string>
+    <string name="time_lock_tutorial_got_it">Mengerti</string>
+    <string name="time_lock_tutorial_skip">Lewati</string>
+    <string name="time_lock_tutorial_a11y">Tutorial Kunci Waktu. Geser jarum untuk mengatur waktu, lalu ketuk tengah untuk menyimpan.</string>
+    <string name="intruder_permission_settings_title">Akses kamera nonaktif</string>
+    <string name="intruder_permission_settings_body">Izin kamera ditolak. Buka Setelan dan izinkan Kamera untuk menggunakan Selfie Penyusup.</string>
+    <string name="intruder_permission_not_now">Nanti saja</string>
+    <string name="intruder_permission_allow">Izinkan</string>
+    <string name="intruder_open_settings">Buka Setelan</string>
+    <string name="intruder_permission_dialog_title">Izin Diperlukan</string>
+    <string name="intruder_permission_dialog_reason">Izinkan akses kamera untuk merekam upaya buka kunci yang gagal dan notifikasi agar tetap mendapat info.</string>
 </resources>

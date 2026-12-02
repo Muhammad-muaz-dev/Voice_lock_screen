@@ -41,8 +41,16 @@ internal class IntruderSettings(private val context: Context) {
         get() = prefs.getInt("sound_option", 0)
         set(value) { prefs.edit().putInt("sound_option", value).apply() }
 
+    /** True once the camera prompt has been launched from the Intruder home screen. */
+    var cameraAsked: Boolean
+        get() = prefs.getBoolean("camera_asked", false)
+        set(value) { prefs.edit().putBoolean("camera_asked", value).apply() }
+
     fun hasCameraPermission() =
         ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+
+    fun hasNotificationPermission() = Build.VERSION.SDK_INT < 33 ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 }
 
 internal data class IntruderPhoto(val file: File, val time: Long, val attempt: Int, val method: String) {

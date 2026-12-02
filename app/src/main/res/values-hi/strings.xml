@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">जो करते हो, उससे प्यार करो। बाकी सब अपने आप होगा।</string>
     <string name="time_lock_hint_setup">सुइयाँ सेट करें, सेव के लिए बीच दबाएँ</string>
     <string name="time_lock_hint_unlock">अपना समय सेट करें, बीच दबाएँ</string>
+    <string name="time_lock_tutorial_drag">समय सेट करने के लिए सुइयाँ खींचें</string>
+    <string name="time_lock_tutorial_tap">सेव करने के लिए बीच में टैप करें</string>
+    <string name="time_lock_tutorial_next">आगे</string>
+    <string name="time_lock_tutorial_got_it">ठीक है</string>
+    <string name="time_lock_tutorial_skip">छोड़ें</string>
+    <string name="time_lock_tutorial_a11y">टाइम लॉक ट्यूटोरियल। समय सेट करने के लिए सुइयाँ खींचें, फिर सेव करने के लिए बीच में टैप करें।</string>
+    <string name="intruder_permission_settings_title">कैमरा एक्सेस बंद है</string>
+    <string name="intruder_permission_settings_body">कैमरा अनुमति अस्वीकार कर दी गई थी। इंट्रूडर सेल्फ़ी इस्तेमाल करने के लिए सेटिंग खोलें और कैमरा की अनुमति दें।</string>
+    <string name="intruder_permission_not_now">अभी नहीं</string>
+    <string name="intruder_permission_allow">अनुमति दें</string>
+    <string name="intruder_open_settings">सेटिंग खोलें</string>
+    <string name="intruder_permission_dialog_title">अनुमति आवश्यक है</string>
+    <string name="intruder_permission_dialog_reason">अनलॉक की असफल कोशिशें कैप्चर करने के लिए कैमरा एक्सेस और जानकारी पाते रहने के लिए सूचनाओं की अनुमति दें।</string>
 </resources>

@@ -63,6 +63,15 @@ class PrefManager(private val context: Context) {
                 .apply()
         }
 
+    /** Set once the first-run Time Lock tutorial is finished or skipped. */
+    var isTimeLockTutorialShown: Boolean
+        get() = sharedPref.getBoolean(KEY_TIME_LOCK_TUTORIAL_SHOWN, false)
+        set(value) {
+            sharedPref.edit()
+                .putBoolean(KEY_TIME_LOCK_TUTORIAL_SHOWN, value)
+                .apply()
+        }
+
     var isNotificationStarts: Boolean
         get() = sharedPref.getBoolean(AppConstants.IS_NOTIFICATION_STARTS.name, false)
         set(value) {
@@ -381,6 +390,7 @@ class PrefManager(private val context: Context) {
     companion object {
         private const val DEFAULT_LANGUAGE = ""
         private const val KEY_LANGUAGE_SELECTED = "IS_LANGUAGE_SELECTED"
+        const val KEY_TIME_LOCK_TUTORIAL_SHOWN = "TIME_LOCK_TUTORIAL_SHOWN"
 
         fun get(context: Context) = PrefManager(context)
     }

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First-run Time Lock coach mark, added over view_time_lock by TimeLockTutorial (setup flow only). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tutorialRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#A6100D2D"
+    android:clickable="true"
+    android:contentDescription="@string/time_lock_tutorial_a11y"
+    android:focusable="true"
+    android:importantForAccessibility="yes">
+
+    <View
+        android:id="@+id/tutorialRipple"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="top|start"
+        android:alpha="0"
+        android:background="@drawable/bg_tutorial_ripple"
+        android:importantForAccessibility="no" />
+
+    <ImageView
+        android:id="@+id/tutorialHand"
+        android:layout_width="64dp"
+        android:layout_height="72dp"
+        android:layout_gravity="top|start"
+        android:alpha="0"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_tutorial_hand" />
+
+    <TextView
+        android:id="@+id/tutorialCaption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginHorizontal="@dimen/spacing_xxl"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/bg_tutorial_caption"
+        android:fontFamily="@font/sora_semibold"
+        android:gravity="center"
+        android:maxWidth="300dp"
+        android:paddingHorizontal="@dimen/spacing_lg"
+        android:paddingVertical="@dimen/spacing_md"
+        android:text="@string/time_lock_tutorial_drag"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:id="@+id/tutorialActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg"
+        android:paddingVertical="@dimen/spacing_xxl">
+
+        <TextView
+            android:id="@+id/tutorialSkip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/sora_semibold"
+            android:gravity="center"
+            android:minWidth="@dimen/spacing_max"
+            android:minHeight="@dimen/spacing_max"
+            android:paddingHorizontal="@dimen/spacing_lg"
+            android:text="@string/time_lock_tutorial_skip"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tutorialNext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_cta_gradient"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/sora_semibold"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minWidth="112dp"
+            android:minHeight="@dimen/spacing_max"
+            android:paddingHorizontal="@dimen/spacing_xxl"
+            android:text="@string/time_lock_tutorial_next"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+    </LinearLayout>
+</FrameLayout>

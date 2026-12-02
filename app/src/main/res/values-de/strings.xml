@@ -280,4 +280,17 @@
     <string name="lock_quote_passion">Liebe, was du tust, dann ergibt sich der Rest.</string>
     <string name="time_lock_hint_setup">Zeiger stellen, zum Speichern Mitte tippen</string>
     <string name="time_lock_hint_unlock">Zeit einstellen, Mitte tippen</string>
+    <string name="time_lock_tutorial_drag">Ziehe die Zeiger, um die Zeit einzustellen</string>
+    <string name="time_lock_tutorial_tap">Tippe zum Speichern auf die Mitte</string>
+    <string name="time_lock_tutorial_next">Weiter</string>
+    <string name="time_lock_tutorial_got_it">Verstanden</string>
+    <string name="time_lock_tutorial_skip">Überspringen</string>
+    <string name="time_lock_tutorial_a11y">Anleitung für die Zeitsperre. Ziehe die Zeiger, um die Zeit einzustellen, und tippe dann zum Speichern auf die Mitte.</string>
+    <string name="intruder_permission_settings_title">Kamerazugriff ist aus</string>
+    <string name="intruder_permission_settings_body">Die Kameraberechtigung wurde verweigert. Öffne die Einstellungen und erlaube die Kamera, um das Eindringlings-Selfie zu nutzen.</string>
+    <string name="intruder_permission_not_now">Nicht jetzt</string>
+    <string name="intruder_permission_allow">Erlauben</string>
+    <string name="intruder_open_settings">Einstellungen öffnen</string>
+    <string name="intruder_permission_dialog_title">Berechtigung erforderlich</string>
+    <string name="intruder_permission_dialog_reason">Erlaube den Kamerazugriff, um fehlgeschlagene Entsperrversuche festzuhalten, und Benachrichtigungen, um informiert zu bleiben.</string>
 </resources>

@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">Cintai apa yang anda lakukan, dan yang lain akan menyusul.</string>
     <string name="time_lock_hint_setup">Laraskan jarum, ketik tengah untuk simpan</string>
     <string name="time_lock_hint_unlock">Laraskan masa anda, ketik tengah</string>
+    <string name="time_lock_tutorial_drag">Seret jarum untuk menetapkan masa</string>
+    <string name="time_lock_tutorial_tap">Ketik tengah untuk simpan</string>
+    <string name="time_lock_tutorial_next">Seterusnya</string>
+    <string name="time_lock_tutorial_got_it">Faham</string>
+    <string name="time_lock_tutorial_skip">Langkau</string>
+    <string name="time_lock_tutorial_a11y">Tutorial Kunci Masa. Seret jarum untuk menetapkan masa, kemudian ketik tengah untuk simpan.</string>
+    <string name="intruder_permission_settings_title">Akses kamera dimatikan</string>
+    <string name="intruder_permission_settings_body">Kebenaran kamera telah ditolak. Buka Tetapan dan benarkan Kamera untuk menggunakan Swafoto Penceroboh.</string>
+    <string name="intruder_permission_not_now">Bukan sekarang</string>
+    <string name="intruder_permission_allow">Benarkan</string>
+    <string name="intruder_open_settings">Buka Tetapan</string>
+    <string name="intruder_permission_dialog_title">Kebenaran Diperlukan</string>
+    <string name="intruder_permission_dialog_reason">Benarkan akses kamera untuk merakam percubaan buka kunci yang gagal dan pemberitahuan supaya anda sentiasa dimaklumkan.</string>
 </resources>

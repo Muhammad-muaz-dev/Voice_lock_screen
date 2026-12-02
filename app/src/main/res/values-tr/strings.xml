@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">Yaptığın işi sev, gerisi gelir.</string>
     <string name="time_lock_hint_setup">Kolları ayarla, kaydetmek için ortaya dokun</string>
     <string name="time_lock_hint_unlock">Saatini ayarla, ortaya dokun</string>
+    <string name="time_lock_tutorial_drag">Saati ayarlamak için kolları sürükle</string>
+    <string name="time_lock_tutorial_tap">Kaydetmek için ortaya dokun</string>
+    <string name="time_lock_tutorial_next">İleri</string>
+    <string name="time_lock_tutorial_got_it">Anladım</string>
+    <string name="time_lock_tutorial_skip">Atla</string>
+    <string name="time_lock_tutorial_a11y">Zaman Kilidi eğitimi. Saati ayarlamak için kolları sürükle, ardından kaydetmek için ortaya dokun.</string>
+    <string name="intruder_permission_settings_title">Kamera erişimi kapalı</string>
+    <string name="intruder_permission_settings_body">Kamera izni reddedildi. Davetsiz Selfie\'yi kullanmak için Ayarlar\'ı aç ve Kamera\'ya izin ver.</string>
+    <string name="intruder_permission_not_now">Şimdi değil</string>
+    <string name="intruder_permission_allow">İzin ver</string>
+    <string name="intruder_open_settings">Ayarları aç</string>
+    <string name="intruder_permission_dialog_title">İzin Gerekli</string>
+    <string name="intruder_permission_dialog_reason">Başarısız kilit açma denemelerini yakalamak için kamera erişimine, haberdar olmak için bildirimlere izin ver.</string>
 </resources>

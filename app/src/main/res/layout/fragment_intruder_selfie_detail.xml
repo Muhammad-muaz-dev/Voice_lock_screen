@@ -335,12 +335,13 @@
             android:textColor="@color/textPrimary"
             android:textSize="14sp" />
 
-        <Button
+        <TextView
             android:id="@+id/btnSave"
             android:layout_width="0dp"
             android:layout_height="@dimen/spacing_max"
             android:layout_marginStart="10dp"
             android:layout_weight="1"
+            android:gravity="center"
             android:background="@drawable/bg_intruder_button_primary"
             android:text="@string/intruder_save_photo"
             android:textAllCaps="false"

@@ -1011,4 +1011,14 @@
     <string name="voice_setup_review_step">Step 2: Review Voice Key</string>
     <string name="voice_setup_your_key">Your Voice Key</string>
     <string name="voice_setup_record_again">Record Again</string>
+    <string name="time_lock_tutorial_drag">Drag the hands to set a time</string>
+    <string name="time_lock_tutorial_tap">Tap the center to save</string>
+    <string name="time_lock_tutorial_next">Next</string>
+    <string name="time_lock_tutorial_got_it">Got it</string>
+    <string name="time_lock_tutorial_skip">Skip</string>
+    <string name="time_lock_tutorial_a11y">Time Lock tutorial. Drag the hands to set a time, then tap the center to save.</string>
+    <string name="intruder_permission_settings_title">Camera access is off</string>
+    <string name="intruder_permission_settings_body">Camera permission was denied. Open Settings and allow Camera to use Intruder Selfie.</string>
+    <string name="intruder_permission_not_now">Not now</string>
+    <string name="intruder_permission_allow">Allow</string>
 </resources>

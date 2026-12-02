@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">أحب ما تفعله، وسيتبع ذلك كل شيء.</string>
     <string name="time_lock_hint_setup">اضبط العقارب، ثم اضغط المركز للحفظ</string>
     <string name="time_lock_hint_unlock">اضبط وقتك، ثم اضغط المركز</string>
+    <string name="time_lock_tutorial_drag">اسحب العقارب لضبط الوقت</string>
+    <string name="time_lock_tutorial_tap">اضغط على المركز للحفظ</string>
+    <string name="time_lock_tutorial_next">التالي</string>
+    <string name="time_lock_tutorial_got_it">فهمت</string>
+    <string name="time_lock_tutorial_skip">تخطي</string>
+    <string name="time_lock_tutorial_a11y">شرح قفل الوقت. اسحب العقارب لضبط الوقت، ثم اضغط على المركز للحفظ.</string>
+    <string name="intruder_permission_settings_title">الوصول إلى الكاميرا متوقف</string>
+    <string name="intruder_permission_settings_body">تم رفض إذن الكاميرا. افتح الإعدادات واسمح بالكاميرا لاستخدام صورة المتطفل.</string>
+    <string name="intruder_permission_not_now">ليس الآن</string>
+    <string name="intruder_permission_allow">السماح</string>
+    <string name="intruder_open_settings">فتح الإعدادات</string>
+    <string name="intruder_permission_dialog_title">الإذن مطلوب</string>
+    <string name="intruder_permission_dialog_reason">اسمح بالوصول إلى الكاميرا لالتقاط محاولات فتح القفل الفاشلة، وبالإشعارات لتبقى على اطلاع.</string>
 </resources>

@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">Ama o que fazes e o resto virá por acréscimo.</string>
     <string name="time_lock_hint_setup">Ajuste os ponteiros, toque no centro</string>
     <string name="time_lock_hint_unlock">Acerte a hora, toque no centro</string>
+    <string name="time_lock_tutorial_drag">Arraste os ponteiros para definir a hora</string>
+    <string name="time_lock_tutorial_tap">Toque no centro para guardar</string>
+    <string name="time_lock_tutorial_next">Seguinte</string>
+    <string name="time_lock_tutorial_got_it">Percebi</string>
+    <string name="time_lock_tutorial_skip">Saltar</string>
+    <string name="time_lock_tutorial_a11y">Tutorial do bloqueio por hora. Arraste os ponteiros para definir a hora e depois toque no centro para guardar.</string>
+    <string name="intruder_permission_settings_title">O acesso à câmara está desativado</string>
+    <string name="intruder_permission_settings_body">A permissão da câmara foi recusada. Abra as Definições e permita a Câmara para usar a selfie do intruso.</string>
+    <string name="intruder_permission_not_now">Agora não</string>
+    <string name="intruder_permission_allow">Permitir</string>
+    <string name="intruder_open_settings">Abrir Definições</string>
+    <string name="intruder_permission_dialog_title">Permissão necessária</string>
+    <string name="intruder_permission_dialog_reason">Permita o acesso à câmara para registar tentativas de desbloqueio falhadas e as notificações para se manter informado.</string>
 </resources>

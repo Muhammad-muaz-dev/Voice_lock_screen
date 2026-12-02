@@ -62,4 +62,17 @@
     <string name="lock_quote_passion">Ama quello che fai e il resto verrà da sé.</string>
     <string name="time_lock_hint_setup">Regola le lancette, tocca il centro</string>
     <string name="time_lock_hint_unlock">Imposta l\'ora, tocca il centro</string>
+    <string name="time_lock_tutorial_drag">Trascina le lancette per impostare l\'ora</string>
+    <string name="time_lock_tutorial_tap">Tocca il centro per salvare</string>
+    <string name="time_lock_tutorial_next">Avanti</string>
+    <string name="time_lock_tutorial_got_it">Ho capito</string>
+    <string name="time_lock_tutorial_skip">Salta</string>
+    <string name="time_lock_tutorial_a11y">Tutorial del blocco orario. Trascina le lancette per impostare l\'ora, poi tocca il centro per salvare.</string>
+    <string name="intruder_permission_settings_title">L\'accesso alla fotocamera è disattivato</string>
+    <string name="intruder_permission_settings_body">L\'autorizzazione alla fotocamera è stata negata. Apri le Impostazioni e consenti la fotocamera per usare il selfie dell\'intruso.</string>
+    <string name="intruder_permission_not_now">Non ora</string>
+    <string name="intruder_permission_allow">Consenti</string>
+    <string name="intruder_open_settings">Apri Impostazioni</string>
+    <string name="intruder_permission_dialog_title">Autorizzazione necessaria</string>
+    <string name="intruder_permission_dialog_reason">Consenti l\'accesso alla fotocamera per registrare i tentativi di sblocco non riusciti e le notifiche per restare informato.</string>
 </resources>

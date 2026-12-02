@@ -279,4 +279,17 @@
     <string name="lock_quote_passion">Aime ce que tu fais, le reste suivra.</string>
     <string name="time_lock_hint_setup">Réglez les aiguilles, touchez le centre</string>
     <string name="time_lock_hint_unlock">Réglez votre heure, touchez le centre</string>
+    <string name="time_lock_tutorial_drag">Faites glisser les aiguilles pour régler l\'heure</string>
+    <string name="time_lock_tutorial_tap">Touchez le centre pour enregistrer</string>
+    <string name="time_lock_tutorial_next">Suivant</string>
+    <string name="time_lock_tutorial_got_it">Compris</string>
+    <string name="time_lock_tutorial_skip">Passer</string>
+    <string name="time_lock_tutorial_a11y">Tutoriel du verrou horaire. Faites glisser les aiguilles pour régler l\'heure, puis touchez le centre pour enregistrer.</string>
+    <string name="intruder_permission_settings_title">L\'accès à l\'appareil photo est désactivé</string>
+    <string name="intruder_permission_settings_body">L\'autorisation de l\'appareil photo a été refusée. Ouvrez les paramètres et autorisez l\'appareil photo pour utiliser le selfie d\'intrus.</string>
+    <string name="intruder_permission_not_now">Pas maintenant</string>
+    <string name="intruder_permission_allow">Autoriser</string>
+    <string name="intruder_open_settings">Ouvrir les paramètres</string>
+    <string name="intruder_permission_dialog_title">Autorisation requise</string>
+    <string name="intruder_permission_dialog_reason">Autorisez l\'accès à l\'appareil photo pour capturer les tentatives de déverrouillage échouées et les notifications pour rester informé.</string>
 </resources>

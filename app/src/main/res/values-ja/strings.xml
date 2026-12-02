@@ -279,4 +279,17 @@
     <string name="lock_quote_passion">やることを愛せば、あとは自然についてくる。</string>
     <string name="time_lock_hint_setup">針を合わせて中央をタップで保存</string>
     <string name="time_lock_hint_unlock">時刻を合わせて中央をタップ</string>
+    <string name="time_lock_tutorial_drag">針をドラッグして時刻を設定</string>
+    <string name="time_lock_tutorial_tap">中央をタップして保存</string>
+    <string name="time_lock_tutorial_next">次へ</string>
+    <string name="time_lock_tutorial_got_it">わかりました</string>
+    <string name="time_lock_tutorial_skip">スキップ</string>
+    <string name="time_lock_tutorial_a11y">タイムロックの使い方。針をドラッグして時刻を設定し、中央をタップして保存します。</string>
+    <string name="intruder_permission_settings_title">カメラへのアクセスがオフです</string>
+    <string name="intruder_permission_settings_body">カメラの権限が拒否されました。侵入者セルフィーを使うには、設定を開いてカメラを許可してください。</string>
+    <string name="intruder_permission_not_now">今はしない</string>
+    <string name="intruder_permission_allow">許可</string>
+    <string name="intruder_open_settings">設定を開く</string>
+    <string name="intruder_permission_dialog_title">権限が必要です</string>
+    <string name="intruder_permission_dialog_reason">ロック解除の失敗を記録するためにカメラへのアクセスを、最新情報を受け取るために通知を許可してください。</string>
 </resources>

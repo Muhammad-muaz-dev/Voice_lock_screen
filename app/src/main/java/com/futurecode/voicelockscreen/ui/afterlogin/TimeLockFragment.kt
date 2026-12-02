@@ -1,5 +1,6 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.widget.NumberPicker
@@ -15,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.databinding.ViewTimeLockBinding
+import com.futurecode.voicelockscreen.db.PrefManager
 import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecureTimeStore
 import com.futurecode.voicelockscreen.service.LockService
@@ -27,6 +29,7 @@ import java.util.Locale
 
 class TimeLockFragment : Fragment(R.layout.view_time_lock) {
     private var pendingCode: String? = null
+    private var tutorial: TimeLockTutorial? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = ViewTimeLockBinding.bind(view)
@@ -68,6 +71,32 @@ class TimeLockFragment : Fragment(R.layout.view_time_lock) {
                 else -> saveTime(binding, code)
             }
         }
+        maybeShowTutorial(binding)
+    }
+
+    override fun onDestroyView() {
+        tutorial?.cancel()
+        tutorial = null
+        super.onDestroyView()
+    }
+
+    /** First-run coach mark, setup flow only (never on the lock-screen overlays). */
+    private fun maybeShowTutorial(binding: ViewTimeLockBinding) {
+        if (tutorial != null) return
+        val prefs = PrefManager.get(requireContext().applicationContext)
+        if (prefs.isTimeLockTutorialShown) return
+        tutorial = TimeLockTutorial(
+            host = binding.root,
+            dial = binding.timeDial,
+            scope = viewLifecycleOwner.lifecycleScope,
+            onPreviewTime = { hour, minute ->
+                binding.timeReadout.text = formatTimeReadout(binding.root.context, hour, minute)
+            },
+            onFinished = {
+                prefs.isTimeLockTutorialShown = true
+                tutorial = null
+            }
+        ).also { it.start() }
     }
 
     private fun saveTime(binding: ViewTimeLockBinding, code: String) {
@@ -122,10 +151,8 @@ internal fun bindTimeUnlock(
 }
 
 private fun bindDial(binding: ViewTimeLockBinding, @StringRes hint: Int, submit: (String) -> Unit) {
-    val digits = ContextCompat.getColor(binding.root.context, R.color.primary)
-    val colon = ColorUtils.setAlphaComponent(digits, 0x73)
     binding.timeDial.onTimeChanged = { hour, minute ->
-        binding.timeReadout.text = timeReadout(hour, minute, colon)
+        binding.timeReadout.text = formatTimeReadout(binding.root.context, hour, minute)
         binding.timeHint.setText(hint)
     }
     binding.timeDial.setTime(0, 0)
@@ -133,11 +160,12 @@ private fun bindDial(binding: ViewTimeLockBinding, @StringRes hint: Int, submit:
 }
 
 /** "HH:MM" with a lighter colon; digits keep the TextView's primary colour. */
-private fun timeReadout(hour: Int, minute: Int, colonColor: Int): CharSequence {
+internal fun formatTimeReadout(context: Context, hour: Int, minute: Int): CharSequence {
     val text = String.format(Locale.getDefault(), "%02d:%02d", hour, minute)
     val index = text.indexOf(':')
     if (index < 0) return text
+    val colon = ColorUtils.setAlphaComponent(ContextCompat.getColor(context, R.color.primary), 0x73)
     return SpannableString(text).apply {
-        setSpan(ForegroundColorSpan(colonColor), index, index + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        setSpan(ForegroundColorSpan(colon), index, index + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }
 }

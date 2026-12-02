@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Voice Camera help circle: brand violet-to-pink gradient (was primary -> primary_dark, which read as solid violet). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
     <gradient
         android:angle="315"
-        android:endColor="@color/primary_dark"
-        android:startColor="@color/primary" />
+        android:startColor="@color/brand_gradient_start"
+        android:centerColor="@color/brand_gradient_center"
+        android:endColor="@color/brand_gradient_end" />
 </shape>
