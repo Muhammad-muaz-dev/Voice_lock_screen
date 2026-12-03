@@ -189,7 +189,7 @@ class HomeActivity : BaseActivity() { // Assumed mapping, adjust if you inherit 
     }
 
     companion object {
-        private val mainTabs = setOf(R.id.homeFragment, R.id.themesFragment, R.id.voiceNoteFragment)
+        private val mainTabs = setOf(R.id.homeFragment, R.id.themesFragment)
 
         const val EXTRA_SHOW_LOCK_PREVIEW = "extra_show_lock_preview"
         const val EXTRA_SHOW_PREMIUM = "extra_show_premium"

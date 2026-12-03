@@ -64,7 +64,7 @@ class AiQuoteFragment : BaseFragment<FragmentAiQuoteBinding>(FragmentAiQuoteBind
             val quote = input.trim().ifBlank { if (topic.isNotBlank()) VoiceLockFeatureStore.quoteForTopic(requireContext(), topic) else "" }
             if (quote.isBlank()) return@setOnClickListener
             VoiceLockFeatureStore.saveLockQuote(requireContext(), quote)
-            findNavController().navigate(R.id.themePreviewFragment, ThemePreviewFragment.quoteArgs(quote), VoiceNoteUi.slideNavOptions)
+            findNavController().navigate(R.id.themePreviewFragment, ThemePreviewFragment.quoteArgs(quote), VoiceLockUi.slideNavOptions)
         }
         renderButton()
     }

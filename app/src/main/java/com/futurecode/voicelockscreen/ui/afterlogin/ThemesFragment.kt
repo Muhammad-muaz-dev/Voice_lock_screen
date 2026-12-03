@@ -14,10 +14,10 @@ class ThemesFragment : BaseFragment<FragmentThemesBinding>(FragmentThemesBinding
         super.onViewCreated(view, savedInstanceState)
         ThemePreviewBinder.applySampleQuoteGradient(binding.tvSampleQuote)
         binding.btnBack.setOnClickListener { findNavController().navigateUp() }
-        val openQuote = View.OnClickListener { findNavController().navigate(R.id.aiQuoteFragment, null, VoiceNoteUi.slideNavOptions) }
+        val openQuote = View.OnClickListener { findNavController().navigate(R.id.aiQuoteFragment, null, VoiceLockUi.slideNavOptions) }
         binding.cardAiQuote.setOnClickListener(openQuote)
         binding.btnAiQuoteNext.setOnClickListener(openQuote)
-        val openThemes = View.OnClickListener { findNavController().navigate(R.id.seeAllthemesFragment, null, VoiceNoteUi.slideNavOptions) }
+        val openThemes = View.OnClickListener { findNavController().navigate(R.id.seeAllthemesFragment, null, VoiceLockUi.slideNavOptions) }
         binding.cardLockScreenTheme.setOnClickListener(openThemes)
         binding.btnLockThemeNext.setOnClickListener(openThemes)
         AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.themesNativeAdContainer)

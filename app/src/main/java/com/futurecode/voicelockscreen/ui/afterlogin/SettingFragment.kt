@@ -37,7 +37,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        VoiceNoteUi.lightStatusBar(this)
+        VoiceLockUi.lightStatusBar(this)
         binding.ivBack.setOnClickListener { findNavController().popBackStack() }
         setupRows()
     }
@@ -73,7 +73,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
             )
         }
         bindRow(binding.rowRate, R.drawable.ic_settings_star, R.string.settings_rate_us) {
-            VoiceNoteUi.showRate(requireContext(), onNotReally = { sendFeedback() }, onLoveIt = { openStore() })
+            VoiceLockUi.showRate(requireContext(), onNotReally = { sendFeedback() }, onLoveIt = { openStore() })
         }
         bindRow(binding.rowFeedback, R.drawable.ic_settings_feedback, R.string.settings_feedback) { sendFeedback() }
         bindRow(binding.rowShare, R.drawable.ic_settings_share, R.string.settings_share_app) { shareApp() }

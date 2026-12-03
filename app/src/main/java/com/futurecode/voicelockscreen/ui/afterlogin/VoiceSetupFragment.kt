@@ -32,7 +32,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
 
     private val microphone = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val context = context ?: return@registerForActivityResult
-        if (granted) startListening() else VoiceNoteUi.errorToast(context, R.string.vn_microphone_permission_denied)
+        if (granted) startListening() else VoiceLockUi.errorToast(context, R.string.vn_microphone_permission_denied)
     }
 
     private val back = object : OnBackPressedCallback(false) {
@@ -44,7 +44,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         childFragmentManager.setFragmentResultListener(VoiceOfflineDialog.RESULT, viewLifecycleOwner) { _, _ ->
             startListening()
         }
-        VoiceNoteUi.lightStatusBar(this)
+        VoiceLockUi.lightStatusBar(this)
         phrase = savedInstanceState?.getString(KEY_PHRASE).orEmpty()
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, back)
 
@@ -55,7 +55,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
             tvSpeechLanguage.text = VoiceLanguagePicker.label(requireContext())
             llChooseLanguage.setOnClickListener {
                 if (listening) return@setOnClickListener
-                VoiceNoteUi.showSpeechLanguages(requireContext()) {
+                VoiceLockUi.showSpeechLanguages(requireContext()) {
                     bindingOrNull?.record?.tvSpeechLanguage?.text = VoiceLanguagePicker.label(requireContext())
                 }
             }
@@ -109,7 +109,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         if (SpeechSession.hasMicPermission(requireContext())) {
             startListening()
         } else {
-            VoiceNoteUi.showMicAccess(requireContext(), onOk = {
+            VoiceLockUi.showMicAccess(requireContext(), onOk = {
                 if (isAdded) microphone.launch(Manifest.permission.RECORD_AUDIO)
             })
         }
@@ -119,7 +119,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         if (bindingOrNull == null || listening) return
         if (!VoiceOfflineDialog.check(requireContext(), childFragmentManager)) return
         if (!SpeechSession.isAvailable(requireContext())) {
-            VoiceNoteUi.errorToast(requireContext(), R.string.vn_speech_not_available)
+            VoiceLockUi.errorToast(requireContext(), R.string.vn_speech_not_available)
             return
         }
         listening = true
@@ -191,7 +191,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
             val context = context ?: return
             if (bindingOrNull == null) return
             if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
-                VoiceNoteUi.errorToast(context, R.string.vn_microphone_permission_denied)
+                VoiceLockUi.errorToast(context, R.string.vn_microphone_permission_denied)
                 refresh()
                 return
             }
@@ -243,7 +243,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         } else {
             null
         }
-        findNavController().navigate(destination, args, VoiceNoteUi.slideNavOptions)
+        findNavController().navigate(destination, args, VoiceLockUi.slideNavOptions)
     }
 
     override fun onPause() {

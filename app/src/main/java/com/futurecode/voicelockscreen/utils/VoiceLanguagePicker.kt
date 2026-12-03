@@ -1,7 +1,7 @@
 package com.futurecode.voicelockscreen.utils
 
 import android.content.Context
-import com.futurecode.voicelockscreen.ui.afterlogin.VoiceNoteUi
+import com.futurecode.voicelockscreen.ui.afterlogin.VoiceLockUi
 import java.util.Locale
 
 /** Speech-recognition language (stored as a BCP-47 tag). The picker is the reference "Choose Your Language" sheet. */
@@ -19,5 +19,5 @@ object VoiceLanguagePicker {
         context.getSharedPreferences(PREFS, 0).edit().putString(KEY, tag).apply()
     }
 
-    fun show(context: Context, onSelected: () -> Unit) = VoiceNoteUi.showSpeechLanguages(context, onSelected)
+    fun show(context: Context, onSelected: () -> Unit) = VoiceLockUi.showSpeechLanguages(context, onSelected)
 }

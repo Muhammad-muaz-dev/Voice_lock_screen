@@ -36,23 +36,21 @@ object AdsConfig {
     const val ONBOARDING_PAGES = 4
 
     private val brandCta = MyApplication.app.getColor(R.color.primary)
-    private val preloginCtaBackground = MyApplication.app.getColor(R.color.primary_light)
-    private val preloginCtaText = MyApplication.app.getColor(R.color.primary_text)
     private val white = android.graphics.Color.WHITE
 
-    /** Keep Language and Onboarding CTAs softly branded and readable on their light card. */
+    /** Keep Language and Onboarding CTAs readable against their light ad cards. */
     private fun withPreloginCta(config: ScreenAdConfig) = config.copy(
-        ctaColor = preloginCtaBackground,
-        ctaTextColor = preloginCtaText
+        ctaColor = brandCta,
+        ctaTextColor = white
     )
 
     private val splashDefaults = ScreenAdConfig(
         appOpen = true, interstitial = false, banner = false, native = true, timeoutMs = 7000,
         nativeFormat = ScreenAdConfig.FORMAT_COMPACT, ctaColor = brandCta, ctaTextColor = white, ctaTextStyle = "bold"
     )
-    private val languageDefaults = withPreloginCta(splashDefaults.copy(appOpen = false))
-    private val onboardingDefaults = withPreloginCta(
-        splashDefaults.copy(appOpen = false, nativeFormat = ScreenAdConfig.FORMAT_MEDIA)
+    private val languageDefaults = splashDefaults.copy(appOpen = false)
+    private val onboardingDefaults = splashDefaults.copy(
+        appOpen = false, nativeFormat = ScreenAdConfig.FORMAT_MEDIA
     )
 
     private val defaults: Map<String, Any> = buildMap {

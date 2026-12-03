@@ -182,7 +182,7 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
         findNavController().navigate(
             R.id.themePreviewFragment,
             ThemePreviewFragment.wallpaperArgs(wallpaper),
-            VoiceNoteUi.slideNavOptions
+            VoiceLockUi.slideNavOptions
         )
     }
 
@@ -283,7 +283,7 @@ class SeeAllthemesFragment : BaseFragment<FragmentSeeAllthemesBinding>(FragmentS
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             when (holder) {
                 is UploadHolder -> holder.b.root.setOnClickListener {
-                    findNavController().navigate(R.id.customThemeFragment, null, VoiceNoteUi.slideNavOptions)
+                    findNavController().navigate(R.id.customThemeFragment, null, VoiceLockUi.slideNavOptions)
                 }
                 is ThemeHolder -> {
                     bindTheme(holder, items.getOrNull(themeIndex(position)))

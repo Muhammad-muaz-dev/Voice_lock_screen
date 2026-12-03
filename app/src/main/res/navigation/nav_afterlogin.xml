@@ -43,9 +43,6 @@
         <action
             android:id="@+id/action_homeFragment_to_themesFragment"
             app:destination="@id/themesFragment" />
-        <action
-            android:id="@+id/action_homeFragment_to_voiceNoteFragment"
-            app:destination="@id/voiceNoteFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingFragment"
@@ -119,11 +116,13 @@
         android:label="@string/ai_quote"
         tools:layout="@layout/fragment_ai_quote" />
     <fragment
-        android:id="@+id/voiceNoteFragment"
-        android:name="com.futurecode.voicelockscreen.ui.afterlogin.VoiceNoteFragment"
-        android:label="@string/tab_voice_note"
-        tools:layout="@layout/fragment_voice_note" />
-<fragment android:id="@+id/noteRecordFragment" android:name="com.futurecode.voicelockscreen.ui.afterlogin.NoteRecordFragment" android:label="@string/note_new_title" /><fragment android:id="@+id/noteDetailFragment" android:name="com.futurecode.voicelockscreen.ui.afterlogin.NoteDetailFragment" android:label="@string/note_detail_title" /><fragment android:id="@+id/customThemeFragment" android:name="com.futurecode.voicelockscreen.ui.afterlogin.CustomThemeFragment" android:label="@string/lock_screen_themes" /><fragment android:id="@+id/themePreviewFragment" android:name="com.futurecode.voicelockscreen.ui.afterlogin.ThemePreviewFragment" android:label="@string/preview" />
+        android:id="@+id/customThemeFragment"
+        android:name="com.futurecode.voicelockscreen.ui.afterlogin.CustomThemeFragment"
+        android:label="@string/lock_screen_themes" />
+    <fragment
+        android:id="@+id/themePreviewFragment"
+        android:name="com.futurecode.voicelockscreen.ui.afterlogin.ThemePreviewFragment"
+        android:label="@string/preview" />
     <fragment
         android:id="@+id/intruderOnboardingFragment"
         android:name="com.futurecode.voicelockscreen.ui.intruder.IntruderOnboardingFragment">

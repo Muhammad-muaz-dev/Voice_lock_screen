@@ -15,7 +15,6 @@
             android:id="@+id/adMedia"
             android:layout_width="@dimen/native_ad_onboarding_media_size"
             android:layout_height="@dimen/native_ad_onboarding_media_size"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -87,19 +86,18 @@
             android:id="@+id/adCallToAction"
             style="@style/Text.VoiceLock.buttonS"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
             android:background="@drawable/bg_ad_cta"
             android:minWidth="0dp"
             android:minHeight="48dp"
+            android:paddingVertical="@dimen/spacing_sm"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:backgroundTint="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/adHeadline"
             app:layout_constraintTop_toBottomOf="@id/adBody"
-            app:layout_constraintVertical_bias="1.0"
             tools:text="Install" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

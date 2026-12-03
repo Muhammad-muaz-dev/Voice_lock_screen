@@ -106,7 +106,7 @@ class SecurityQuestionFragment :
         val items = resources.getStringArray(R.array.security_questions).toList()
         var pending = question
         val sheetBinding = BottomSheetRecoveryQuestionBinding.inflate(layoutInflater)
-        val dialog = VoiceNoteUi.transparentSheet(
+        val dialog = VoiceLockUi.transparentSheet(
             context = requireContext(),
             root = sheetBinding.root,
             fullScreen = true
