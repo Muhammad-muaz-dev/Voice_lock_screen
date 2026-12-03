@@ -4,10 +4,19 @@ import android.content.Context
 import com.futurecode.voicelockscreen.ui.afterlogin.FingerprintLockFragment
 import com.futurecode.voicelockscreen.ui.afterlogin.ScreenPreviewFragment
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
+import com.futurecode.voicelockscreen.utils.LockMethod
 
 object AppLockState {
     private const val PREFS = "lock_session_prefs"
     private const val KEY_LOCK_REQUESTED_AFTER_PHONE_UNLOCK = "lock_requested_after_phone_unlock"
+
+    fun isUnlockMethodEnabled(context: Context, method: LockMethod): Boolean = when (method) {
+        LockMethod.VOICE -> VoiceLockSwitchStore.isUnlockEffective(context)
+        LockMethod.PIN -> SecurePinStore.hasPin(context)
+        LockMethod.PATTERN -> SecurePatternStore.hasPattern(context)
+        LockMethod.FINGERPRINT -> isFingerprintEnabled(context)
+        LockMethod.TIME -> SecureTimeStore.hasPin(context)
+    }
 
     fun hasAnyLockEnabled(context: Context): Boolean {
         if (SecureTimeStore.hasPin(context) && VoiceLockSwitchStore.hasLockPermissions(context)) return true

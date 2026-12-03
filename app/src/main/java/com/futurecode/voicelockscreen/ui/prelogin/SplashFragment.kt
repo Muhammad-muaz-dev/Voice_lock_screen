@@ -20,7 +20,6 @@ import com.futurecode.voicelockscreen.ads.AdsConfig
 import com.futurecode.voicelockscreen.ads.AdsManager
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.FragmentSplashBinding
-import com.futurecode.voicelockscreen.utils.FullBleed
 import com.futurecode.voicelockscreen.utils.JsonReadUtils
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
@@ -40,7 +39,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         JsonReadUtils.fetchJsonData(requireContext()) { }
-        applySplashInsetsMode(true)
+        configureSplashBars()
         applyInsets()
         roundLogo()
         startProgress()
@@ -51,7 +50,6 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
     override fun onDestroyView() {
         progressAnimator?.cancel()
         progressAnimator = null
-        applySplashInsetsMode(false)
         super.onDestroyView()
     }
 
@@ -100,9 +98,8 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
 
     // region UI
 
-    private fun applySplashInsetsMode(enabled: Boolean) {
+    private fun configureSplashBars() {
         val activity = activity ?: return
-        FullBleed.set(activity, enabled)
         WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
             isAppearanceLightStatusBars = true
             isAppearanceLightNavigationBars = true

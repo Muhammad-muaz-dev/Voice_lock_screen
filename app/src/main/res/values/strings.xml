@@ -882,7 +882,7 @@
     <string name="intruder_4_times">4 times</string>
     <string name="intruder_5_times">5 times</string>
     <string name="intruder_selected_count">%d selected</string>
-    <string name="intruder_selected">Selected</string>
+
     <string name="intruder_attempt_number">Wrong attempt %d</string>
     <string name="intruder_wrong_attempts">%d wrong attempts</string>
     <string name="intruder_detail_title">Failed unlock</string>
@@ -957,6 +957,7 @@
     <string name="time_lock_tutorial_next">Next</string>
     <string name="time_lock_tutorial_got_it">Got it</string>
     <string name="time_lock_tutorial_skip">Skip</string>
+    <string name="intruder_selected">Selected</string>
     <string name="time_lock_tutorial_a11y">Time Lock tutorial. Drag the hands to set a time, then tap the center to save.</string>
     <string name="intruder_permission_settings_title">Camera access is off</string>
     <string name="intruder_permission_settings_body">Camera permission was denied. Open Settings and allow Camera to use Intruder Selfie.</string>

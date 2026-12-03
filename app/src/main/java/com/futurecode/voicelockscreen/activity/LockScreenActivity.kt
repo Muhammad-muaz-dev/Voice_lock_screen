@@ -122,22 +122,13 @@ class LockScreenActivity : BaseActivity() {
             intent.removeExtra(EXTRA_INITIAL_METHOD)
             val startUnlock = Runnable {
                 if (!didHandleLaunchForCurrentResume || isFinishing || isDestroyed) return@Runnable
-                when (initialMethod) {
-                    LockMethod.TIME.name -> showTimeUnlock()
-                    LockMethod.PIN.name -> {
-                        selectedMethod = LockMethod.PIN
-                        LockScreenUi.select(binding, selectedMethod)
-                        showPinUnlockDialog()
-                    }
-                    LockMethod.PATTERN.name -> {
-                        selectedMethod = LockMethod.PATTERN
-                        LockScreenUi.select(binding, selectedMethod)
-                        showPatternUnlockDialog()
-                    }
-                    // The overlay supplies VOICE only after the user taps its microphone.
-                    LockMethod.VOICE.name -> startVoiceUnlock()
-                    else -> if (fingerprint) startFingerprintUnlock()
-                }
+                val method = LockMethod.entries.firstOrNull { it.name == initialMethod }
+                    ?: LockMethod.FINGERPRINT.takeIf { fingerprint }
+                    ?: return@Runnable
+                if (!AppLockState.isUnlockMethodEnabled(this, method)) return@Runnable
+                selectedMethod = method
+                LockScreenUi.select(binding, method)
+                openSelectedUnlockMethod()
             }
             val handoff = IntentCompat.getParcelableExtra(intent, EXTRA_FIRST_FRAME_RECEIVER, ResultReceiver::class.java)
             intent.removeExtra(EXTRA_FIRST_FRAME_RECEIVER)
