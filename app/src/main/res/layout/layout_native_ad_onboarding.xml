@@ -82,6 +82,13 @@
             app:layout_constraintTop_toBottomOf="@id/adHeadline"
             tools:text="Ad body text goes here." />
 
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/adContentBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="adMedia,adHeadline,adBody" />
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/adCallToAction"
             style="@style/Text.VoiceLock.buttonS"
@@ -91,13 +98,14 @@
             android:background="@drawable/bg_ad_cta"
             android:minWidth="0dp"
             android:minHeight="48dp"
+            android:paddingHorizontal="@dimen/spacing_md"
             android:paddingVertical="@dimen/spacing_sm"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:backgroundTint="@null"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@id/adHeadline"
-            app:layout_constraintTop_toBottomOf="@id/adBody"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/adContentBottom"
             tools:text="Install" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

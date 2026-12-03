@@ -98,15 +98,21 @@
                 app:layout_constraintWidth_percent="0.72" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/adContentBottomSkeleton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="adMediaSkeleton,adBodySkeleton" />
+
         <com.futurecode.voicelockscreen.ads.NativeAdShimmerBlock
             android:id="@+id/adCallToActionSkeleton"
             android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginStart="@dimen/spacing_md"
             android:layout_marginTop="@dimen/spacing_sm"
             app:shimmerCornerRadius="@dimen/radius_xl"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/adMediaSkeleton"
-            app:layout_constraintTop_toBottomOf="@id/adBodySkeleton" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/adContentBottomSkeleton" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

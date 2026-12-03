@@ -87,19 +87,20 @@
             android:id="@+id/adCallToAction"
             style="@style/Text.VoiceLock.buttonS"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
             android:background="@drawable/bg_ad_cta"
             android:fontFamily="@font/sora_semibold"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:minHeight="48dp"
+            android:paddingVertical="@dimen/spacing_sm"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:backgroundTint="@null"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/adHeaderBarrier"
-            app:layout_constraintBottom_toBottomOf="parent"
             tools:text="Install" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
