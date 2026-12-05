@@ -3,9 +3,28 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingBottom="@dimen/spacing_lg">
-    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvCreateYourVoicePassword" android:textSize="@dimen/text_screen_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/vn_text_create_your_voice_password" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/Text.VoiceLock.Home.Brand"
+        android:textColor="@color/vn_neutral01"
+        android:id="@+id/tvCreateYourVoicePassword"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:text="@string/vn_text_create_your_voice_password"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+<!--
     <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tvCreateYourVoicePasswordDesc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_xxl" android:layout_marginTop="@dimen/spacing_xs" android:layout_marginRight="@dimen/spacing_xxl" android:text="@string/vn_text_create_your_voice_password_desc" android:layout_marginHorizontal="@dimen/spacing_xxl" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePassword" />
-    <Space android:id="@+id/gap13" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginTop="@dimen/spacing_md" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePasswordDesc" />
+-->
+    <Space
+        android:id="@+id/gap13"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_md"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvCreateYourVoicePassword" />
     <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Regular" android:textColor="@color/vn_neutral01" android:textColorHint="@color/vn_neutral05" android:id="@+id/tvRecorded" android:background="@drawable/vn_bg_radius_16_neutral10" android:layout_width="0dp" android:layout_height="150dp" android:layout_marginLeft="@dimen/spacing_lg" android:layout_marginTop="@dimen/spacing_md" android:layout_marginRight="@dimen/spacing_lg" android:hint="@string/vn_text_recorded_text_will_appear_here" android:layout_marginHorizontal="@dimen/spacing_lg" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/gap13" />
     <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/llChooseLanguage" android:background="@drawable/vn_bg_radius_1000_stroke_primary01" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_lg" android:layout_marginRight="@dimen/spacing_lg" android:layout_marginBottom="@dimen/spacing_sm" android:layout_marginHorizontal="@dimen/spacing_lg" app:layout_constraintBottom_toTopOf="@+id/tvExplainLanguage" app:layout_constraintEnd_toEndOf="@+id/tvRecorded" app:layout_constraintStart_toStartOf="@+id/tvRecorded">
         <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
@@ -20,7 +39,21 @@
             android:src="@drawable/vn_ic_arrow_down"
             android:layout_marginEnd="@dimen/spacing_xs" />
     </LinearLayout>
-    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tvExplainLanguage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_lg" android:layout_marginRight="@dimen/spacing_lg" android:layout_marginBottom="@dimen/spacing_lg" android:text="@string/vn_text_explain_choose_language" android:layout_marginHorizontal="@dimen/spacing_lg" app:layout_constraintBottom_toBottomOf="@+id/tvRecorded" app:layout_constraintEnd_toEndOf="@+id/tvRecorded" app:layout_constraintStart_toStartOf="@+id/tvRecorded" />
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/VN.Text_SM_Regular"
+        android:textColor="@color/primary_text"
+        android:gravity="center"
+        android:id="@+id/tvExplainLanguage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/spacing_lg"
+        android:layout_marginRight="@dimen/spacing_lg"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:text="@string/vn_text_explain_choose_language"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        app:layout_constraintBottom_toBottomOf="@+id/tvRecorded"
+        app:layout_constraintEnd_toEndOf="@+id/tvRecorded"
+        app:layout_constraintStart_toStartOf="@+id/tvRecorded" />
     <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_warning" android:gravity="center" android:id="@+id/tvWarning" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_max" android:layout_marginTop="@dimen/spacing_sm" android:layout_marginRight="@dimen/spacing_max" android:text="@string/vn_text_warning_no_voice_detected" android:layout_marginHorizontal="@dimen/spacing_max" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvRecorded" />
     <ProgressBar
         android:id="@+id/progressBar"

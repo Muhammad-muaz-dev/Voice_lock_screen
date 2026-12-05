@@ -728,7 +728,7 @@
     <string name="vn_text_disable_system_lock">Disable System Lock</string>
     <string name="vn_text_disable_system_lock_desc">To avoid multiple locks.</string>
     <string name="vn_text_enter_your_answer">Enter your answer</string>
-    <string name="vn_text_explain_choose_language">Choosing the right voice language will help the system recognize the password more easily</string>
+    <string name="vn_text_explain_choose_language">Select your language for better voice recognition.</string>
     <string name="vn_text_explain_record">Record your password within 5 seconds. Anything after that won’t count</string>
     <string name="vn_text_feedback">Feedback</string>
     <string name="vn_text_feedback_desc">Help us improve our app</string>

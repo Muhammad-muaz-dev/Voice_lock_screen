@@ -5,26 +5,26 @@
 
     <ImageButton
         android:id="@+id/stepBack"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="@dimen/spacing_sm"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="@dimen/spacing_lg"
         android:layout_marginEnd="@dimen/spacing_md"
-        android:background="@drawable/bg_pin_back"
         android:contentDescription="@string/back"
+        android:backgroundTint="@android:color/transparent"
         android:src="@drawable/ic_pin_back"
         android:padding="@dimen/spacing_md"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        style="@style/Text.VoiceLock.titleXL"
+        style="@style/Text.VoiceLock.Home.Brand"
         android:id="@+id/stepTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/voice_setup_record_step"
-        android:textSize="@dimen/text_screen_title"
         android:textColor="@color/textPrimary"
         android:layout_marginEnd="@dimen/spacing_lg"
+        android:layout_marginStart="@dimen/spacing_lg"
         app:layout_constraintStart_toEndOf="@id/stepBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/stepBack"
