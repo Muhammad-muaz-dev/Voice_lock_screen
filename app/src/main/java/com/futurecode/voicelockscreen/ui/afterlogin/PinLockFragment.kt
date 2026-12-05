@@ -212,7 +212,11 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
                 LockService.enableAndStart(requireContext())
                 firstPin = null
                 savedPin = pin
-                showSetupSuccess(R.string.pin_setup_success) { goTo(Step.TEST) }
+                showSetupSuccess(
+                    R.string.pin_setup_success,
+                    R.string.pin_setup_success_desc,
+                    R.string.pin_success_test_action
+                ) { goTo(Step.TEST) }
             }
             else -> Unit
         }
@@ -228,7 +232,7 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
         val entered = testInput.toString()
         val correct = savedPin?.let { it == entered } ?: SecurePinStore.verifyPin(requireContext(), entered)
         if (correct) {
-            showSetupSuccess(R.string.pin_test_success, ::finishFlow)
+            showSetupSuccess(R.string.pin_test_success, onComplete = ::finishFlow)
         } else {
             binding.tvTestPrompt.setText(R.string.pin_wrong)
             shake(binding.testDots)

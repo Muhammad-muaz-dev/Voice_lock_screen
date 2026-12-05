@@ -21,6 +21,8 @@
     <string name="pattern_lock">Pattern Lock</string>
     <string name="fingerprint_lock">Fingerprint Lock</string>
     <string name="preview">Preview</string>
+    <string name="setup_success_check_preview">Check Preview</string>
+    <string name="setup_success_voice_description">Your voice lock is ready. Remember your lock phrase.</string>
     <string name="lock_screen_themes">Lock Screen Themes</string>
     <string name="ocean">Ocean</string>
 
@@ -272,6 +274,9 @@
     <string name="claim_reward_now">Claim your reward now! 🔥 Don\'t miss out!</string>
     <string name="upgrade">Upgrade</string>
     <string name="maybe_later">Maybe Later</string>
+    <string name="enable_voice_lock_title">Enable Voice Lock</string>
+    <string name="enable_voice_lock_description">To use additional security types, first set up voice lock.</string>
+    <string name="enable_voice_lock_action">Set up voice lock now</string>
     <string name="quiz_trivia">Quiz Trivia</string>
     <string name="quiz_trivia_description">Answer Questions &amp; earn rbx coins</string>
     <string name="promo_wall_ninja">WALL - NINJA\'S ARSE</string>

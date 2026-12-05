@@ -1,91 +1,115 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
-import androidx.annotation.StringRes
-import android.view.View
 import android.graphics.drawable.ColorDrawable
+import android.view.ViewGroup
+import android.view.Window
+import androidx.activity.ComponentDialog
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.withResumed
-import androidx.navigation.fragment.findNavController
+import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
-import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.navigation.fragment.findNavController
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.activity.HomeActivity
-import com.futurecode.voicelockscreen.databinding.ViewSuccessScreenBinding
+import com.futurecode.voicelockscreen.ads.AdPlacement
+import com.futurecode.voicelockscreen.ads.AdsConfig
+import com.futurecode.voicelockscreen.databinding.ViewSuccessPageBinding
 import com.futurecode.voicelockscreen.service.LockService
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
-internal fun Fragment.showSetupSuccess(@StringRes announcement: Int, onComplete: () -> Unit) {
-    val root = view ?: return
-    if (root.getTag(R.id.successMark) != null) return
+internal fun Fragment.showSetupSuccess(
+    @StringRes title: Int,
+    @StringRes description: Int? = null,
+    @StringRes action: Int = R.string.pin_done,
+    @StringRes toolbarTitle: Int? = null,
+    onBack: (() -> Unit)? = null,
+    onPro: (() -> Unit)? = null,
+    onComplete: () -> Unit
+) {
+    val sourceView = view ?: return
+    if (sourceView.getTag(R.id.successMark) != null) return
+
     val owner = viewLifecycleOwner
-    val nav = findNavController()
-    val entry = nav.currentBackStackEntry
-    val dimLayer = ColorDrawable(ContextCompat.getColor(root.context, R.color.scrim))
-    val animation = AnimatedVectorDrawableCompat.create(root.context, R.drawable.avd_pin_success)
-    val mark = animation ?: requireNotNull(
-        AppCompatResources.getDrawable(root.context, R.drawable.ic_pin_success_seal)
-    )
-    fun centerMark() {
-        dimLayer.setBounds(0, 0, root.width, root.height)
-        val size = minOf(mark.intrinsicWidth, root.width, root.height)
-        val left = (root.width - size) / 2
-        val top = (root.height - size) / 2
-        mark.setBounds(left, top, left + size, top + size)
-    }
-    val layoutListener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> centerMark() }
-    root.setTag(R.id.successMark, mark)
-    root.addOnLayoutChangeListener(layoutListener)
-    centerMark()
-    root.overlay.add(dimLayer)
-    root.overlay.add(mark)
-    root.announceForAccessibility(getString(announcement))
-    animation?.start()
-    owner.lifecycleScope.launch {
-        try {
-            delay(1_150L)
-            owner.lifecycle.withResumed {
-                if (nav.currentBackStackEntry === entry) {
-                    val host = activity as? HomeActivity
-                    if (host != null) host.finishSetupNavigation(onComplete) else onComplete()
-                }
-            }
-        } finally {
-            animation?.stop()
-            root.overlay.remove(mark)
-            root.overlay.remove(dimLayer)
-            root.removeOnLayoutChangeListener(layoutListener)
-            root.setTag(R.id.successMark, null)
+    val entry = findNavController().currentBackStackEntry
+    val page = ViewSuccessPageBinding.inflate(layoutInflater)
+    val dialog = ComponentDialog(requireContext())
+    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+    dialog.setContentView(page.root)
+    dialog.setCanceledOnTouchOutside(false)
+    sourceView.setTag(R.id.successMark, dialog)
+
+    val cleanup = object : DefaultLifecycleObserver {
+        override fun onDestroy(owner: LifecycleOwner) {
+            dialog.dismiss()
         }
     }
+    owner.lifecycle.addObserver(cleanup)
+    dialog.setOnDismissListener {
+        sourceView.setTag(R.id.successMark, null)
+        owner.lifecycle.removeObserver(cleanup)
+    }
+
+    fun finish(next: () -> Unit) {
+        if (sourceView.getTag(R.id.successMark) !== dialog) return
+        sourceView.setTag(R.id.successMark, null)
+        dialog.dismiss()
+        if (findNavController().currentBackStackEntry !== entry) return
+        val host = activity as? HomeActivity
+        if (host != null) host.finishSetupNavigation(next) else next()
+    }
+
+    page.successToolbarTitle.text = toolbarTitle?.let { getString(it) } ?: entry?.destination?.label
+    page.successBack.setOnClickListener { dialog.cancel() }
+    dialog.setOnCancelListener { finish(onBack ?: onComplete) }
+    page.successPro.isVisible = onPro != null && AdsConfig.adsAllowed
+    page.successPro.setOnClickListener { onPro?.let { finish(it) } }
+
+    with(page.successScreen) {
+        successTitle.setText(title)
+        successDescription.isVisible = description != null
+        description?.let { successDescription.setText(it) }
+        successAction.setText(action)
+        successAction.setOnClickListener { finish(onComplete) }
+    }
+
+    dialog.show()
+    dialog.window?.let { window ->
+        val background = ContextCompat.getColor(requireContext(), R.color.bg)
+        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        window.setBackgroundDrawable(ColorDrawable(background))
+        window.statusBarColor = background
+        window.navigationBarColor = background
+        window.setWindowAnimations(0)
+        WindowCompat.getInsetsController(window, page.root).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
+        }
+    }
+    AdPlacement.loadAndShowNative(
+        dialog,
+        page.successNativeAd,
+        R.layout.layout_native_ad_success,
+        R.layout.layout_native_ad_shimmer_success
+    )
 }
 
 internal fun Fragment.completeVoiceSetup() {
     LockService.enableAndStart(requireContext())
-    showSetupSuccess(R.string.vn_text_congratulations) {
-        findNavController().popBackStack(R.id.homeFragment, false)
-    }
-}
-
-internal fun ViewSuccessScreenBinding.bindSuccess(
-    @StringRes title: Int,
-    @StringRes description: Int? = null,
-    @StringRes action: Int = R.string.pin_done,
-    onAction: () -> Unit
-) {
-    successTitle.setText(title)
-    successDescription.isVisible = description != null
-    description?.let { successDescription.setText(it) }
-    successAction.setText(action)
-    successAction.setOnClickListener { onAction() }
-    val animation = AnimatedVectorDrawableCompat.create(root.context, R.drawable.avd_pin_success)
-    if (animation != null) {
-        successMark.setImageDrawable(animation)
-        animation.start()
-    } else {
-        successMark.setImageResource(R.drawable.ic_pin_success_seal)
+    val nav = findNavController()
+    showSetupSuccess(
+        title = R.string.vn_text_congratulations,
+        description = R.string.setup_success_voice_description,
+        action = R.string.setup_success_check_preview,
+        toolbarTitle = R.string.voice_setup,
+        onBack = { nav.popBackStack(R.id.homeFragment, false) },
+        onPro = {
+            nav.popBackStack(R.id.homeFragment, false)
+            nav.navigate(R.id.premiumFragment)
+        }
+    ) {
+        nav.popBackStack(R.id.homeFragment, false)
+        nav.navigate(R.id.screenPreviewFragment)
     }
 }

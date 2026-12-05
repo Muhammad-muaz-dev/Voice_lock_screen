@@ -8,7 +8,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/homeHeader"
         android:layout_width="0dp"
-        android:layout_height="@dimen/home_proto_header_height"
+        android:layout_height="wrap_content"
         android:paddingStart="@dimen/spacing_lg"
         android:paddingEnd="@dimen/home_proto_header_end_padding"
         app:layout_constraintStart_toStartOf="parent"
@@ -40,11 +40,10 @@
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/ivPremium"
-            android:layout_width="@dimen/home_proto_header_touch_size"
-            android:layout_height="@dimen/home_proto_header_touch_size"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:background="@drawable/bg_home_proto_pro"
             android:contentDescription="@string/premium_title"
-            android:padding="@dimen/spacing_md"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_home_proto_crown"
             app:tint="@color/badge_pro_text"
@@ -55,12 +54,12 @@
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/ivSettings"
-            android:layout_width="@dimen/home_proto_header_touch_size"
-            android:layout_height="@dimen/home_proto_header_touch_size"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/settings"
-            android:padding="@dimen/spacing_md"
             android:scaleType="fitCenter"
+            android:padding="5dp"
             android:src="@drawable/ic_home_proto_settings"
             app:tint="@color/primary_text"
             app:layout_constraintEnd_toEndOf="parent"
@@ -75,6 +74,7 @@
         android:clipChildren="false"
         android:clipToPadding="false"
         android:fillViewport="true"
+        android:layout_marginTop="8dp"
         android:overScrollMode="never"
         android:paddingBottom="0dp"
         android:scrollbars="none"
@@ -89,7 +89,7 @@
             android:layout_height="wrap_content"
             android:clipChildren="false"
             android:paddingStart="@dimen/spacing_lg"
-            android:paddingTop="@dimen/spacing_xs"
+            android:paddingTop="@dimen/spacing_sm"
             android:paddingEnd="@dimen/spacing_lg"
             android:paddingBottom="@dimen/spacing_xl">
 
@@ -462,18 +462,27 @@
                 android:id="@+id/smartFeaturesHeading"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/home_proto_section_gap"
+                android:layout_marginTop="@dimen/spacing_md"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/pinLock">
 
+                <FrameLayout
+                    android:id="@+id/homeNativeAdContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
                 <TextView
                     style="@style/Text.VoiceLock.Home.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
                     android:text="@string/home_smart_features"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/homeNativeAdContainer"
                     app:layout_constraintBottom_toBottomOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -792,15 +801,6 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <FrameLayout
-                android:id="@+id/homeNativeAdContainer"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:layout_marginTop="@dimen/spacing_lg"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/themesBanner" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

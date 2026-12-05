@@ -2,7 +2,6 @@ package com.futurecode.voicelockscreen.ui.afterlogin
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.view.isVisible
 import androidx.activity.addCallback
 import androidx.navigation.fragment.findNavController
 import com.futurecode.voicelockscreen.ui.prelogin.PreloginFlow
@@ -49,8 +48,7 @@ class PremiumFragment : BaseFragment<FragmentPremiumBinding>(FragmentPremiumBind
     }
 
     private fun showSuccess() {
-        binding.successOverlay.root.isVisible = true
-        binding.successOverlay.successScreen.bindSuccess(R.string.youre_in, R.string.thanks_pro, R.string.lets_go, ::close)
+        showSetupSuccess(R.string.youre_in, R.string.thanks_pro, R.string.lets_go, onComplete = ::close)
     }
 
     private fun showFail() {

@@ -1,26 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
-    android:clickable="true"
-    android:clipChildren="false"
-    android:clipToPadding="false"
-    android:fillViewport="true"
-    android:padding="@dimen/spacing_lg">
+    android:fillViewport="true">
 
-    <FrameLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:clipChildren="false"
-        android:clipToPadding="false">
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/successBack"
+            android:layout_width="@dimen/spacing_max"
+            android:layout_height="@dimen/spacing_max"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back_line"
+            app:tint="@color/primary_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/successToolbarTitle"
+            style="@style/Text.VoiceLock.Home.SectionTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            app:layout_constraintStart_toEndOf="@id/successBack"
+            app:layout_constraintEnd_toStartOf="@id/successPro"
+            app:layout_constraintTop_toTopOf="@id/successBack"
+            app:layout_constraintBottom_toBottomOf="@id/successBack" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/successPro"
+            android:layout_width="@dimen/spacing_max"
+            android:layout_height="@dimen/spacing_max"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:background="@drawable/bg_home_proto_pro"
+            android:contentDescription="@string/premium_title"
+            android:src="@drawable/ic_home_proto_crown"
+            android:visibility="gone"
+            app:tint="@color/badge_pro_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/successBack"
+            app:layout_constraintBottom_toBottomOf="@id/successBack" />
 
         <include
             android:id="@+id/successScreen"
             layout="@layout/view_success_screen"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center" />
-    </FrameLayout>
+            app:layout_constraintTop_toBottomOf="@id/successBack"
+            app:layout_constraintBottom_toTopOf="@id/successNativeAd"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <FrameLayout
+            android:id="@+id/successNativeAd"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

@@ -12,9 +12,9 @@
     <color name="primaryBackdrop">@color/primary</color>
     <color name="primaryWash">#147454C8</color>
 
-    <color name="brand_gradient_start">#C7AEF2</color>
-    <color name="brand_gradient_center">#7454C8</color>
-    <color name="brand_gradient_end">#6345AF</color>
+    <color name="brand_gradient_start">@color/primary</color>
+    <color name="brand_gradient_center">@color/primary</color>
+    <color name="brand_gradient_end">@color/primary</color>
 
     <!-- Semantic Primary Aliases (for existing layout & drawable compatibility) -->
     <color name="primaryStart">@color/brand_gradient_start</color>

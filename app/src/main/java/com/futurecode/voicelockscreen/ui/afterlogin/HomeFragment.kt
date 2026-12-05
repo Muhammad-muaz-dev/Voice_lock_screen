@@ -64,8 +64,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             AdPlacement.loadAndShowNative(
                 viewLifecycleOwner,
                 binding.homeNativeAdContainer,
-                R.layout.layout_native_ad_home,
-                R.layout.layout_native_ad_shimmer_home
+                nativeLayout = R.layout.layout_native_ad_home,
+                shimmerLayout = R.layout.layout_native_ad_shimmer_home
             )
         }
     }
@@ -184,6 +184,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         binding.voiceOrb.setOnClickListener { openVoiceSetup() }
         binding.voiceToggleRow.setOnClickListener { binding.voiceToggle.performClick() }
         binding.voiceToggle.setOnCheckedChangeListener { _, checked -> requestVoiceLockEnabled(checked) }
+        childFragmentManager.setFragmentResultListener(EnableVoiceLockDialog.RESULT, viewLifecycleOwner) { _, _ ->
+            openVoiceSetup()
+        }
         childFragmentManager.setFragmentResultListener(VOICE_SETUP_RETRY, viewLifecycleOwner) { _, _ ->
             openVoiceSetup()
         }
@@ -234,7 +237,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         }
 
         bindNavigation(binding.themesBanner, R.id.action_homeFragment_to_themesFragment)
-        binding.timeLock.setOnClickListener { openFeatureWithPermission(PermissionFragment.TARGET_TIME, R.id.timeLockFragment) }
+        bindBackupMethod(binding.timeLock) {
+            openFeatureWithPermission(PermissionFragment.TARGET_TIME, R.id.timeLockFragment)
+        }
         binding.intruderSelfie.setOnClickListener {
             // Always open the Intruder home screen; it explains and requests permissions itself.
             findNavController().navigate(R.id.intruderSelfieListFragment)
@@ -244,7 +249,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun bindBackupMethod(view: View, open: () -> Unit) {
         view.setOnClickListener {
-            open()
+            if (SecureVoiceStore.hasPhrase(requireContext())) {
+                open()
+            } else {
+                val manager = childFragmentManager
+                val tag = EnableVoiceLockDialog.RESULT
+                if (!manager.isStateSaved && manager.findFragmentByTag(tag) == null) {
+                    EnableVoiceLockDialog().showNow(manager, tag)
+                }
+            }
         }
     }
 

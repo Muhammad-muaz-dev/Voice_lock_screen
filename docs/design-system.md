@@ -58,7 +58,7 @@ dimensions in `dimens.xml`. Layouts must not add literal text sizes.
 | `buttonL` | 14 / 24 sp | Bold | Main action |
 | `buttonS` | 12 / 20 sp | Bold | Compact action |
 
-The HTML Home prototype uses Roboto. Keep that font on Home only, with its
+The HTML Home prototype and shared success screen use Roboto, with
 prototype-specific roles in `Text.VoiceLock.Home.*`; Home title is 22/26 sp,
 subtitle is 13/16 sp, row titles are 14/17 sp, and method labels are 12/16 sp.
 Use shared title, card-title, and subtitle dimensions on all other screens.
@@ -83,6 +83,9 @@ Use shared title, card-title, and subtitle dimensions on all other screens.
 
 ## Home prototype match
 
+The Home native ad and its loading shimmer use 140 dp square media with the
+CTA in the right-hand column.
+
 Keep the Home geometry and content order from the HTML source: fixed 68 dp
 header; microphone artwork at 232 × 108 dp; 96 dp lock-method cards; 40 dp feature
 icons; 54 × 62 dp theme preview; horizontal native ad. Method cards keep a
@@ -92,6 +95,13 @@ soft violet rings only while Voice Protection is active. Remove side-wave bars
 and stop animation while Home is hidden. Keep
 the prototype’s 44 × 26 dp switches and 20 dp thumbs inside 48 dp touch targets.
 Do not alter these reference dimensions during app-wide theme maintenance.
+
+The Home voice setup prompt uses a centered rounded surface, a violet lock
+icon, Home typography, a primary pill button, and a secondary text action.
+
+The shared success screen centers a static green seal and the next action.
+Its bottom native ad stacks media, attribution and headline, and a full-width
+CTA. Ad eligibility follows the existing account settings.
 
 For any shared-token change, check its consumers across Home, setup, settings,
 themes, premium, camera, lock, onboarding, and intruder-selfie screens. Update

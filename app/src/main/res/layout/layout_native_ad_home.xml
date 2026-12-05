@@ -4,85 +4,102 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_home_proto_ad">
+    android:background="@drawable/bg_ad_slot">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/adContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/spacing_md">
+        android:padding="@dimen/spacing_sm">
+
+        <com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
+            android:id="@+id/adMedia"
+            android:layout_width="@dimen/native_ad_home_media_size"
+            android:layout_height="@dimen/native_ad_home_media_size"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
             android:id="@+id/adIcon"
-            android:layout_width="@dimen/home_proto_icon_size"
-            android:layout_height="@dimen/home_proto_icon_size"
-            android:background="@drawable/bg_home_proto_ad_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:background="@drawable/bg_ad_icon"
             android:importantForAccessibility="no"
             android:scaleType="centerCrop"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintStart_toEndOf="@id/adMedia"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/adBadge"
-            style="@style/Text.VoiceLock.Home.AdBadge"
-            android:layout_width="0dp"
+            style="@style/Text.VoiceLock.overline"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/home_proto_ad_text_gap"
-            android:layout_marginEnd="@dimen/home_proto_ad_text_gap"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="@string/home_ad_sponsored"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:background="@drawable/bg_ad_badge"
+            android:paddingHorizontal="@dimen/spacing_xs"
+            android:text="@string/ad_label"
+            android:textColor="@color/badge_pro_text"
+            app:layout_constraintBottom_toBottomOf="@id/adIcon"
             app:layout_constraintStart_toEndOf="@id/adIcon"
-            app:layout_constraintEnd_toStartOf="@id/adCallToAction"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Ad · Sponsored" />
+            app:layout_constraintTop_toTopOf="@id/adIcon"
+            app:layout_goneMarginStart="0dp" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/adHeaderBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierAllowsGoneWidgets="false"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="adIcon,adBadge" />
 
         <TextView
             android:id="@+id/adHeadline"
-            style="@style/Text.VoiceLock.Home.AdTitle"
+            style="@style/Text.VoiceLock.titleS"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_marginTop="@dimen/spacing_xs"
             android:ellipsize="end"
+            android:fontFamily="@font/sora_semibold"
             android:maxLines="1"
-            android:layout_marginTop="@dimen/home_proto_ad_headline_gap"
-            android:layout_marginEnd="@dimen/home_proto_ad_text_gap"
-            android:text="@string/home_ad_placeholder"
-            app:layout_constraintStart_toStartOf="@id/adBadge"
-            app:layout_constraintEnd_toStartOf="@id/adCallToAction"
-            app:layout_constraintTop_toBottomOf="@id/adBadge"
-            tools:text="Advertisement" />
+            android:textColor="@color/primary_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/adMedia"
+            app:layout_constraintTop_toBottomOf="@id/adHeaderBottom"
+            tools:text="Ad headline" />
 
         <TextView
             android:id="@+id/adBody"
-            style="@style/Text.VoiceLock.Home.AdBadge"
+            style="@style/Text.VoiceLock.bodyS"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="@id/adBadge"
-            app:layout_constraintEnd_toEndOf="@id/adBadge"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/textSecondary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/adHeadline"
             app:layout_constraintTop_toBottomOf="@id/adHeadline"
-            tools:text="Sponsored description" />
+            tools:text="Ad body text goes here." />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/adCallToAction"
-            style="@style/Text.VoiceLock.Home.AdCTA"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/home_proto_ad_cta_height"
-            android:background="@drawable/bg_home_proto_ad_cta"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minHeight="@dimen/home_proto_ad_cta_height"
-            android:paddingTop="@dimen/home_proto_ad_cta_vertical_padding"
-            android:paddingBottom="@dimen/home_proto_ad_cta_vertical_padding"
-            android:paddingStart="@dimen/spacing_lg"
-            android:paddingEnd="@dimen/spacing_lg"
+            style="@style/Text.VoiceLock.buttonS"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="@drawable/bg_ad_cta"
+            android:minWidth="0dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingVertical="@dimen/spacing_sm"
             android:textAllCaps="false"
             android:textColor="@color/white"
             app:backgroundTint="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="@id/adHeadline"
+            app:layout_constraintTop_toBottomOf="@id/adBody"
             tools:text="Install" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView>
