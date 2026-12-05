@@ -30,7 +30,7 @@
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/tap_to_hear"
-        android:padding="12dp"
+        android:padding="@dimen/spacing_md"
         android:src="@drawable/ic_camera_speaker"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

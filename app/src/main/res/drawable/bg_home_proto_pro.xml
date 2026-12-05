@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/home_proto_header_visual_inset">
+    <shape>
+        <solid android:color="@color/badge_pro_bg" />
+        <corners android:radius="@dimen/home_proto_pro_radius" />
+    </shape>
+</inset>

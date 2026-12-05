@@ -15,5 +15,5 @@
     android:minWidth="64dp"
     android:paddingHorizontal="@dimen/spacing_lg"
     android:textColor="@color/text_category_chip"
-    android:textSize="14sp"
+    android:textSize="@dimen/text_bodyL"
     tools:text="Nature &amp; Mountains" />

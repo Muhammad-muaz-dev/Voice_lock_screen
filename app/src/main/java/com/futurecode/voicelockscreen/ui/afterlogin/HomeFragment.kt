@@ -1,18 +1,15 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
-import android.content.pm.PackageManager
-import android.graphics.LinearGradient
-import android.graphics.Outline
-import android.graphics.Shader
 import android.Manifest
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
+import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.view.ViewOutlineProvider
 import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -20,7 +17,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -31,11 +27,15 @@ import com.futurecode.voicelockscreen.databinding.FragmentHomeBinding
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.ads.AdPlacement
 import com.futurecode.voicelockscreen.ads.AdsConfig
+import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecureVoiceStore
+import com.futurecode.voicelockscreen.service.CameraVoiceService
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.utils.DarkDialogs
+import com.futurecode.voicelockscreen.utils.LockMethod
 import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
+import com.futurecode.voicelockscreen.ui.intruder.IntruderSettings
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
 
@@ -58,31 +58,23 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         setupBackNavigation()
         setupHeaderActions()
         setupHomeInsets()
-        setupCardShadows()
-        setupHeadlineGradient()
         setupVoiceActions()
         setupFeatureActions()
         if (AdsConfig.homeNative) {
-            AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.homeNativeAdContainer)
+            AdPlacement.loadAndShowNative(
+                viewLifecycleOwner,
+                binding.homeNativeAdContainer,
+                R.layout.layout_native_ad_home,
+                R.layout.layout_native_ad_shimmer_home
+            )
         }
-    }
-
-    private fun setupCardShadows() = with(binding) {
-        val outlineProvider = object : ViewOutlineProvider() {
-            override fun getOutline(view: View, outline: Outline) {
-                ViewOutlineProvider.BACKGROUND.getOutline(view, outline)
-                outline.alpha = 0.85f
-            }
-        }
-        listOf(voiceToggleRow, cardCamera, pinLock, fingerLock, timeLock, intruderSelfie, patternLock, themesBanner)
-            .forEach { it.outlineProvider = outlineProvider }
     }
 
     override fun onResume() {
         super.onResume()
-        binding.intruderSelfieLabel.isSelected = true
-        startVoiceRipples()
         renderVoiceLockState()
+        renderBackupMethodEnabledState()
+        renderSmartFeatureState()
 
         binding.root.post {
             if (bindingOrNull == null) return@post
@@ -93,29 +85,46 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     }
 
     override fun onPause() {
-        binding.intruderSelfieLabel.isSelected = false
-        voiceRippleAnimator?.cancel()
-        voiceRippleAnimator = null
-        voiceRipples().forEach { it.alpha = 0f }
+        stopVoiceRipples()
         super.onPause()
     }
 
-    private fun voiceRipples() = listOf(binding.voiceRipple1, binding.voiceRipple2, binding.voiceRipple3)
+    private fun stopVoiceRipples() {
+        voiceRippleAnimator?.cancel()
+        voiceRippleAnimator = null
+        bindingOrNull?.let { currentBinding ->
+            listOf(currentBinding.voiceRipple1, currentBinding.voiceRipple2, currentBinding.voiceRipple3)
+                .forEach {
+                    it.alpha = 0f
+                    it.scaleX = 1f
+                    it.scaleY = 1f
+                }
+        }
+    }
 
-    private fun startVoiceRipples() {
-        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) return
-        val cycleDuration = 2400L
-        val ripples = voiceRipples()
+    private fun updateVoiceRippleState(active: Boolean) {
+        val ripples = listOf(binding.voiceRipple1, binding.voiceRipple2, binding.voiceRipple3)
+        if (!active || (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled())) {
+            stopVoiceRipples()
+            return
+        }
+        if (voiceRippleAnimator?.isStarted == true) return
+
+        ripples.forEach {
+            it.alpha = 0f
+            it.scaleX = 1f
+            it.scaleY = 1f
+        }
         voiceRippleAnimator = AnimatorSet().apply {
             playTogether(ripples.mapIndexed { index, ripple ->
                 ObjectAnimator.ofPropertyValuesHolder(
                     ripple,
-                    PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.5f),
-                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 1.5f),
-                    PropertyValuesHolder.ofFloat(View.ALPHA, 0.8f, 0f)
+                    PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.28f),
+                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 1.28f),
+                    PropertyValuesHolder.ofFloat(View.ALPHA, 0.55f, 0f)
                 ).apply {
-                    duration = cycleDuration
-                    startDelay = index * cycleDuration / ripples.size
+                    duration = 2600L
+                    startDelay = index * 866L
                     interpolator = DecelerateInterpolator()
                     repeatCount = ValueAnimator.INFINITE
                 }
@@ -123,7 +132,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             start()
         }
     }
-
 
     private fun setupHomeInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { root, insets ->
@@ -134,24 +142,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             insets
         }
         ViewCompat.requestApplyInsets(binding.root)
-    }
-
-    private fun setupHeadlineGradient() {
-        val headline = binding.voiceHeadline
-        headline.doOnLayout {
-            val textLayout = headline.layout ?: return@doOnLayout
-            val left = (0 until textLayout.lineCount).minOf { textLayout.getLineLeft(it) }
-            val right = (0 until textLayout.lineCount).maxOf { textLayout.getLineRight(it) }
-            val context = headline.context
-            val ink = context.getColor(R.color.home_ink)
-            headline.paint.shader = LinearGradient(
-                left, 0f, right, 0f,
-                intArrayOf(ink, ink, context.getColor(R.color.home_title_start), context.getColor(R.color.home_title_end)),
-                floatArrayOf(0f, 0.32f, 0.35f, 1f),
-                Shader.TileMode.CLAMP
-            )
-            headline.invalidate()
-        }
     }
 
     private fun setupNotificationResultListener() {
@@ -224,19 +214,19 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun setupFeatureActions() {
         bindNavigation(binding.cardCamera, R.id.action_homeFragment_to_cameraVoiceFragment)
 
-        binding.pinLock.setOnClickListener {
+        bindBackupMethod(binding.pinLock) {
             openFeatureWithPermission(
                 PermissionFragment.TARGET_PIN,
                 R.id.action_homeFragment_to_pinLockFragment
             )
         }
-        binding.patternLock.setOnClickListener {
+        bindBackupMethod(binding.patternLock) {
             openFeatureWithPermission(
                 PermissionFragment.TARGET_PATTERN,
                 R.id.action_homeFragment_to_patternLockFragment
             )
         }
-        binding.fingerLock.setOnClickListener {
+        bindBackupMethod(binding.fingerLock) {
             openFeatureWithPermission(
                 PermissionFragment.TARGET_FINGERPRINT,
                 R.id.action_homeFragment_to_fingerprintLockFragment
@@ -248,6 +238,33 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         binding.intruderSelfie.setOnClickListener {
             // Always open the Intruder home screen; it explains and requests permissions itself.
             findNavController().navigate(R.id.intruderSelfieListFragment)
+        }
+        renderBackupMethodEnabledState()
+    }
+
+    private fun bindBackupMethod(view: View, open: () -> Unit) {
+        view.setOnClickListener {
+            open()
+        }
+    }
+
+    private fun renderBackupMethodEnabledState() = with(binding) {
+        val context = requireContext()
+        val methods = listOf(
+            Triple(pinLock, pinMethodIndicator, LockMethod.PIN to R.string.home_pin),
+            Triple(patternLock, patternMethodIndicator, LockMethod.PATTERN to R.string.home_pattern),
+            Triple(fingerLock, fingerprintMethodIndicator, LockMethod.FINGERPRINT to R.string.home_fingerprint)
+        )
+        methods.forEach { (card, indicator, methodDetails) ->
+            val (method, titleRes) = methodDetails
+            val enabled = AppLockState.isUnlockMethodEnabled(context, method)
+            indicator.visibility = if (enabled) View.VISIBLE else View.GONE
+            indicator.text = if (enabled) "✓" else ""
+            card.contentDescription = getString(
+                R.string.home_method_accessibility,
+                getString(titleRes),
+                getString(if (enabled) R.string.home_method_enabled else R.string.home_method_disabled)
+            )
         }
     }
 
@@ -291,10 +308,66 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun renderVoiceLockState() {
         val context = requireContext()
         val active = VoiceLockSwitchStore.isUnlockEffective(context)
+        updateVoiceRippleState(active)
         binding.voiceToggle.isChecked = active
-        binding.voiceShield.isActivated = active
-        binding.voiceStatus.setText(
-            if (active) R.string.home_voice_active else R.string.home_voice_reference_off
+        binding.voiceStatus.setText(if (active) R.string.home_voice_enabled else R.string.home_voice_disabled)
+        binding.voiceStatus.setTextColor(
+            ContextCompat.getColor(context, if (active) R.color.success else R.color.textDisabled)
+        )
+        ViewCompat.setBackgroundTintList(
+            binding.voiceStatusDot,
+            ColorStateList.valueOf(
+                ContextCompat.getColor(context, if (active) R.color.success else R.color.textDisabled)
+            )
+        )
+        binding.voiceToggle.contentDescription = getString(
+            R.string.home_voice_switch_accessibility,
+            getString(if (active) R.string.home_voice_enabled else R.string.home_voice_disabled)
+        )
+    }
+
+    private fun renderSmartFeatureState() {
+        val context = requireContext()
+        val intruder = IntruderSettings(context)
+        val intruderEnabled = intruder.enabled && intruder.hasCameraPermission()
+        val timeLockEnabled = AppLockState.isUnlockMethodEnabled(context, LockMethod.TIME)
+        val cameraEnabled = VoiceLockFeatureStore.isCameraEnabled(context) && CameraVoiceService.isRunning
+
+        binding.intruderSelfieToggle.isChecked = intruderEnabled
+        binding.timeLockToggle.isChecked = timeLockEnabled
+        binding.cameraVoiceToggle.isChecked = cameraEnabled
+
+        updateFeatureDescription(
+            binding.intruderSelfie,
+            R.string.home_intruder_selfie,
+            R.string.home_intruder_selfie_description,
+            intruderEnabled
+        )
+        updateFeatureDescription(
+            binding.timeLock,
+            R.string.home_time_lock,
+            R.string.home_time_lock_description,
+            timeLockEnabled
+        )
+        updateFeatureDescription(
+            binding.cardCamera,
+            R.string.home_voice_camera,
+            R.string.home_voice_camera_description,
+            cameraEnabled
+        )
+    }
+
+    private fun updateFeatureDescription(
+        view: View,
+        @StringRes title: Int,
+        @StringRes description: Int,
+        enabled: Boolean
+    ) {
+        view.contentDescription = getString(
+            R.string.home_feature_accessibility,
+            getString(title),
+            getString(description),
+            getString(if (enabled) R.string.home_feature_on else R.string.home_feature_off)
         )
     }
 

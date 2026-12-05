@@ -1,7 +1,7 @@
 <resources>
     <style name="Theme.VoiceLock.NotificationSheet" parent="Theme.Material3.Dark.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.VoiceLock.NotificationSheet</item>
-        <item name="android:navigationBarColor">@color/surfaceElevated</item>
+        <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:fontFamily">@font/sora</item>
         <item name="fontFamily">@font/sora</item>

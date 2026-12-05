@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_home_proto_ad">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/adContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_md">
+
+        <ImageView
+            android:id="@+id/adIcon"
+            android:layout_width="@dimen/home_proto_icon_size"
+            android:layout_height="@dimen/home_proto_icon_size"
+            android:background="@drawable/bg_home_proto_ad_icon"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/adBadge"
+            style="@style/Text.VoiceLock.Home.AdBadge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/home_proto_ad_text_gap"
+            android:layout_marginEnd="@dimen/home_proto_ad_text_gap"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/home_ad_sponsored"
+            app:layout_constraintStart_toEndOf="@id/adIcon"
+            app:layout_constraintEnd_toStartOf="@id/adCallToAction"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Ad · Sponsored" />
+
+        <TextView
+            android:id="@+id/adHeadline"
+            style="@style/Text.VoiceLock.Home.AdTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:layout_marginTop="@dimen/home_proto_ad_headline_gap"
+            android:layout_marginEnd="@dimen/home_proto_ad_text_gap"
+            android:text="@string/home_ad_placeholder"
+            app:layout_constraintStart_toStartOf="@id/adBadge"
+            app:layout_constraintEnd_toStartOf="@id/adCallToAction"
+            app:layout_constraintTop_toBottomOf="@id/adBadge"
+            tools:text="Advertisement" />
+
+        <TextView
+            android:id="@+id/adBody"
+            style="@style/Text.VoiceLock.Home.AdBadge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/adBadge"
+            app:layout_constraintEnd_toEndOf="@id/adBadge"
+            app:layout_constraintTop_toBottomOf="@id/adHeadline"
+            tools:text="Sponsored description" />
+
+        <Button
+            android:id="@+id/adCallToAction"
+            style="@style/Text.VoiceLock.Home.AdCTA"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/home_proto_ad_cta_height"
+            android:background="@drawable/bg_home_proto_ad_cta"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="@dimen/home_proto_ad_cta_height"
+            android:paddingTop="@dimen/home_proto_ad_cta_vertical_padding"
+            android:paddingBottom="@dimen/home_proto_ad_cta_vertical_padding"
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:backgroundTint="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Install" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView>

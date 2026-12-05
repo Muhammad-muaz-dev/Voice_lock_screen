@@ -43,7 +43,7 @@ class VoiceLockPattern @JvmOverloads constructor(
     private val outerStrokeColor = ContextCompat.getColor(context, R.color.primaryOutline)
     private val innerDotColor = ContextCompat.getColor(context, R.color.primary)
     private val activeLineColor = ContextCompat.getColor(context, R.color.primary)
-    private val errorColor = Color.parseColor("#EF4444")
+    private val errorColor = ContextCompat.getColor(context, R.color.error)
 
     // Paints
     private val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

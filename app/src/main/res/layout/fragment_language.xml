@@ -10,15 +10,13 @@
 
     <TextView
         android:id="@+id/tvTitle"
-        style="@style/Text.VoiceLock.titleXL"
+        style="@style/Text.VoiceLock.Home.Brand"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/spacing_lg"
         android:layout_marginEnd="@dimen/spacing_sm"
-        android:fontFamily="@font/sora_bold"
         android:text="@string/language_choose_title"
         android:textColor="@color/primary_text"
-        android:textSize="20sp"
         app:layout_constraintEnd_toStartOf="@id/btnContinue"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/btnContinue"
@@ -26,12 +24,11 @@
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/btnContinue"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginEnd="@dimen/spacing_sm"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="@dimen/spacing_lg"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/continue_text"
-        android:padding="@dimen/spacing_md"
         android:src="@drawable/ic_language_done"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

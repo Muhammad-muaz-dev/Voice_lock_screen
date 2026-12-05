@@ -19,7 +19,7 @@
         android:layout_marginTop="@dimen/spacing_md"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/back"
-        android:padding="10dp"
+        android:padding="@dimen/spacing_md"
         android:src="@drawable/ic_arrow_back_line"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -35,7 +35,7 @@
         android:maxLines="1"
         android:text="@string/vn_text_theme_screen_lock"
         android:textColor="@color/primary_text"
-        android:textSize="20sp"
+        android:textSize="@dimen/text_screen_title"
         app:layout_constraintBottom_toBottomOf="@id/ivBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/ivBack"

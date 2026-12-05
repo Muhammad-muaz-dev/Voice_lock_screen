@@ -10,7 +10,7 @@
         style="@style/VN.Text_LG_SemiBold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/vn_dp_8"
+        android:layout_marginTop="@dimen/spacing_sm"
         android:includeFontPadding="false"
         android:text="@string/vn_th_your_quote"
         android:textColor="@color/vn_neutral01" />
@@ -19,11 +19,11 @@
         android:id="@+id/layoutInput"
         android:layout_width="match_parent"
         android:layout_height="@dimen/vn_dp_156"
-        android:layout_marginTop="@dimen/vn_dp_12"
+        android:layout_marginTop="@dimen/spacing_md"
         android:background="@drawable/vn_bg_radius_24_neutral10"
-        android:paddingHorizontal="@dimen/vn_dp_18"
-        android:paddingTop="@dimen/vn_dp_20"
-        android:paddingBottom="@dimen/vn_dp_18">
+        android:paddingHorizontal="@dimen/spacing_xl"
+        android:paddingTop="@dimen/spacing_xl"
+        android:paddingBottom="@dimen/spacing_xl">
 
         <EditText
             android:id="@+id/etQuote"
@@ -64,7 +64,7 @@
         style="@style/VN.Text_LG_SemiBold"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/vn_dp_12"
+        android:layout_marginTop="@dimen/spacing_md"
         android:text="@string/vn_th_suggest_topic"
         android:textColor="@color/vn_neutral01" />
 </LinearLayout>

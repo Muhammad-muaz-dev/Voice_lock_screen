@@ -18,6 +18,7 @@ import android.view.WindowManager
 import android.widget.NumberPicker
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.activity.MyApplication
@@ -57,8 +58,8 @@ object Utils {
             selectorWheelPaintField.isAccessible = true
             (selectorWheelPaintField.get(this) as android.graphics.Paint).apply {
                 color = Color.parseColor(hexColor)
-                textSize = 52f * resources.displayMetrics.scaledDensity
-                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                textSize = resources.getDimension(R.dimen.text_pin_picker_clock)
+                typeface = ResourcesCompat.getFont(context, R.font.sora_bold) ?: Typeface.DEFAULT_BOLD
             }
             invalidate()
         } catch (e: Exception) {

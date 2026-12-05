@@ -36,7 +36,7 @@
             android:fontFamily="@font/sora_semibold"
             android:maxLines="1"
             android:textColor="@color/primary_text"
-            android:textSize="14sp"
+            android:textSize="@dimen/text_bodyL"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/adIcon"
             app:layout_constraintTop_toTopOf="@id/adIcon"
@@ -82,11 +82,11 @@
             android:layout_margin="@dimen/spacing_xs"
             android:background="@drawable/bg_ad_badge"
             android:fontFamily="@font/sora_semibold"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="1dp"
+            android:paddingHorizontal="@dimen/spacing_sm"
+            android:paddingVertical="@dimen/ad_badge_vertical_inset"
             android:text="@string/ad_label"
             android:textColor="@color/badge_pro_text"
-            android:textSize="10sp"
+            android:textSize="@dimen/text_captionXS"
             app:layout_constraintStart_toStartOf="@id/adMedia"
             app:layout_constraintTop_toTopOf="@id/adMedia" />
 

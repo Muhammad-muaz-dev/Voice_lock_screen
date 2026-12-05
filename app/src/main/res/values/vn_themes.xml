@@ -8,19 +8,17 @@
     <dimen name="vn_dp_112">112dp</dimen>
     <dimen name="vn_dp_229">229dp</dimen>
     <dimen name="vn_dp_260">260dp</dimen>
-    <dimen name="vn_sp_36">36sp</dimen>
-
-    <color name="vn_black">#ff000000</color>
-    <color name="vn_neutral01_30">#4d1f2128</color>
-    <color name="vn_neutral06">#ff989cae</color>
+    <color name="vn_black">@color/black</color>
+    <color name="vn_neutral01_30">@color/textPrimaryOverlay</color>
+    <color name="vn_neutral06">@color/textTertiary</color>
     <color name="vn_th_card_bg">@color/card</color>
 
 
     <style name="VN.Text_SM_Italic">
-        <item name="android:textSize">@dimen/vn_sp_14</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
         <item name="android:textStyle">italic</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_italic</item>
-        <item name="fontFamily">@font/vn_bevietnampro_italic</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0.04</item>
     </style>
     <style name="VN.RoundedImage_12">

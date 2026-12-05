@@ -3,67 +3,69 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/app_bg">
+    android:background="@color/bg">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/homeHeader"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/home_proto_header_height"
+        android:paddingStart="@dimen/spacing_lg"
+        android:paddingEnd="@dimen/home_proto_header_end_padding"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/ivSettings"
-            android:stateListAnimator="@animator/home_press"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:src="@drawable/ic_settings"
-            android:contentDescription="@string/settings"
-            android:background="@drawable/bg_home_reference_header"
-            android:padding="@dimen/spacing_md"
-            android:scaleType="fitCenter"
-            app:tint="@color/home_ink"
-            android:layout_marginEnd="14dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/ivPremium"
-            android:stateListAnimator="@animator/home_press"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:src="@drawable/ic_crown_simple"
-            android:contentDescription="@string/premium_title"
-            android:background="@drawable/bg_home_reference_header"
-            android:padding="@dimen/spacing_md"
-            android:scaleType="fitCenter"
-            app:tint="@color/home_gold"
-            android:layout_marginEnd="0dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/ivSettings" />
 
         <ImageView
             android:id="@+id/homeBrand"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:src="@drawable/ic_home_wave"
+            android:layout_width="@dimen/home_proto_header_icon_size"
+            android:layout_height="@dimen/home_proto_header_icon_size"
             android:importantForAccessibility="no"
-            android:layout_marginStart="16dp"
-            app:layout_constraintTop_toTopOf="@id/ivSettings"
-            app:layout_constraintBottom_toBottomOf="@id/ivSettings"
-            app:layout_constraintStart_toStartOf="parent" />
+            android:src="@drawable/ic_home_proto_brand"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <TextView
+            android:id="@+id/homeBrandTitle"
             style="@style/Text.VoiceLock.Home.Brand"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/home_proto_header_brand_gap"
+            android:layout_marginEnd="@dimen/spacing_sm"
             android:text="@string/voice_lock"
-            android:layout_marginStart="9dp"
-            android:layout_marginEnd="6dp"
-            app:layout_constraintTop_toTopOf="@id/ivSettings"
-            app:layout_constraintBottom_toBottomOf="@id/ivSettings"
             app:layout_constraintStart_toEndOf="@id/homeBrand"
-            app:layout_constraintEnd_toStartOf="@id/ivPremium" />
+            app:layout_constraintEnd_toStartOf="@id/ivPremium"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/ivPremium"
+            android:layout_width="@dimen/home_proto_header_touch_size"
+            android:layout_height="@dimen/home_proto_header_touch_size"
+            android:background="@drawable/bg_home_proto_pro"
+            android:contentDescription="@string/premium_title"
+            android:padding="@dimen/spacing_md"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_home_proto_crown"
+            app:tint="@color/badge_pro_text"
+            android:layout_marginEnd="@dimen/home_proto_compact_gap"
+            app:layout_constraintEnd_toStartOf="@id/ivSettings"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/ivSettings"
+            android:layout_width="@dimen/home_proto_header_touch_size"
+            android:layout_height="@dimen/home_proto_header_touch_size"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/settings"
+            android:padding="@dimen/spacing_md"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_home_proto_settings"
+            app:tint="@color/primary_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -74,624 +76,692 @@
         android:clipToPadding="false"
         android:fillViewport="true"
         android:overScrollMode="never"
+        android:paddingBottom="0dp"
         android:scrollbars="none"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/homeHeader"
         app:layout_constraintBottom_toBottomOf="parent">
+
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/homeContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipChildren="false"
-            android:paddingBottom="17dp">
-            <View
-                android:id="@+id/voiceHalo"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintWidth_percent="0.32"
-                app:layout_constraintWidth_max="165dp"
-                app:layout_constraintDimensionRatio="H,1:1"
-                android:background="@drawable/bg_home_hero_halo"
-                android:layout_marginTop="13dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/voiceHaloInner"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintWidth_percent="0.27"
-                app:layout_constraintWidth_max="138dp"
-                app:layout_constraintDimensionRatio="H,1:1"
-                android:background="@drawable/bg_home_reference_inner_ring"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/voiceHalo"
-                app:layout_constraintBottom_toBottomOf="@id/voiceHalo" />
-
-            <View
-                android:id="@+id/voiceRipple1"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:alpha="0"
-                android:background="@drawable/bg_home_voice_ripple"
-                android:importantForAccessibility="no"
-                app:layout_constraintStart_toStartOf="@id/voiceOrb"
-                app:layout_constraintEnd_toEndOf="@id/voiceOrb"
-                app:layout_constraintTop_toTopOf="@id/voiceOrb"
-                app:layout_constraintBottom_toBottomOf="@id/voiceOrb" />
-
-            <View
-                android:id="@+id/voiceRipple2"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:alpha="0"
-                android:background="@drawable/bg_home_voice_ripple"
-                android:importantForAccessibility="no"
-                app:layout_constraintStart_toStartOf="@id/voiceOrb"
-                app:layout_constraintEnd_toEndOf="@id/voiceOrb"
-                app:layout_constraintTop_toTopOf="@id/voiceOrb"
-                app:layout_constraintBottom_toBottomOf="@id/voiceOrb" />
-
-            <View
-                android:id="@+id/voiceRipple3"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:alpha="0"
-                android:background="@drawable/bg_home_voice_ripple"
-                android:importantForAccessibility="no"
-                app:layout_constraintStart_toStartOf="@id/voiceOrb"
-                app:layout_constraintEnd_toEndOf="@id/voiceOrb"
-                app:layout_constraintTop_toTopOf="@id/voiceOrb"
-                app:layout_constraintBottom_toBottomOf="@id/voiceOrb" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/voiceOrb"
-                android:stateListAnimator="@animator/home_press"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                app:layout_constraintWidth_percent="0.23"
-                app:layout_constraintWidth_max="113dp"
-                app:layout_constraintDimensionRatio="H,1:1"
-                android:src="@drawable/ic_preview_mic_white"
-                android:contentDescription="@string/voice_setup"
-                android:background="@drawable/bg_home_hero_orb"
-                android:padding="20dp"
-                android:scaleType="fitCenter"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/voiceHalo"
-                app:layout_constraintBottom_toBottomOf="@id/voiceHalo" />
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="38dp"
-                android:src="@drawable/ic_home_wave"
-                android:importantForAccessibility="no"
-                android:layout_marginEnd="7dp"
-                android:alpha="0.72"
-                app:layout_constraintTop_toTopOf="@id/voiceOrb"
-                app:layout_constraintBottom_toBottomOf="@id/voiceOrb"
-                app:layout_constraintEnd_toStartOf="@id/voiceHalo" />
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="38dp"
-                android:src="@drawable/ic_home_wave"
-                android:importantForAccessibility="no"
-                android:layout_marginStart="7dp"
-                android:alpha="0.72"
-                app:layout_constraintTop_toTopOf="@id/voiceOrb"
-                app:layout_constraintBottom_toBottomOf="@id/voiceOrb"
-                app:layout_constraintStart_toEndOf="@id/voiceHalo" />
-
-            <TextView
-                style="@style/Text.VoiceLock.Home.Headline"
-                android:id="@+id/voiceHeadline"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/home_voice_title"
-                android:gravity="center"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/voiceHalo" />
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:paddingBottom="@dimen/spacing_xl">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/voiceToggleRow"
+                android:id="@+id/voiceHeroCard"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_home_badge"
-                android:foreground="@drawable/bg_home_reference_press"
-                android:elevation="@dimen/home_reference_elevation"
-                android:outlineSpotShadowColor="@color/primary"
-                android:importantForAccessibility="no"
-                android:layout_marginTop="@dimen/spacing_md"
-                android:stateListAnimator="@animator/home_press"
+                android:background="@drawable/bg_home_proto_hero"
+                android:padding="@dimen/spacing_lg"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/voiceHeadline"
-                app:layout_constraintWidth_percent="0.72">
-                <ImageView
-                    android:id="@+id/voiceShield"
-                    android:layout_width="22dp"
-                    android:layout_height="26dp"
-                    android:src="@drawable/ic_home_status_shield"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <View
+                    android:id="@+id/voiceRipple1"
+                    android:layout_width="@dimen/home_proto_mic_ripple_size"
+                    android:layout_height="@dimen/home_proto_mic_ripple_size"
+                    android:alpha="0"
+                    android:background="@drawable/bg_home_voice_ripple"
                     android:importantForAccessibility="no"
-                    android:layout_marginStart="23dp"
-                    app:tint="@color/home_voice_status_icon"
+                    app:layout_constraintStart_toStartOf="@id/voiceOrb"
+                    app:layout_constraintEnd_toEndOf="@id/voiceOrb"
+                    app:layout_constraintTop_toTopOf="@id/voiceOrb"
+                    app:layout_constraintBottom_toBottomOf="@id/voiceOrb" />
+
+                <View
+                    android:id="@+id/voiceRipple2"
+                    android:layout_width="@dimen/home_proto_mic_ripple_size"
+                    android:layout_height="@dimen/home_proto_mic_ripple_size"
+                    android:alpha="0"
+                    android:background="@drawable/bg_home_voice_ripple"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintStart_toStartOf="@id/voiceOrb"
+                    app:layout_constraintEnd_toEndOf="@id/voiceOrb"
+                    app:layout_constraintTop_toTopOf="@id/voiceOrb"
+                    app:layout_constraintBottom_toBottomOf="@id/voiceOrb" />
+
+                <View
+                    android:id="@+id/voiceRipple3"
+                    android:layout_width="@dimen/home_proto_mic_ripple_size"
+                    android:layout_height="@dimen/home_proto_mic_ripple_size"
+                    android:alpha="0"
+                    android:background="@drawable/bg_home_voice_ripple"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintStart_toStartOf="@id/voiceOrb"
+                    app:layout_constraintEnd_toEndOf="@id/voiceOrb"
+                    app:layout_constraintTop_toTopOf="@id/voiceOrb"
+                    app:layout_constraintBottom_toBottomOf="@id/voiceOrb" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/voiceOrb"
+                    android:layout_width="@dimen/home_proto_hero_mic_width"
+                    android:layout_height="@dimen/home_proto_hero_mic_height"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/voice_setup"
+                    android:padding="0dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_home_proto_mic"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/voiceHeadline"
+                    style="@style/Text.VoiceLock.Home.HeroTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/home_proto_mic_to_title_gap"
+                    android:gravity="center"
+                    android:text="@string/home_voice_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/voiceOrb" />
+
+                <TextView
+                    android:id="@+id/voiceSubtitle"
+                    style="@style/Text.VoiceLock.Home.HeroSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/home_proto_compact_gap"
+                    android:gravity="center"
+                    android:text="@string/home_voice_subtitle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/voiceHeadline" />
+
+                <View
+                    android:id="@+id/voiceDivider"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:background="@color/border"
+                    android:layout_marginTop="@dimen/home_proto_subtitle_to_divider_gap"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/voiceSubtitle" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/voiceToggleRow"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/home_proto_switch_touch_height"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/voiceDivider"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <ImageView
+                        android:id="@+id/voiceShield"
+                        android:layout_width="@dimen/home_proto_icon_size"
+                        android:layout_height="@dimen/home_proto_icon_size"
+                        android:background="@drawable/bg_home_proto_icon"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/spacing_sm"
+                        android:src="@drawable/ic_home_proto_shield"
+                        app:tint="@color/primary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/voiceToggleTitle"
+                        style="@style/Text.VoiceLock.Home.VoiceTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_marginEnd="@dimen/spacing_md"
+                        android:importantForAccessibility="no"
+                        android:text="@string/home_voice_protection"
+                        app:layout_constraintStart_toEndOf="@id/voiceShield"
+                        app:layout_constraintEnd_toStartOf="@id/voiceToggle"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/voiceStatus"
+                        app:layout_constraintVertical_chainStyle="packed" />
+
+                    <View
+                        android:id="@+id/voiceStatusDot"
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:background="@drawable/bg_home_proto_status_dot"
+                        android:importantForAccessibility="no"
+                        android:layout_marginEnd="@dimen/home_proto_tiny_gap"
+                        app:layout_constraintStart_toStartOf="@id/voiceToggleTitle"
+                        app:layout_constraintEnd_toStartOf="@id/voiceStatus"
+                        app:layout_constraintTop_toTopOf="@id/voiceStatus"
+                        app:layout_constraintBottom_toBottomOf="@id/voiceStatus" />
+
+                    <TextView
+                        android:id="@+id/voiceStatus"
+                        style="@style/Text.VoiceLock.Home.Status"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:text="@string/home_voice_enabled"
+                        app:layout_constraintStart_toEndOf="@id/voiceStatusDot"
+                        app:layout_constraintEnd_toEndOf="@id/voiceToggleTitle"
+                        app:layout_constraintTop_toBottomOf="@id/voiceToggleTitle"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <com.futurecode.voicelockscreen.ui.afterlogin.HomeVoiceSwitch
+                        android:id="@+id/voiceToggle"
+                        android:layout_width="@dimen/home_proto_switch_width"
+                        android:layout_height="@dimen/home_proto_switch_touch_height"
+                        android:background="@null"
+                        android:contentDescription="@string/home_voice_protection"
+                        android:saveEnabled="false"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/methodsHeading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/home_proto_section_gap"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/voiceHeroCard">
+
+                <TextView
+                    android:id="@+id/methodsTitle"
+                    style="@style/Text.VoiceLock.Home.SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_lock_methods"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/voiceToggleTitle"
-                    style="@style/Text.VoiceLock.Home.VoiceTitle"
-                    android:layout_width="0dp"
+                    style="@style/Text.VoiceLock.Home.SectionMeta"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/voice_lock"
-                    android:layout_marginStart="@dimen/spacing_md"
-                    android:layout_marginEnd="@dimen/spacing_sm"
-                    app:layout_constraintStart_toEndOf="@id/voiceShield"
-                    app:layout_constraintEnd_toStartOf="@id/voiceDivider"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    android:importantForAccessibility="no" />
-
-                <View
-                    android:id="@+id/voiceDivider"
-                    android:layout_width="2dp"
-                    android:layout_height="26dp"
-                    android:background="@color/home_divider"
-                    android:layout_marginEnd="@dimen/spacing_md"
-                    app:layout_constraintEnd_toStartOf="@id/voiceToggle"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    android:importantForAccessibility="no" />
-
-                <com.futurecode.voicelockscreen.ui.afterlogin.HomeVoiceSwitch
-                    android:id="@+id/voiceToggle"
-                    android:layout_width="@dimen/home_reference_switch_width"
-                    android:layout_height="48dp"
-                    android:contentDescription="@string/voice_lock"
-                    android:saveEnabled="false"
-                    android:background="@null"
-                    android:stateListAnimator="@animator/home_press"
-                    android:layout_marginEnd="19dp"
+                    android:text="@string/home_backup_unlock"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
-
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <TextView
-                android:id="@+id/voiceStatus"
-                style="@style/Text.VoiceLock.Home.Status"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/pinLock"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/home_voice_reference_off"
-                android:fontFamily="@font/sora_regular"
-                android:gravity="center"
-                android:accessibilityLiveRegion="polite"
-                android:layout_marginStart="@dimen/spacing_lg"
-                android:layout_marginEnd="@dimen/spacing_lg"
-                android:layout_marginTop="9dp"
+                android:layout_height="@dimen/home_proto_method_card_height"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@drawable/bg_home_proto_method"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginTop="@dimen/home_proto_section_label_gap"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/voiceToggleRow" />
+                app:layout_constraintEnd_toStartOf="@id/patternLock"
+                app:layout_constraintTop_toBottomOf="@id/methodsHeading"
+                app:layout_constraintHorizontal_chainStyle="spread_inside">
+
+                <ImageView
+                    android:id="@+id/pinLockIcon"
+                    android:layout_width="@dimen/home_proto_method_icon_size"
+                    android:layout_height="@dimen/home_proto_method_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_home_proto_pin"
+                    android:tint="@color/secondary_text"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_marginTop="@dimen/home_proto_method_icon_top_inset" />
+
+                <TextView
+                    android:id="@+id/pinLockLabel"
+                    style="@style/Text.VoiceLock.Home.MethodLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:text="@string/home_pin"
+                    android:layout_marginTop="@dimen/home_proto_method_label_gap"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/pinLockIcon" />
+
+                <TextView
+                    android:id="@+id/pinMethodIndicator"
+                    android:layout_width="@dimen/home_proto_method_radio_size"
+                    android:layout_height="@dimen/home_proto_method_radio_size"
+                    android:background="@drawable/bg_home_proto_radio_selected"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_caption"
+                    android:text=""
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/home_proto_method_label_gap"
+                    android:layout_marginEnd="@dimen/home_proto_method_label_gap"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/featureGrid"
+                android:id="@+id/patternLock"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/home_proto_method_card_height"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@drawable/bg_home_proto_method"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintStart_toEndOf="@id/pinLock"
+                app:layout_constraintEnd_toStartOf="@id/fingerLock"
+                app:layout_constraintTop_toTopOf="@id/pinLock">
+
+                <ImageView
+                    android:id="@+id/patternLockIcon"
+                    android:layout_width="@dimen/home_proto_method_icon_size"
+                    android:layout_height="@dimen/home_proto_method_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_home_proto_pattern"
+                    android:tint="@color/secondary_text"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_marginTop="@dimen/home_proto_method_icon_top_inset" />
+
+                <TextView
+                    android:id="@+id/patternLockLabel"
+                    style="@style/Text.VoiceLock.Home.MethodLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:text="@string/home_pattern"
+                    android:layout_marginTop="@dimen/home_proto_method_label_gap"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/patternLockIcon" />
+
+                <TextView
+                    android:id="@+id/patternMethodIndicator"
+                    android:layout_width="@dimen/home_proto_method_radio_size"
+                    android:layout_height="@dimen/home_proto_method_radio_size"
+                    android:background="@drawable/bg_home_proto_radio_selected"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_caption"
+                    android:text=""
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/home_proto_method_label_gap"
+                    android:layout_marginEnd="@dimen/home_proto_method_label_gap"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/fingerLock"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/home_proto_method_card_height"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:background="@drawable/bg_home_proto_method"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintStart_toEndOf="@id/patternLock"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/pinLock">
+
+                <ImageView
+                    android:id="@+id/fingerLockIcon"
+                    android:layout_width="@dimen/home_proto_method_icon_size"
+                    android:layout_height="@dimen/home_proto_method_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_home_proto_fingerprint"
+                    android:tint="@color/secondary_text"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_marginTop="@dimen/home_proto_method_icon_top_inset" />
+
+                <TextView
+                    android:id="@+id/fingerLockLabel"
+                    style="@style/Text.VoiceLock.Home.MethodLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:text="@string/home_fingerprint"
+                    android:layout_marginTop="@dimen/home_proto_method_label_gap"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/fingerLockIcon" />
+
+                <TextView
+                    android:id="@+id/fingerprintMethodIndicator"
+                    android:layout_width="@dimen/home_proto_method_radio_size"
+                    android:layout_height="@dimen/home_proto_method_radio_size"
+                    android:background="@drawable/bg_home_proto_radio_selected"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_caption"
+                    android:text=""
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/home_proto_method_label_gap"
+                    android:layout_marginEnd="@dimen/home_proto_method_label_gap"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/smartFeaturesHeading"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_lg"
-                android:layout_marginEnd="@dimen/spacing_lg"
-                android:layout_marginTop="@dimen/spacing_lg"
-                android:clipChildren="false"
-                android:clipToPadding="false"
+                android:layout_marginTop="@dimen/home_proto_section_gap"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/voiceStatus">
-                <androidx.constraintlayout.widget.Guideline
-                    android:id="@+id/featureCenter"
+                app:layout_constraintTop_toBottomOf="@id/pinLock">
+
+                <TextView
+                    style="@style/Text.VoiceLock.Home.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    app:layout_constraintGuide_percent="0.5" />
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/pinLock"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_reference_tile"
-                    android:foreground="@drawable/bg_home_reference_press"
-                    android:elevation="@dimen/home_reference_elevation"
-                    android:outlineSpotShadowColor="@color/primary"
-                    android:minHeight="56dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/home_pin"
-                    android:stateListAnimator="@animator/home_press"
+                    android:text="@string/home_smart_features"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/featureCenter"
-                    android:layout_marginEnd="5dp"
-                    app:layout_constraintTop_toTopOf="parent">
-                    <ImageView
-                        android:id="@+id/pinLockIcon"
-                        android:layout_width="40dp"
-                        android:layout_height="36dp"
-                        android:src="@drawable/ic_pattern_grid_9"
-                        android:importantForAccessibility="no"
-                        android:background="@drawable/bg_squircle_pin"
-                        android:padding="3dp"
-                        android:layout_marginStart="15dp"
-                        android:scaleType="fitCenter"
-                        app:tint="@color/home_icon_violet"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <TextView
-                        style="@style/Text.VoiceLock.Home.Feature"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="@string/home_pin"
-                        android:importantForAccessibility="no"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:layout_marginVertical="@dimen/spacing_sm"
-                        app:layout_constraintStart_toEndOf="@id/pinLockIcon"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/patternLock"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_reference_tile"
-                    android:foreground="@drawable/bg_home_reference_press"
-                    android:elevation="@dimen/home_reference_elevation"
-                    android:outlineSpotShadowColor="@color/primary"
-                    android:minHeight="56dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/home_pattern"
-                    android:stateListAnimator="@animator/home_press"
-                    app:layout_constraintStart_toEndOf="@id/featureCenter"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginStart="5dp"
-                    app:layout_constraintTop_toTopOf="parent">
-                    <ImageView
-                        android:id="@+id/patternLockIcon"
-                        android:layout_width="40dp"
-                        android:layout_height="36dp"
-                        android:src="@drawable/ic_home_pattern"
-                        android:importantForAccessibility="no"
-                        android:background="@drawable/bg_squircle_pattern"
-                        android:padding="3dp"
-                        android:layout_marginStart="15dp"
-                        android:scaleType="fitCenter"
-                        app:tint="@color/home_icon_violet"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
-
-                    <TextView
-                        style="@style/Text.VoiceLock.Home.Feature"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="@string/home_pattern"
-                        android:importantForAccessibility="no"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:layout_marginVertical="@dimen/spacing_sm"
-                        app:layout_constraintStart_toEndOf="@id/patternLockIcon"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <androidx.constraintlayout.widget.Barrier
-                    android:id="@+id/featureRow0"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="pinLock,patternLock" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/smartFeaturesCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_home_proto_smart"
+                android:padding="@dimen/spacing_md"
+                android:layout_marginTop="@dimen/home_proto_section_label_gap"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/smartFeaturesHeading">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/intruderSelfie"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_reference_tile"
-                    android:foreground="@drawable/bg_home_reference_press"
-                    android:elevation="@dimen/home_reference_elevation"
-                    android:outlineSpotShadowColor="@color/primary"
-                    android:minHeight="56dp"
+                    android:minHeight="@dimen/home_proto_switch_touch_height"
                     android:clickable="true"
                     android:focusable="true"
-                    android:contentDescription="@string/home_intruder_selfie"
-                    android:stateListAnimator="@animator/home_press"
+                    android:importantForAccessibility="yes"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/featureCenter"
-                    android:layout_marginEnd="5dp"
-                    app:layout_constraintTop_toBottomOf="@id/featureRow0"
-                    android:layout_marginTop="@dimen/spacing_md">
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
                     <ImageView
                         android:id="@+id/intruderSelfieIcon"
-                        android:layout_width="40dp"
-                        android:layout_height="36dp"
-                        android:src="@drawable/ic_badge_intruder"
+                        android:layout_width="@dimen/home_proto_icon_size"
+                        android:layout_height="@dimen/home_proto_icon_size"
+                        android:background="@drawable/bg_home_proto_icon"
                         android:importantForAccessibility="no"
-                        android:background="@drawable/bg_squircle_pin"
-                        android:padding="3dp"
-                        android:layout_marginStart="15dp"
-                        android:scaleType="fitCenter"
-                        app:tint="@color/home_icon_violet"
+                        android:src="@drawable/ic_home_proto_face"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
 
                     <TextView
-                        android:id="@+id/intruderSelfieLabel"
-                        style="@style/Text.VoiceLock.Home.Feature"
+                        android:id="@+id/intruderSelfieTitle"
+                        style="@style/Text.VoiceLock.Home.SmartTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        android:importantForAccessibility="no"
                         android:text="@string/home_intruder_selfie"
-                        android:singleLine="true"
-                        android:ellipsize="marquee"
-                        android:marqueeRepeatLimit="marquee_forever"
-                        android:textSize="14sp"
-                        android:importantForAccessibility="no"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:layout_marginVertical="@dimen/spacing_sm"
                         app:layout_constraintStart_toEndOf="@id/intruderSelfieIcon"
-                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/intruderSelfieToggle"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/fingerLock"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_reference_tile"
-                    android:foreground="@drawable/bg_home_reference_press"
-                    android:elevation="@dimen/home_reference_elevation"
-                    android:outlineSpotShadowColor="@color/primary"
-                    android:minHeight="56dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/home_fingerprint"
-                    android:stateListAnimator="@animator/home_press"
-                    app:layout_constraintStart_toEndOf="@id/featureCenter"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginStart="5dp"
-                    app:layout_constraintTop_toBottomOf="@id/featureRow0"
-                    android:layout_marginTop="@dimen/spacing_md">
-                    <ImageView
-                        android:id="@+id/fingerLockIcon"
-                        android:layout_width="40dp"
-                        android:layout_height="36dp"
-                        android:src="@drawable/ic_home_fingerprint"
-                        android:importantForAccessibility="no"
-                        android:background="@drawable/bg_squircle_fingerprint"
-                        android:padding="3dp"
-                        android:layout_marginStart="15dp"
-                        android:scaleType="fitCenter"
-                        app:tint="@color/home_fingerprint"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintBottom_toTopOf="@id/intruderSelfieSubtitle"
+                        app:layout_constraintVertical_chainStyle="packed" />
 
                     <TextView
-                        style="@style/Text.VoiceLock.Home.Feature"
+                        android:id="@+id/intruderSelfieSubtitle"
+                        style="@style/Text.VoiceLock.Home.SmartSubtitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/home_fingerprint"
+                        android:layout_marginTop="@dimen/spacing_xs"
                         android:importantForAccessibility="no"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:layout_marginVertical="@dimen/spacing_sm"
-                        app:layout_constraintStart_toEndOf="@id/fingerLockIcon"
+                        android:text="@string/home_intruder_selfie_description"
+                        app:layout_constraintStart_toStartOf="@id/intruderSelfieTitle"
+                        app:layout_constraintEnd_toEndOf="@id/intruderSelfieTitle"
+                        app:layout_constraintTop_toBottomOf="@id/intruderSelfieTitle"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <com.futurecode.voicelockscreen.ui.afterlogin.HomeVoiceSwitch
+                        android:id="@+id/intruderSelfieToggle"
+                        android:layout_width="@dimen/home_proto_switch_width"
+                        android:layout_height="@dimen/home_proto_switch_height"
+                        android:background="@null"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:importantForAccessibility="no"
+                        android:saveEnabled="false"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <androidx.constraintlayout.widget.Barrier
-                    android:id="@+id/featureRow1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="intruderSelfie,fingerLock" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/timeLock"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_reference_tile"
-                    android:foreground="@drawable/bg_home_reference_press"
-                    android:elevation="@dimen/home_reference_elevation"
-                    android:outlineSpotShadowColor="@color/primary"
-                    android:minHeight="56dp"
+                    android:layout_height="@dimen/home_proto_switch_touch_height"
+                    android:paddingTop="@dimen/home_proto_switch_vertical_inset"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:clickable="true"
                     android:focusable="true"
-                    android:contentDescription="@string/home_time_lock"
-                    android:stateListAnimator="@animator/home_press"
+                    android:importantForAccessibility="yes"
+                    android:layout_marginTop="@dimen/home_proto_row_gap"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/featureCenter"
-                    android:layout_marginEnd="5dp"
-                    app:layout_constraintTop_toBottomOf="@id/featureRow1"
-                    android:layout_marginTop="@dimen/spacing_md">
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/intruderSelfie">
+
+                    <View
+                        android:id="@+id/timeLockDivider"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/home_proto_switch_visual_offset"
+                        android:background="@color/border"
+                        android:importantForAccessibility="no"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
                     <ImageView
                         android:id="@+id/timeLockIcon"
-                        android:layout_width="40dp"
-                        android:layout_height="36dp"
-                        android:src="@drawable/ic_home_clock"
+                        android:layout_width="@dimen/home_proto_icon_size"
+                        android:layout_height="@dimen/home_proto_icon_size"
+                        android:background="@drawable/bg_home_proto_icon"
                         android:importantForAccessibility="no"
-                        android:background="@drawable/bg_squircle_pin"
-                        android:padding="3dp"
-                        android:layout_marginStart="15dp"
-                        android:scaleType="fitCenter"
-                        app:tint="@color/home_icon_violet"
+                        android:padding="@dimen/spacing_sm"
+                        android:src="@drawable/ic_home_proto_clock"
+                        android:tint="@color/primary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
 
                     <TextView
-                        style="@style/Text.VoiceLock.Home.Feature"
+                        android:id="@+id/timeLockTitle"
+                        style="@style/Text.VoiceLock.Home.SmartTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/home_time_lock"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:layout_marginEnd="@dimen/spacing_md"
                         android:importantForAccessibility="no"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:layout_marginVertical="@dimen/spacing_sm"
+                        android:text="@string/home_time_lock"
                         app:layout_constraintStart_toEndOf="@id/timeLockIcon"
+                        app:layout_constraintEnd_toStartOf="@id/timeLockToggle"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/timeLockSubtitle"
+                        app:layout_constraintVertical_chainStyle="packed" />
+
+                    <TextView
+                        android:id="@+id/timeLockSubtitle"
+                        style="@style/Text.VoiceLock.Home.SmartSubtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:importantForAccessibility="no"
+                        android:text="@string/home_time_lock_description"
+                        app:layout_constraintStart_toStartOf="@id/timeLockTitle"
+                        app:layout_constraintEnd_toEndOf="@id/timeLockTitle"
+                        app:layout_constraintTop_toBottomOf="@id/timeLockTitle"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <com.futurecode.voicelockscreen.ui.afterlogin.HomeVoiceSwitch
+                        android:id="@+id/timeLockToggle"
+                        android:layout_width="@dimen/home_proto_switch_width"
+                        android:layout_height="@dimen/home_proto_switch_height"
+                        android:background="@null"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:importantForAccessibility="no"
+                        android:saveEnabled="false"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/cardCamera"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_reference_tile"
-                    android:foreground="@drawable/bg_home_reference_press"
-                    android:elevation="@dimen/home_reference_elevation"
-                    android:outlineSpotShadowColor="@color/primary"
-                    android:minHeight="56dp"
+                    android:layout_height="@dimen/home_proto_switch_touch_height"
+                    android:paddingTop="@dimen/home_proto_switch_vertical_inset"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:clickable="true"
                     android:focusable="true"
-                    android:contentDescription="@string/home_camera"
-                    android:stateListAnimator="@animator/home_press"
-                    app:layout_constraintStart_toEndOf="@id/featureCenter"
+                    android:importantForAccessibility="yes"
+                    android:layout_marginTop="@dimen/home_proto_row_gap"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginStart="5dp"
-                    app:layout_constraintTop_toBottomOf="@id/featureRow1"
-                    android:layout_marginTop="@dimen/spacing_md">
+                    app:layout_constraintTop_toBottomOf="@id/timeLock"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <View
+                        android:id="@+id/cardCameraDivider"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/home_proto_switch_visual_offset"
+                        android:background="@color/border"
+                        android:importantForAccessibility="no"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
                     <ImageView
                         android:id="@+id/cardCameraIcon"
-                        android:layout_width="40dp"
-                        android:layout_height="36dp"
-                        android:src="@drawable/ic_home_reference_camera"
+                        android:layout_width="@dimen/home_proto_icon_size"
+                        android:layout_height="@dimen/home_proto_icon_size"
+                        android:background="@drawable/bg_home_proto_icon"
                         android:importantForAccessibility="no"
-                        android:background="@drawable/bg_squircle_pin"
-                        android:padding="3dp"
-                        android:layout_marginStart="15dp"
-                        android:scaleType="fitCenter"
+                        android:padding="@dimen/spacing_sm"
+                        android:src="@drawable/ic_home_proto_camera"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
 
                     <TextView
-                        style="@style/Text.VoiceLock.Home.Feature"
+                        android:id="@+id/cardCameraTitle"
+                        style="@style/Text.VoiceLock.Home.SmartTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/home_camera"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:layout_marginEnd="@dimen/spacing_md"
                         android:importantForAccessibility="no"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:layout_marginVertical="@dimen/spacing_sm"
+                        android:text="@string/home_voice_camera"
                         app:layout_constraintStart_toEndOf="@id/cardCameraIcon"
+                        app:layout_constraintEnd_toStartOf="@id/cameraVoiceToggle"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/cardCameraSubtitle"
+                        app:layout_constraintVertical_chainStyle="packed" />
+
+                    <TextView
+                        android:id="@+id/cardCameraSubtitle"
+                        style="@style/Text.VoiceLock.Home.SmartSubtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:importantForAccessibility="no"
+                        android:text="@string/home_voice_camera_description"
+                        app:layout_constraintStart_toStartOf="@id/cardCameraTitle"
+                        app:layout_constraintEnd_toEndOf="@id/cardCameraTitle"
+                        app:layout_constraintTop_toBottomOf="@id/cardCameraTitle"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <com.futurecode.voicelockscreen.ui.afterlogin.HomeVoiceSwitch
+                        android:id="@+id/cameraVoiceToggle"
+                        android:layout_width="@dimen/home_proto_switch_width"
+                        android:layout_height="@dimen/home_proto_switch_height"
+                        android:background="@null"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:importantForAccessibility="no"
+                        android:saveEnabled="false"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
-
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <FrameLayout
-                android:id="@+id/homeNativeAdContainer"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_lg"
-                android:layout_marginTop="@dimen/spacing_lg"
-                android:layout_marginEnd="@dimen/spacing_lg"
-                android:visibility="gone"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/featureGrid" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/themesBanner"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_home_reference_tile"
-                android:foreground="@drawable/bg_home_reference_press"
-                android:elevation="@dimen/home_reference_elevation"
-                android:outlineSpotShadowColor="@color/primary"
-                android:minHeight="100dp"
-                android:layout_marginStart="@dimen/spacing_lg"
-                android:layout_marginEnd="@dimen/spacing_lg"
-                android:layout_marginTop="@dimen/spacing_lg"
+                android:minHeight="86dp"
+                android:background="@drawable/bg_home_proto_theme"
                 android:clickable="true"
                 android:focusable="true"
-                android:contentDescription="@string/tab_themes"
-                android:stateListAnimator="@animator/home_press"
+                android:padding="@dimen/spacing_md"
+                android:layout_marginTop="@dimen/spacing_lg"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/homeNativeAdContainer">
-                <ImageView
+                app:layout_constraintTop_toBottomOf="@id/smartFeaturesCard">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/themesArt"
-                    android:layout_width="0dp"
-                    android:layout_height="76dp"
-                    android:src="@drawable/home_reference_wallpaper_fan"
+                    android:layout_width="@dimen/home_proto_theme_thumb_width"
+                    android:layout_height="@dimen/home_proto_theme_thumb_height"
+                    android:background="@drawable/bg_home_proto_theme_thumb"
                     android:importantForAccessibility="no"
-                    app:layout_constraintWidth_percent="0.30"
-                    android:layout_marginStart="17dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                    app:layout_constraintBottom_toBottomOf="parent">
 
-                <View
-                    android:id="@+id/themesDivider"
-                    android:layout_width="2dp"
-                    android:layout_height="56dp"
-                    android:importantForAccessibility="no"
-                    android:background="@color/home_divider"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintStart_toEndOf="@id/themesArt"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <ImageView
-                    android:id="@+id/themeArrow"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:src="@drawable/ic_arrow_forward"
-                    android:importantForAccessibility="no"
-                    android:background="@drawable/bg_home_feature_circle"
-                    android:padding="9dp"
-                    android:layout_marginEnd="@dimen/spacing_lg"
-                    app:tint="@color/home_icon_violet"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="10:06"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_subtitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
                     android:id="@+id/themeBannerTitle"
-                    style="@style/Text.VoiceLock.Home.BannerTitle"
+                    style="@style/Text.VoiceLock.Home.ThemeTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/tab_themes"
-                    android:importantForAccessibility="no"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="@dimen/spacing_sm"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    app:layout_constraintStart_toEndOf="@id/themesDivider"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_marginEnd="@dimen/spacing_md"
+                    android:text="@string/home_lock_themes"
+                    app:layout_constraintStart_toEndOf="@id/themesArt"
                     app:layout_constraintEnd_toStartOf="@id/themeArrow"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toTopOf="@id/themeBannerSubtitle"
@@ -699,20 +769,38 @@
 
                 <TextView
                     android:id="@+id/themeBannerSubtitle"
-                    style="@style/Text.VoiceLock.Home.BannerSubtitle"
+                    style="@style/Text.VoiceLock.Home.ThemeSubtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/home_personalize_lock"
-                    android:importantForAccessibility="no"
-                    android:fontFamily="@font/sora_regular"
-                    android:layout_marginBottom="@dimen/spacing_md"
-                    app:layout_constraintStart_toStartOf="@id/themeBannerTitle"
-                    app:layout_constraintEnd_toEndOf="@id/themeBannerTitle"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_marginEnd="@dimen/spacing_md"
+                    android:text="@string/home_theme_subtitle"
+                    app:layout_constraintStart_toEndOf="@id/themesArt"
+                    app:layout_constraintEnd_toStartOf="@id/themeArrow"
                     app:layout_constraintTop_toBottomOf="@id/themeBannerTitle"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
+                <ImageView
+                    android:id="@+id/themeArrow"
+                    android:layout_width="@dimen/home_proto_header_icon_size"
+                    android:layout_height="@dimen/home_proto_header_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_home_proto_arrow"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <FrameLayout
+                android:id="@+id/homeNativeAdContainer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/spacing_lg"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/themesBanner" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,7 +2,6 @@ package com.futurecode.voicelockscreen.ui.custom
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PointF
 import android.util.AttributeSet
@@ -47,12 +46,12 @@ class PatternLockView @JvmOverloads constructor(
     }
 
     // Default appearance
-    private val cardBgColor = Color.parseColor("#FFFFFF")
+    private val cardBgColor = ContextCompat.getColor(context, R.color.surfaceElevated)
     private val outerFillColor = ContextCompat.getColor(context, R.color.primary_light)
     private val outerStrokeColor = ContextCompat.getColor(context, R.color.primaryOutline)
     private val innerDotColor = ContextCompat.getColor(context, R.color.primary)
     private val activeLineColor = ContextCompat.getColor(context, R.color.primary)
-    private val errorColor = Color.parseColor("#EF4444")
+    private val errorColor = ContextCompat.getColor(context, R.color.error)
 
     // Paints
     private val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

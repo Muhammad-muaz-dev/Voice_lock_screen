@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="10dp"
+    android:layout_margin="@dimen/spacing_md"
     android:background="@drawable/bg_intruder_card"
     android:clickable="true"
     android:focusable="true"
@@ -25,8 +25,8 @@
         android:id="@+id/ivSelectionCheck"
         android:layout_width="26dp"
         android:layout_height="26dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginEnd="@dimen/spacing_sm"
         android:contentDescription="@string/intruder_selected"
         android:src="@drawable/ic_check_circle_filled"
         android:visibility="gone"
@@ -39,8 +39,8 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="vertical"
-        android:paddingHorizontal="10dp"
-        android:paddingVertical="10dp"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingVertical="@dimen/spacing_md"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ivSelfie">
@@ -52,14 +52,14 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="11sp"
+            android:textSize="@dimen/text_caption"
            android:fontFamily="@font/sora_bold" />
 
         <TextView
             android:id="@+id/tvAttempt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/spacing_xs"
             android:textColor="@color/intruder_text_muted"
             android:textSize="@dimen/text_caption" />
     </LinearLayout>

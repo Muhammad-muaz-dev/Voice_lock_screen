@@ -32,7 +32,7 @@
         android:fontFamily="@font/sora_bold"
         android:text="@string/tab_themes"
         android:textColor="@color/textPrimary"
-        android:textSize="20sp"
+        android:textSize="@dimen/text_screen_title"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/btnBack"
@@ -45,7 +45,7 @@
         android:id="@+id/scroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/vn_dp_16"
+        android:layout_marginTop="@dimen/spacing_lg"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/card_shadow_gutter"
         android:overScrollMode="never"
@@ -60,13 +60,13 @@
             android:clipChildren="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="@dimen/vn_dp_36">
+            android:paddingBottom="@dimen/spacing_huge">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardAiQuote"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/vn_dp_16"
+                android:layout_marginHorizontal="@dimen/spacing_lg"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -85,8 +85,8 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/vn_dp_20"
-                        android:layout_marginTop="@dimen/vn_dp_20"
+                        android:layout_marginStart="@dimen/spacing_xl"
+                        android:layout_marginTop="@dimen/spacing_xl"
                         android:gravity="center"
                         android:orientation="horizontal">
 
@@ -100,8 +100,8 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/vn_dp_16"
-                            android:layout_marginEnd="@dimen/vn_dp_12"
+                            android:layout_marginStart="@dimen/spacing_lg"
+                            android:layout_marginEnd="@dimen/spacing_md"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -126,7 +126,7 @@
                             android:id="@+id/ivAiQuoteSparkle"
                             android:layout_width="@dimen/vn_dp_24"
                             android:layout_height="@dimen/vn_dp_24"
-                            android:layout_marginEnd="@dimen/vn_dp_12"
+                            android:layout_marginEnd="@dimen/spacing_md"
                             android:contentDescription="@null"
                             android:src="@drawable/vn_ic_sparkle" />
                     </LinearLayout>
@@ -141,25 +141,25 @@
                         <FrameLayout
                             android:layout_width="0dp"
                             android:layout_height="@dimen/vn_dp_72"
-                            android:layout_marginStart="@dimen/vn_dp_16"
-                            android:layout_marginTop="@dimen/vn_dp_12"
-                            android:layout_marginEnd="@dimen/vn_dp_24"
-                            android:layout_marginBottom="@dimen/vn_dp_8"
+                            android:layout_marginStart="@dimen/spacing_lg"
+                            android:layout_marginTop="@dimen/spacing_md"
+                            android:layout_marginEnd="@dimen/spacing_xxl"
+                            android:layout_marginBottom="@dimen/spacing_sm"
                             android:layout_weight="1">
 
                             <FrameLayout
                                 android:layout_width="@dimen/vn_dp_239"
                                 android:layout_height="match_parent"
                                 android:background="@drawable/vn_th_bg_quote_bubble"
-                                android:paddingStart="@dimen/vn_dp_14"
-                                android:paddingTop="@dimen/vn_dp_12"
-                                android:paddingEnd="@dimen/vn_dp_14"
-                                android:paddingBottom="@dimen/vn_dp_14">
+                                android:paddingStart="@dimen/spacing_lg"
+                                android:paddingTop="@dimen/spacing_md"
+                                android:paddingEnd="@dimen/spacing_lg"
+                                android:paddingBottom="@dimen/spacing_lg">
 
                                 <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
                                     android:layout_width="@dimen/vn_dp_12"
                                     android:layout_height="@dimen/vn_dp_12"
-                                    android:layout_marginTop="@dimen/vn_dp_4"
+                                    android:layout_marginTop="@dimen/spacing_xs"
                                     android:contentDescription="@null"
                                     android:src="@drawable/vn_ic_quote" />
 
@@ -168,9 +168,9 @@
                                     style="@style/VN.Text_SM_Regular"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/vn_dp_18"
-                                    android:layout_marginEnd="@dimen/vn_dp_14"
-                                    android:fontFamily="@font/poppins_regular"
+                                    android:layout_marginStart="@dimen/spacing_xl"
+                                    android:layout_marginEnd="@dimen/spacing_lg"
+                                    android:fontFamily="@font/sora_regular"
                                     android:lineSpacingExtra="@dimen/vn_dp_2"
                                     android:maxLines="2"
                                     android:ellipsize="end"
@@ -191,11 +191,11 @@
                             android:id="@+id/btnAiQuoteNext"
                             android:layout_width="@dimen/vn_dp_40"
                             android:layout_height="@dimen/vn_dp_40"
-                            android:layout_marginEnd="@dimen/vn_dp_12"
-                            android:layout_marginBottom="@dimen/vn_dp_16"
+                            android:layout_marginEnd="@dimen/spacing_md"
+                            android:layout_marginBottom="@dimen/spacing_lg"
                             android:background="@drawable/vn_bg_radius_1000_white"
                             android:contentDescription="@string/ai_quote"
-                            android:padding="@dimen/vn_dp_6"
+                            android:padding="@dimen/spacing_sm"
                             android:src="@drawable/vn_ic_arrow_right_gray" />
                     </LinearLayout>
                 </LinearLayout>
@@ -205,9 +205,9 @@
                 android:id="@+id/cardLockScreenTheme"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/vn_dp_16"
-                android:layout_marginTop="@dimen/vn_dp_20"
-                android:layout_marginBottom="@dimen/vn_dp_2"
+                android:layout_marginHorizontal="@dimen/spacing_lg"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:layout_marginBottom="@dimen/spacing_xs"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -226,8 +226,8 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/vn_dp_20"
-                        android:layout_marginTop="@dimen/vn_dp_20"
+                        android:layout_marginStart="@dimen/spacing_xl"
+                        android:layout_marginTop="@dimen/spacing_xl"
                         android:gravity="center"
                         android:orientation="horizontal">
 
@@ -241,8 +241,8 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/vn_dp_16"
-                            android:layout_marginEnd="@dimen/vn_dp_12"
+                            android:layout_marginStart="@dimen/spacing_lg"
+                            android:layout_marginEnd="@dimen/spacing_md"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -267,7 +267,7 @@
                             android:id="@+id/ivLockThemeSparkle"
                             android:layout_width="@dimen/vn_dp_24"
                             android:layout_height="@dimen/vn_dp_24"
-                            android:layout_marginEnd="@dimen/vn_dp_12"
+                            android:layout_marginEnd="@dimen/spacing_md"
                             android:contentDescription="@null"
                             android:src="@drawable/vn_ic_sparkle" />
                     </LinearLayout>
@@ -290,10 +290,10 @@
                                 android:id="@+id/ivPhoneLeft"
                                 android:layout_width="@dimen/vn_dp_70"
                                 android:layout_height="@dimen/vn_dp_125"
-                                android:layout_marginStart="@dimen/vn_dp_6"
-                                android:layout_marginTop="@dimen/vn_dp_20"
+                                android:layout_marginStart="@dimen/spacing_sm"
+                                android:layout_marginTop="@dimen/spacing_xl"
                                 android:contentDescription="@null"
-                                android:padding="@dimen/vn_dp_2"
+                                android:padding="@dimen/spacing_xs"
                                 android:rotation="-32"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/theme_one"
@@ -305,10 +305,10 @@
                                 android:id="@+id/ivPhoneRight"
                                 android:layout_width="@dimen/vn_dp_70"
                                 android:layout_height="@dimen/vn_dp_125"
-                                android:layout_marginStart="@dimen/vn_dp_100"
-                                android:layout_marginTop="@dimen/vn_dp_8"
+                                android:layout_marginStart="@dimen/speech_language_list_bottom_inset"
+                                android:layout_marginTop="@dimen/spacing_sm"
                                 android:contentDescription="@null"
-                                android:padding="@dimen/vn_dp_2"
+                                android:padding="@dimen/spacing_xs"
                                 android:rotation="32"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/theme_two"
@@ -326,11 +326,11 @@
                             android:id="@+id/btnLockThemeNext"
                             android:layout_width="@dimen/vn_dp_40"
                             android:layout_height="@dimen/vn_dp_40"
-                            android:layout_marginEnd="@dimen/vn_dp_12"
-                            android:layout_marginBottom="@dimen/vn_dp_16"
+                            android:layout_marginEnd="@dimen/spacing_md"
+                            android:layout_marginBottom="@dimen/spacing_lg"
                             android:background="@drawable/vn_bg_radius_1000_white"
                             android:contentDescription="@string/lock_screen_theme"
-                            android:padding="@dimen/vn_dp_6"
+                            android:padding="@dimen/spacing_sm"
                             android:src="@drawable/vn_ic_arrow_right_gray" />
                     </LinearLayout>
                 </LinearLayout>

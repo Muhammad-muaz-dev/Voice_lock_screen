@@ -56,10 +56,4 @@
     <dimen name="vn_dp_156">163.49dp</dimen>
     <dimen name="vn_dp_239">250.47dp</dimen>
     <dimen name="vn_dp_1000">1048dp</dimen>
-    <dimen name="vn_sp_11">11.53sp</dimen>
-    <dimen name="vn_sp_12">12.58sp</dimen>
-    <dimen name="vn_sp_14">14.67sp</dimen>
-    <dimen name="vn_sp_16">16.77sp</dimen>
-    <dimen name="vn_sp_20">20.96sp</dimen>
-    <dimen name="vn_sp_24">25.15sp</dimen>
 </resources>

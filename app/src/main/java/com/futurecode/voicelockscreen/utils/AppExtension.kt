@@ -34,7 +34,7 @@ import java.util.Calendar
  * Status bar ka background color set karta hai aur text/icons (Time, Battery, Network)
  * ko pure WHITE render karta hai (Jaise screenshot me hai).
  *
- * @param backgroundColor Status bar ka background color (e.g., Color.parseColor("#121B22") ya R.color.dark_bg)
+ * @param backgroundColor Status bar background color, supplied from a shared color resource.
  */
 fun Window.setDarkStatusBarWithWhiteIcons(@ColorInt backgroundColor: Int) {
     // 1. Status bar background color apply karein

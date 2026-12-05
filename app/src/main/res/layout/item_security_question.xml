@@ -1,4 +1,4 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58dp" android:layout_marginBottom="12dp" android:padding="8dp" android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/vn_bg_radius_16_neutral10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58dp" android:layout_marginBottom="@dimen/spacing_md" android:padding="@dimen/spacing_sm" android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/vn_bg_radius_16_neutral10">
     <TextView
         android:id="@+id/tvQuestion"
         android:layout_width="0dp"
@@ -7,12 +7,12 @@
         android:fontFamily="@font/sora_medium"
         android:textColor="@color/textPrimary"
         android:textSize="@dimen/text_bodyM"
-        android:lineHeight="17sp"
-        app:lineHeight="17sp" />
+        android:lineHeight="@dimen/text_line_height_home_row"
+        app:lineHeight="@dimen/text_line_height_home_row" />
     <ImageView
         android:id="@+id/imgRadio"
         android:layout_width="16dp"
         android:layout_height="16dp"
-        android:layout_marginStart="6dp"
+        android:layout_marginStart="@dimen/spacing_sm"
         android:src="@drawable/ic_question_radio_off" />
 </LinearLayout>

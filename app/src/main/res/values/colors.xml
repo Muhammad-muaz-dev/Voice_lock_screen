@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ========================================================================= -->
-    <!-- Voice Lock Design System v1.0 — Primary Palette                            -->
+    <!-- Voice Lock shared visual system — Primary palette                         -->
     <!-- ========================================================================= -->
-    <color name="primary">#7130F4</color>
-    <color name="primary_light">#F1E7FF</color>
-    <color name="primary_dark">#5523BC</color>
-    <color name="primaryHighlight">#C69BFF</color>
-    <color name="primaryOutline">#DFC7FA</color>
+    <color name="primary">#7454C8</color>
+    <color name="primary_light">#F0EBFA</color>
+    <color name="primary_dark">#6345AF</color>
+    <color name="primaryHighlight">#C7AEF2</color>
+    <color name="primaryOutline">#E1DDE8</color>
     <color name="primaryDeep">@color/primary_dark</color>
     <color name="primaryBackdrop">@color/primary</color>
-    <color name="primaryWash">#147130F4</color>
+    <color name="primaryWash">#147454C8</color>
 
-    <color name="brand_gradient_start">#5945F4</color>
-    <color name="brand_gradient_center">#982DF2</color>
-    <color name="brand_gradient_end">#F32DC2</color>
+    <color name="brand_gradient_start">#C7AEF2</color>
+    <color name="brand_gradient_center">#7454C8</color>
+    <color name="brand_gradient_end">#6345AF</color>
 
     <!-- Semantic Primary Aliases (for existing layout & drawable compatibility) -->
     <color name="primaryStart">@color/brand_gradient_start</color>
@@ -24,107 +24,133 @@
     <color name="primarySelected">@color/primary</color>
 
     <!-- ========================================================================= -->
-    <!-- Voice Lock Design System v1.0 — Background & Surface Colors                -->
+    <!-- Voice Lock shared visual system — Background and surfaces                -->
     <!-- ========================================================================= -->
-    <color name="bg">#F2E6FA</color>
+    <color name="bg">#FAF9FD</color>
     <color name="bg_screen">@color/bg</color>
-    <color name="surface">#FAF4FD</color>
+    <color name="surface">#F1EFF5</color>
     <color name="card">@color/surface</color>
     <color name="card_bg">@color/card</color>
-    <color name="border">#E7D9F1</color>
+    <color name="border">#E1DDE8</color>
 
     <!-- Elevated & Container Aliases -->
-    <color name="surfaceElevated">#FFFFFF</color>
-    <color name="surfaceSunken">#F3EAF9</color>
-    <color name="field">#FEFAFF</color>
+    <color name="surfaceElevated">@color/white</color>
+    <color name="surfaceSunken">#EEE9FA</color>
+    <color name="field">@color/surfaceElevated</color>
     <color name="recovery_question_picker">@color/primary_light</color>
-    <color name="recovery_question_display">#FAF2FF</color>
+    <color name="recovery_question_display">@color/primary_light</color>
     <color name="recovery_answer_fill">@color/surface</color>
     <color name="surfaceTint">@color/primary_light</color>
     <color name="surfaceTint2">@color/primary_light</color>
-    <color name="surfaceDisabled">#EEE5F4</color>
-    <color name="navBar">#F6EDFC</color>
+    <color name="surfaceDisabled">#E7E4EA</color>
+    <color name="navBar">@color/bg</color>
     <color name="borderStrong">@color/primary</color>
     <color name="outline">@color/border</color>
     <color name="radioRing">@color/border</color>
 
     <!-- ========================================================================= -->
-    <!-- Voice Lock Design System v1.0 — Text Colors                                -->
+    <!-- Voice Lock shared visual system — Text colors                            -->
     <!-- ========================================================================= -->
-    <color name="primary_text">#100D2D</color>
-    <color name="secondary_text">#454064</color>
-    <color name="tertiary_text">#716989</color>
+    <color name="primary_text">#25212D</color>
+    <color name="secondary_text">#736A82</color>
+    <color name="tertiary_text">#9890A5</color>
+    <color name="textDisabled">#797181</color>
+    <color name="iconDisabled">#AAA2BB</color>
 
     <!-- Semantic Text Aliases -->
     <color name="textPrimary">@color/primary_text</color>
     <color name="textSecondary">@color/secondary_text</color>
     <color name="textTertiary">@color/tertiary_text</color>
     <color name="textPlaceholder">@color/tertiary_text</color>
-    <color name="textDisabled">@color/tertiary_text</color>
 
     <!-- ========================================================================= -->
-    <!-- Voice Lock Design System v1.0 — Semantic Colors                            -->
+    <!-- Voice Lock shared visual system — Semantic colors                        -->
     <!-- ========================================================================= -->
-    <color name="success">#22C55E</color>
-    <color name="semantic_success">#22C55E</color>
+    <color name="success">#27875D</color>
+    <color name="semantic_success">@color/success</color>
     <color name="warning">#F59E0B</color>
-    <color name="semantic_warning">#F59E0B</color>
+    <color name="semantic_warning">@color/warning</color>
     <color name="error">#EF4444</color>
-    <color name="semantic_error">#EF4444</color>
+    <color name="semantic_error">@color/error</color>
     <color name="info">@color/primary</color>
     <color name="semantic_info">@color/primary</color>
 
     <!-- Soft Semantic Tints -->
-    <color name="successSoft">#DCFCE7</color>
-    <color name="successStrong">#16A34A</color>
+    <color name="successSoft">#E5F4EC</color>
+    <color name="successTint">#82CFA7</color>
+    <color name="successStrong">@color/success</color>
     <color name="errorSoft">#FEE2E2</color>
-    <color name="danger">#EF4444</color>
+    <color name="danger">@color/error</color>
     <color name="scrim">#66000000</color>
     <color name="scrimStrong">#CC000000</color>
-    <color name="successGlow">#3322C55E</color>
-    <color name="primaryGlow">#337130F4</color>
+    <color name="scrimTutorial">#A625212D</color>
+    <color name="textPrimaryOverlay">#4D25212D</color>
+    <color name="scrimAd">#B3000000</color>
+    <color name="successGlow">#3327875D</color>
+    <color name="primaryGlow">#337454C8</color>
     <color name="glassFill">#40FFFFFF</color>
+    <color name="whiteOverlay20">#33FFFFFF</color>
+    <color name="whiteOverlay70">#B3FFFFFF</color>
+    <color name="whiteOverlay80">#CCFFFFFF</color>
+    <color name="whiteOverlay95">#F2FFFFFF</color>
     <color name="whiteSoft">#1FFFFFFF</color>
     <color name="whiteMuted">#D9FFFFFF</color>
     <color name="glassDot">#99FFFFFF</color>
 
     <!-- ========================================================================= -->
-    <!-- Voice Lock Design System v1.0 — Badges & Tags (Section 11)                 -->
+    <!-- Voice Lock shared visual system — Badges and tags                         -->
     <!-- ========================================================================= -->
     <color name="badge_not_setup_bg">@color/primary_light</color>
     <color name="badge_not_setup_text">@color/primary</color>
     <color name="badge_new_bg">@color/primary</color>
-    <color name="badge_new_text">#FFFFFF</color>
-    <color name="badge_pro_bg">#FEF3C7</color>
-    <color name="badge_pro_text">#D97706</color>
-    <color name="badge_active_bg">#DCFCE7</color>
-    <color name="badge_active_text">#16A34A</color>
+    <color name="badge_new_text">@color/white</color>
+    <color name="badge_pro_bg">#FFF0D9</color>
+    <color name="badge_pro_text">#A36D12</color>
+    <color name="badge_active_bg">@color/successSoft</color>
+    <color name="badge_active_text">@color/success</color>
 
     <!-- ========================================================================= -->
-    <!-- Voice Lock Design System v1.0 — Feature & Icon Accents (Section 03)        -->
+    <!-- Voice Lock shared visual system — Feature and icon accents               -->
     <!-- ========================================================================= -->
-    <color name="icon_bg_voice">@color/primary_light</color>
+    <color name="icon_bg_brand">#E5DDF5</color>
+    <color name="mic_fill_brand">#E4DAF7</color>
+    <color name="icon_bg_voice">@color/icon_bg_brand</color>
     <color name="icon_accent_voice">@color/primary</color>
-    <color name="icon_bg_pattern">@color/primary_light</color>
+    <color name="icon_bg_pattern">@color/icon_bg_brand</color>
     <color name="icon_accent_pattern">@color/primary</color>
-    <color name="icon_bg_pin">#F4EFFE</color>
+    <color name="icon_bg_pin">@color/icon_bg_brand</color>
     <color name="icon_accent_pin">@color/primary</color>
-    <color name="icon_bg_fingerprint">#FDE9F4</color>
-    <color name="icon_accent_fingerprint">#C32262</color>
-    <color name="icon_bg_camera">@color/primary_light</color>
+    <color name="icon_bg_fingerprint">@color/icon_bg_brand</color>
+    <color name="icon_accent_fingerprint">@color/primary</color>
+    <color name="icon_bg_camera">@color/icon_bg_brand</color>
     <color name="icon_accent_camera">@color/primary</color>
-    <color name="icon_bg_quotes">@color/primary_light</color>
+    <color name="icon_bg_quotes">@color/icon_bg_brand</color>
     <color name="icon_accent_quotes">@color/primary</color>
-    <color name="icon_bg_themes">#F3E8FF</color>
+    <color name="icon_bg_themes">@color/icon_bg_brand</color>
     <color name="icon_accent_themes">@color/primary</color>
-    <color name="icon_bg_settings">@color/primary_light</color>
-    <color name="icon_accent_settings">@color/primary_text</color>
+    <color name="icon_bg_settings">@color/icon_bg_brand</color>
+    <color name="icon_accent_settings">@color/primary</color>
+
+    <!-- Shared component colors retained at the Home prototype's exact values. -->
+    <color name="ad_border">#E4E0E9</color>
+    <color name="ad_icon_background">#EDE9F2</color>
+    <color name="premiumBannerShadowStart">#0D6345AF</color>
+    <color name="premiumBannerShadowEnd">#FF6345AF</color>
+    <color name="home_token_header_glass">#BCFFFFFF</color>
+    <color name="home_token_glass">#46FFFFFF</color>
+    <color name="home_token_chip_glass">#24FFFFFF</color>
+    <color name="home_token_banner_glass">#68FFFFFF</color>
+    <color name="home_token_glass_border">#257454C8</color>
+    <color name="home_token_reference_glass_edge">#ADFFFFFF</color>
+    <color name="home_token_reference_glass_bottom">#52FFFFFF</color>
+    <color name="home_token_divider">#59E1DDE8</color>
+    <color name="home_token_reference_ring_end">#3C7454C8</color>
 
     <!-- Component UI States (Buttons, Controls, Dialogs, Toast) -->
     <color name="switch_track_on">@color/primary</color>
-    <color name="switch_track_off">#D6D6D6</color>
+    <color name="switch_track_off">#CBC5D4</color>
     <color name="dialog_btn_cancel_bg">@color/surfaceSunken</color>
-    <color name="toast_bg_dark">#1E293B</color>
+    <color name="toast_bg_dark">@color/primary_text</color>
     <color name="toast_bg_info">@color/primary_light</color>
 
     <!-- ========================================================================= -->
@@ -132,39 +158,39 @@
     <!-- ========================================================================= -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="text_white">#FFFFFF</color>
-    <color name="screen_bg_dark">@color/bg</color> <!-- was #0B1020 (old dark design); app is light-only -->
-    <color name="card_bg_dark">@color/card</color> <!-- was #151B33 -->
-    <color name="card_stroke_dark">#E6E8EF</color> <!-- was #232B4A -->
+    <color name="text_white">@color/white</color>
+    <color name="screen_bg_dark">@color/bg</color>
+    <color name="card_bg_dark">@color/card</color>
+    <color name="card_stroke_dark">@color/border</color> <!-- compatibility alias for light surfaces -->
     <color name="brand_purple">@color/brand_gradient_start</color>
     <color name="gradient_purple_end">@color/brand_gradient_end</color>
-    <color name="sub_pill_lock_bg">#F1F2F6</color> <!-- was #0F1428 -->
+    <color name="sub_pill_lock_bg">@color/surfaceSunken</color> <!-- compatibility alias for light surfaces -->
     <color name="bottom_nav_bg">@color/navBar</color>
     <color name="text_muted_sub">@color/secondary_text</color>
     <color name="accent_camera_bg">@color/primary</color>
-    <color name="accent_pin_bg">#F43F5E</color>
+    <color name="accent_pin_bg">@color/primary</color>
     <color name="accent_pattern_bg">@color/primary</color>
-    <color name="accent_fingerprint_bg">#10B981</color>
-    <color name="divider_unlock_translucent">#1A171829</color>
+    <color name="accent_fingerprint_bg">@color/primary</color>
+    <color name="divider_unlock_translucent">#1A25212D</color>
     <color name="bg_color">@color/bg</color>
     <color name="blue_primary">@color/primary</color>
     <color name="blue_light">@color/primary_light</color>
     <color name="text_dark">@color/primary_text</color>
     <color name="text_gray">@color/secondary_text</color>
-    <color name="premium_gold">#F59E0B</color>
+    <color name="premium_gold">@color/badge_pro_text</color>
     <color name="pin_key_text">@color/primary_text</color>
-    <color name="splash_accent_green">#22C55E</color>
+    <color name="splash_accent_green">@color/success</color>
     <color name="g2">@color/primary</color>
     <color name="brand_cyan">@color/primary</color>
     <color name="accentCyan">@color/primary</color>
-    <color name="accentGold">#F59E0B</color>
-    <color name="icon_muted">#A1A4B7</color>
-    <color name="chip_bg_dark">#F1F2F6</color>
+    <color name="accentGold">@color/badge_pro_text</color>
+    <color name="icon_muted">@color/tertiary_text</color>
+    <color name="chip_bg_dark">@color/surfaceSunken</color>
     <color name="outline_purple">@color/primary</color>
-    <color name="radio_unselected">#E6E8EF</color>
-    <color name="sub_pill_unlock_translucent">#1A7130F4</color>
-    <color name="switch_track_lock">#E6E8EF</color>
-    <color name="switch_track_unlock_translucent">#337130F4</color>
+    <color name="radio_unselected">@color/border</color>
+    <color name="sub_pill_unlock_translucent">#1A7454C8</color>
+    <color name="switch_track_lock">@color/switch_track_off</color>
+    <color name="switch_track_unlock_translucent">@color/primaryGlow</color>
     <color name="text_purple">@color/primary</color>
-    <color name="lock_wallpaper_scrim">#99171829</color>
+    <color name="lock_wallpaper_scrim">#9925212D</color>
 </resources>

@@ -14,7 +14,12 @@ object AdPlacement {
 
     /** Loads the shared native ad and returns a cleanup action for recyclable placements. */
     @MainThread
-    fun loadAndShowNative(owner: LifecycleOwner, container: ViewGroup): () -> Unit {
+    fun loadAndShowNative(
+        owner: LifecycleOwner,
+        container: ViewGroup,
+        @LayoutRes nativeLayout: Int = R.layout.layout_native_ad_onboarding,
+        @LayoutRes shimmerLayout: Int = R.layout.layout_native_ad_shimmer_onboarding
+    ): () -> Unit {
         val lifecycle = owner.lifecycle
         if (lifecycle.currentState == Lifecycle.State.DESTROYED) return {}
         if (!AdsConfig.adsAllowed) {
@@ -23,7 +28,7 @@ object AdPlacement {
         }
 
         val requestToken = Any()
-        AdViews.showNativeShimmer(container, R.layout.layout_native_ad_shimmer_onboarding)
+        AdViews.showNativeShimmer(container, shimmerLayout)
         container.tag = requestToken
         var placementTag: Any = requestToken
         val cleanup = object : DefaultLifecycleObserver {
@@ -42,7 +47,7 @@ object AdPlacement {
                 return@loadNative
             }
 
-            AdViews.showNative(container, ad, R.layout.layout_native_ad_onboarding)
+            AdViews.showNative(container, ad, nativeLayout)
             placementTag = ad
         }
 

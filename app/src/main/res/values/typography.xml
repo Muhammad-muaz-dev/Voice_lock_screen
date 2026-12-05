@@ -1,77 +1,206 @@
 <resources>
     <style parent="" name="Text.VoiceLock.displayNumber">
         <item name="android:textSize">@dimen/text_displayNumber</item>
-        <item name="lineHeight">52sp</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="lineHeight">@dimen/text_line_height_pin_time</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.clock">
         <item name="android:textSize">@dimen/text_clock</item>
-        <item name="lineHeight">44sp</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="lineHeight">@dimen/text_line_height_clock</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.display">
         <item name="android:textSize">@dimen/text_display</item>
-        <item name="lineHeight">42sp</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="lineHeight">@dimen/text_line_height_display</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.headline">
         <item name="android:textSize">@dimen/text_headline</item>
-        <item name="lineHeight">36sp</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="lineHeight">@dimen/text_line_height_headline</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.titleXL">
-        <item name="android:textSize">20sp</item>
-        <item name="lineHeight">20sp</item>
+        <item name="android:textSize">@dimen/text_screen_title</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="lineHeight">@dimen/text_line_height_screen_title</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.titleL">
         <item name="android:textSize">@dimen/text_titleL</item>
-        <item name="lineHeight">28sp</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="lineHeight">@dimen/text_line_height_screen_title</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.titleM">
-        <item name="android:textSize">@dimen/text_titleM</item>
-        <item name="lineHeight">24sp</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="lineHeight">@dimen/text_line_height_title</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.titleS">
         <item name="android:textSize">@dimen/text_titleS</item>
-        <item name="lineHeight">20sp</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="lineHeight">@dimen/text_line_height_body</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.bodyL">
         <item name="android:textSize">@dimen/text_bodyL</item>
-        <item name="lineHeight">22sp</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="lineHeight">@dimen/text_line_height_body_l</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.bodyM">
-        <item name="android:textSize">@dimen/text_bodyM</item>
-        <item name="lineHeight">20sp</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="lineHeight">@dimen/text_line_height_body</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.bodyS">
         <item name="android:textSize">@dimen/text_bodyS</item>
-        <item name="lineHeight">20sp</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="lineHeight">@dimen/text_line_height_body</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.caption">
         <item name="android:textSize">@dimen/text_caption</item>
-        <item name="lineHeight">16sp</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="lineHeight">@dimen/text_line_height_compact</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.overline">
         <item name="android:textSize">@dimen/text_overline</item>
-        <item name="lineHeight">14sp</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="lineHeight">@dimen/text_line_height_overline</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.buttonL">
         <item name="android:textSize">@dimen/text_buttonL</item>
-        <item name="lineHeight">24sp</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="lineHeight">@dimen/text_line_height_title</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style parent="" name="Text.VoiceLock.buttonS">
         <item name="android:textSize">@dimen/text_buttonS</item>
-        <item name="lineHeight">20sp</item>
+        <item name="android:fontFamily">@font/sora_bold</item>
+        <item name="lineHeight">@dimen/text_line_height_body</item>
         <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Home intentionally follows the Roboto typography in the supplied HTML prototype. -->
+    <style name="Text.VoiceLock.Home" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.Brand">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_title_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_home_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.HeroTitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_title_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_home_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.HeroSubtitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_subtitle_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.SectionTitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/text_titleM</item>
+        <item name="android:lineHeight">@dimen/text_line_height_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.SectionMeta">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_section_meta_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.VoiceTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:lineHeight">@dimen/home_proto_row_title_line_height</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.Status">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_section_meta_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.MethodLabel">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/home_proto_method_label_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.SmartTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:lineHeight">@dimen/home_proto_row_title_line_height</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.SmartSubtitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_section_meta_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.ThemeTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:lineHeight">@dimen/home_proto_row_title_line_height</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.ThemeSubtitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_section_meta_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.AdBadge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/home_proto_section_meta_size</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.AdTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:lineHeight">@dimen/home_proto_row_title_line_height</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.VoiceLock.Home.AdCTA">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:lineHeight">@dimen/text_line_height_compact</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:includeFontPadding">false</item>
     </style>
 </resources>

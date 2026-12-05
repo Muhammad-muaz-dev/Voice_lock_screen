@@ -22,14 +22,14 @@
       android:pathData="M3.167,9.5V15.042C3.167,15.252 3.25,15.453 3.399,15.601C3.547,15.75 3.749,15.833 3.959,15.833H15.042C15.252,15.833 15.453,15.75 15.602,15.601C15.75,15.453 15.834,15.252 15.834,15.042V9.5"
       android:strokeLineJoin="round"
       android:strokeWidth="1.58333"
-      android:fillColor="#00000000"
-      android:strokeColor="#ffffff"
+      android:fillColor="@android:color/transparent"
+      android:strokeColor="@color/white"
       android:strokeLineCap="round"/>
   <path
       android:pathData="M6.333,4.75L9.5,1.584L12.666,4.75M9.5,1.584V11.875"
       android:strokeLineJoin="round"
       android:strokeWidth="1.58333"
-      android:fillColor="#00000000"
-      android:strokeColor="#ffffff"
+      android:fillColor="@android:color/transparent"
+      android:strokeColor="@color/white"
       android:strokeLineCap="round"/>
 </vector>

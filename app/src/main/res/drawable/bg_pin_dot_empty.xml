@@ -4,5 +4,5 @@
     <solid android:color="@android:color/transparent" />
     <stroke
         android:width="@dimen/_2sdp"
-        android:color="#FFCBCAE4" />
+        android:color="@color/primaryOutline" />
 </shape>

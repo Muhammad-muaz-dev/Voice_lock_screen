@@ -9,7 +9,7 @@
     android:viewportWidth="48"
     android:viewportHeight="54">
     <path
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="@color/white"
         android:strokeWidth="2.2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
@@ -27,7 +27,7 @@
         </aapt:attr>
     </path>
     <path
-        android:fillColor="#00000000"
+        android:fillColor="@android:color/transparent"
         android:strokeColor="#CCFFFFFF"
         android:strokeWidth="1.6"
         android:strokeLineCap="round"

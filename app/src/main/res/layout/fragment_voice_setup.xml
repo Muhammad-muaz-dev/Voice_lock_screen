@@ -22,7 +22,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/voice_setup_record_step"
-        android:textSize="20sp"
+        android:textSize="@dimen/text_screen_title"
         android:textColor="@color/textPrimary"
         android:layout_marginEnd="@dimen/spacing_lg"
         app:layout_constraintStart_toEndOf="@id/stepBack"

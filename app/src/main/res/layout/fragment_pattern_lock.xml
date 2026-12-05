@@ -30,7 +30,7 @@
         <TextView
             android:id="@+id/tvTitle"
             style="@style/Text.VoiceLock.titleXL"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_screen_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/sora_semibold"

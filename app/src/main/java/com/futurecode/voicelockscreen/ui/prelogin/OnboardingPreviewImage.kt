@@ -24,7 +24,7 @@ class OnboardingPreviewImage(context: Context, attrs: AttributeSet?) :
     private val cameraTitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.primary)
         typeface = ResourcesCompat.getFont(context, R.font.sora_bold)
-        textSize = 23f
+        textSize = resources.getDimension(R.dimen.text_onboarding_art_title) / resources.displayMetrics.density
     }
     private val featureTilePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.surface)

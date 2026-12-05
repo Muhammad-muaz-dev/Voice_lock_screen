@@ -6,7 +6,7 @@ import org.json.JSONObject
 /**
  * One screen's ad settings, parsed from a Remote Config JSON such as:
  * {"AppOpenEnable":0,"InterstitialEnable":1,"BannerEnable":1,"NativeEnable":0,
- *  "SplashConsentTimeout":7000,"NativeFormat":2,"AdCtaColor":"#A167FE",
+ *  "SplashConsentTimeout":7000,"NativeFormat":2,"AdCtaColor":"#7454C8",
  *  "AdCtaTextColor":"#FFFFFF","CtaTextStyle":"bold"}
  * Missing or invalid fields fall back to the screen's defaults.
  */

@@ -43,7 +43,7 @@
         android:layout_marginEnd="@dimen/spacing_md"
         android:fontFamily="@font/sora_medium"
         android:textColor="@color/primary_text"
-        android:textSize="16sp"
+        android:textSize="@dimen/text_card_title"
         app:layout_constraintBottom_toTopOf="@id/tvLanguageSubtitle"
         app:layout_constraintEnd_toStartOf="@id/ivSelectedCheck"
         app:layout_constraintStart_toEndOf="@id/languageFlag"

@@ -5,17 +5,16 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.AttributeSet
-import android.widget.Switch
 import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.core.content.ContextCompat
 import com.futurecode.voicelockscreen.R
 
-/** Draws the reference pill inside the switch's full-height touch target. */
+/** Draws the HTML reference pill inside its full-height touch target. */
 class HomeVoiceSwitch(context: Context, attrs: AttributeSet) : AppCompatCheckBox(context, attrs) {
-    private val trackHeight = resources.getDimension(R.dimen.home_reference_switch_height)
-    private val thumbRadius = resources.getDimension(R.dimen.home_reference_switch_thumb) / 2f
+    private val trackHeight = resources.getDimension(R.dimen.home_proto_switch_height)
+    private val thumbRadius = resources.getDimension(R.dimen.home_proto_switch_thumb_size) / 2f
     private val thumbInset = (trackHeight - thumbRadius * 2f) / 2f
-    private val track = requireNotNull(ContextCompat.getDrawable(context, R.drawable.bg_home_reference_track))
+    private val track = requireNotNull(ContextCompat.getDrawable(context, R.drawable.selector_home_proto_switch_track))
     private val thumbPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.surfaceElevated)
     }
@@ -26,7 +25,7 @@ class HomeVoiceSwitch(context: Context, attrs: AttributeSet) : AppCompatCheckBox
         buttonDrawable = null
     }
 
-    override fun getAccessibilityClassName(): CharSequence = Switch::class.java.name
+    override fun getAccessibilityClassName(): CharSequence = android.widget.Switch::class.java.name
 
     override fun setChecked(checked: Boolean) {
         super.setChecked(checked)

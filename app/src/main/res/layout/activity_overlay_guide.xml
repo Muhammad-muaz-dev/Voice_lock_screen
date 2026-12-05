@@ -35,7 +35,7 @@
             android:gravity="center"
             android:text="@string/camera_enable_permission"
             android:textColor="@color/primary_text"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_screen_title"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -116,7 +116,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="@dimen/spacing_xs"
                     android:background="@drawable/bg_camera_toggle_knob_on" />
             </FrameLayout>
 
@@ -124,8 +124,8 @@
                 android:id="@+id/ivGuideHand"
                 android:layout_width="48dp"
                 android:layout_height="44dp"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_marginTop="@dimen/spacing_md"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/img_camera_tap_hand"

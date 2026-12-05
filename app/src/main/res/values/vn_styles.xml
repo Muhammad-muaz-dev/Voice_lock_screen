@@ -4,39 +4,39 @@
     <style name="VN" />
 
     <style name="VN.Headline_XSM_Medium">
-        <item name="android:textSize">@dimen/vn_sp_20</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_medium</item>
-        <item name="fontFamily">@font/vn_bevietnampro_medium</item>
+        <item name="android:textSize">@dimen/text_screen_title</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Title_Large">
-        <item name="android:textSize">@dimen/vn_sp_20</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_medium</item>
-        <item name="fontFamily">@font/vn_bevietnampro_medium</item>
+        <item name="android:textSize">@dimen/text_screen_title</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Title_Small">
-        <item name="android:textSize">@dimen/vn_sp_14</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_medium</item>
-        <item name="fontFamily">@font/vn_bevietnampro_medium</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_LG_SemiBold">
-        <item name="android:textSize">@dimen/vn_sp_16</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_semibold</item>
-        <item name="fontFamily">@font/vn_bevietnampro_semibold</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="fontFamily">@font/sora_semibold</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_LG_Medium">
-        <item name="android:textSize">@dimen/vn_sp_16</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_medium</item>
-        <item name="fontFamily">@font/vn_bevietnampro_medium</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_LG_Regular">
-        <item name="android:textSize">@dimen/vn_sp_16</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_regular</item>
-        <item name="fontFamily">@font/vn_bevietnampro_regular</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="fontFamily">@font/sora_regular</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="ThemeOverlay.VoiceLock.BlackCursor" parent="">
@@ -45,33 +45,33 @@
         <item name="android:colorControlActivated">@color/black</item>
     </style>
     <style name="VN.Text_MD_Medium">
-        <item name="android:textSize">@dimen/vn_sp_14</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_medium</item>
-        <item name="fontFamily">@font/vn_bevietnampro_medium</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_MD_SemiBold">
-        <item name="android:textSize">@dimen/vn_sp_14</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_semibold</item>
-        <item name="fontFamily">@font/vn_bevietnampro_semibold</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:fontFamily">@font/sora_semibold</item>
+        <item name="fontFamily">@font/sora_semibold</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_MD_Regular">
-        <item name="android:textSize">@dimen/vn_sp_14</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_regular</item>
-        <item name="fontFamily">@font/vn_bevietnampro_regular</item>
+        <item name="android:textSize">@dimen/text_bodyL</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="fontFamily">@font/sora_regular</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_SM_Regular">
-        <item name="android:textSize">@dimen/vn_sp_12</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_regular</item>
-        <item name="fontFamily">@font/vn_bevietnampro_regular</item>
+        <item name="android:textSize">@dimen/text_bodyS</item>
+        <item name="android:fontFamily">@font/sora_regular</item>
+        <item name="fontFamily">@font/sora_regular</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.Text_SM_Medium">
-        <item name="android:textSize">@dimen/vn_sp_12</item>
-        <item name="android:fontFamily">@font/vn_bevietnampro_medium</item>
-        <item name="fontFamily">@font/vn_bevietnampro_medium</item>
+        <item name="android:textSize">@dimen/text_bodyS</item>
+        <item name="android:fontFamily">@font/sora_medium</item>
+        <item name="fontFamily">@font/sora_medium</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="VN.DialogAnimation">

@@ -11,7 +11,7 @@ Each screen has its own key. Value format (all fields optional; missing fields u
 
 ```json
 {"AppOpenEnable":0,"InterstitialEnable":1,"BannerEnable":1,"NativeEnable":0,
- "SplashConsentTimeout":7000,"NativeFormat":2,"AdCtaColor":"#A167FE",
+ "SplashConsentTimeout":7000,"NativeFormat":2,"AdCtaColor":"#7454C8",
  "AdCtaTextColor":"#FFFFFF","CtaTextStyle":"bold"}
 ```
 

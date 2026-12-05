@@ -4,7 +4,7 @@
     android:id="@+id/timeLockRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/app_bg">
+    android:background="@color/bg">
 
 <androidx.core.widget.NestedScrollView
     android:id="@+id/timeScroll"
@@ -24,7 +24,7 @@
             android:layout_marginTop="@dimen/spacing_max"
             android:gravity="center"
             android:fontFamily="@font/sora_bold"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_screen_title"
             android:textColor="@color/textPrimary"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -72,7 +72,7 @@
             android:paddingHorizontal="@dimen/spacing_xxl"
             android:paddingVertical="@dimen/spacing_md"
             android:textColor="@color/primary"
-            android:textSize="34sp"
+            android:textSize="@dimen/text_time_readout"
             android:accessibilityLiveRegion="polite"
             app:layout_constraintTop_toBottomOf="@id/timeHint"
             app:layout_constraintBottom_toBottomOf="parent"

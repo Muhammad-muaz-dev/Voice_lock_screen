@@ -4,7 +4,7 @@
     android:id="@+id/tutorialRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#A6100D2D"
+    android:background="@color/scrimTutorial"
     android:clickable="true"
     android:contentDescription="@string/time_lock_tutorial_a11y"
     android:focusable="true"
@@ -43,7 +43,7 @@
         android:paddingVertical="@dimen/spacing_md"
         android:text="@string/time_lock_tutorial_drag"
         android:textColor="@color/textPrimary"
-        android:textSize="16sp" />
+        android:textSize="@dimen/text_card_title" />
 
     <LinearLayout
         android:id="@+id/tutorialActions"
@@ -69,7 +69,7 @@
             android:paddingHorizontal="@dimen/spacing_lg"
             android:text="@string/time_lock_tutorial_skip"
             android:textColor="@color/white"
-            android:textSize="15sp" />
+            android:textSize="@dimen/text_titleS" />
 
         <Space
             android:layout_width="0dp"
@@ -91,6 +91,6 @@
             android:paddingHorizontal="@dimen/spacing_xxl"
             android:text="@string/time_lock_tutorial_next"
             android:textColor="@color/white"
-            android:textSize="15sp" />
+            android:textSize="@dimen/text_titleS" />
     </LinearLayout>
 </FrameLayout>

@@ -11,11 +11,11 @@
         android:id="@+id/ivClose"
         android:layout_width="44dp"
         android:layout_height="44dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_md"
         android:background="@drawable/bg_header_circle_dark"
         android:contentDescription="@string/close"
-        android:padding="10dp"
+        android:padding="@dimen/spacing_md"
         android:src="@drawable/ic_close_blue"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -25,11 +25,11 @@
         android:id="@+id/tvRestore"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="20dp"
+        android:layout_marginEnd="@dimen/spacing_xl"
         android:fontFamily="@font/sora_regular"
         android:text="@string/restore"
         android:textColor="@color/primaryStart"
-        android:textSize="13sp"
+        android:textSize="@dimen/text_subtitle"
         app:layout_constraintBottom_toBottomOf="@id/ivClose"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ivClose" />
@@ -40,7 +40,7 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingBottom="16dp"
+        android:paddingBottom="@dimen/spacing_lg"
         app:layout_constraintBottom_toTopOf="@id/clBottom"
         app:layout_constraintTop_toBottomOf="@id/ivClose">
 
@@ -48,42 +48,42 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="22dp">
+            android:paddingHorizontal="@dimen/spacing_xxl">
 
             <ImageView
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="@dimen/spacing_xl"
                 android:background="@drawable/bg_pro_badge"
                 android:contentDescription="@null"
-                android:padding="8dp"
+                android:padding="@dimen/spacing_sm"
                 android:src="@drawable/ic_pro_award" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/spacing_md"
                 android:fontFamily="@font/sora_bold"
                 android:gravity="center"
                 android:text="@string/pro_panel_title"
                 android:textColor="@color/textPrimary"
-                android:textSize="20sp" />
+                android:textSize="@dimen/text_screen_title" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/spacing_xs"
                 android:fontFamily="@font/sora_regular"
                 android:gravity="center"
                 android:text="@string/pro_panel_subtitle"
                 android:textColor="@color/textSecondary"
-                android:textSize="17sp" />
+                android:textSize="@dimen/text_subtitle" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="@dimen/spacing_huge"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -103,7 +103,7 @@
                     android:gravity="center"
                     android:text="@string/premium"
                     android:textColor="@color/textSecondary"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/text_subtitle" />
 
                 <TextView
                     android:layout_width="48dp"
@@ -112,13 +112,13 @@
                     android:gravity="center"
                     android:text="@string/pro_basic"
                     android:textColor="@color/textSecondary"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/text_subtitle" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="@dimen/spacing_md"
                 android:gravity="center_vertical"
                 android:minHeight="52dp"
                 android:orientation="horizontal">
@@ -133,18 +133,18 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:fontFamily="@font/sora_regular"
                     android:text="@string/pro_feature_voice"
                     android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/text_bodyL" />
 
                 <ImageView
                     android:layout_width="58dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
 
@@ -152,7 +152,7 @@
                     android:layout_width="48dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
             </LinearLayout>
@@ -174,18 +174,18 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:fontFamily="@font/sora_regular"
                     android:text="@string/pro_feature_security"
                     android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/text_bodyL" />
 
                 <ImageView
                     android:layout_width="58dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
 
@@ -193,7 +193,7 @@
                     android:layout_width="48dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
             </LinearLayout>
@@ -215,18 +215,18 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:fontFamily="@font/sora_regular"
                     android:text="@string/pro_feature_themes"
                     android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/text_bodyL" />
 
                 <ImageView
                     android:layout_width="58dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
 
@@ -234,7 +234,7 @@
                     android:layout_width="48dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
             </LinearLayout>
@@ -256,18 +256,18 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:fontFamily="@font/sora_regular"
                     android:text="@string/pro_feature_support"
                     android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/text_bodyL" />
 
                 <ImageView
                     android:layout_width="58dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
 
@@ -278,7 +278,7 @@
                     android:gravity="center"
                     android:text="@string/pro_feature_unavailable"
                     android:textColor="@color/primaryStart"
-                    android:textSize="22sp" />
+                    android:textSize="@dimen/text_display_compact" />
             </LinearLayout>
 
             <LinearLayout
@@ -298,18 +298,18 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:fontFamily="@font/sora_regular"
                     android:text="@string/pro_feature_ads"
                     android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
+                    android:textSize="@dimen/text_bodyL" />
 
                 <ImageView
                     android:layout_width="58dp"
                     android:layout_height="24dp"
                     android:contentDescription="@null"
-                    android:padding="3dp"
+                    android:padding="@dimen/spacing_xs"
                     android:src="@drawable/ic_check_small"
                     app:tint="@color/primaryStart" />
 
@@ -320,7 +320,7 @@
                     android:gravity="center"
                     android:text="@string/pro_feature_unavailable"
                     android:textColor="@color/primaryStart"
-                    android:textSize="22sp" />
+                    android:textSize="@dimen/text_display_compact" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -330,9 +330,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/surface"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="10dp"
+        android:paddingHorizontal="@dimen/spacing_xl"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingBottom="@dimen/spacing_md"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <TextView
@@ -343,7 +343,7 @@
             android:gravity="center"
             android:text="@string/pro_price_summary"
             android:textColor="@color/textSecondary"
-            android:textSize="13sp"
+            android:textSize="@dimen/text_subtitle"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.button.MaterialButton
@@ -351,12 +351,12 @@
             style="@style/Widget.VoiceLock.Button.Primary"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/spacing_md"
             android:fontFamily="@font/sora_bold"
             android:letterSpacing="0"
             android:text="@string/start_free_trial"
             android:textAllCaps="true"
-            android:textSize="17sp"
+        android:textSize="@dimen/text_subtitle"
             app:backgroundTint="@null"
             app:layout_constraintTop_toBottomOf="@id/tvPriceSummary"
             android:background="@drawable/bg_cta_gradient"
@@ -367,13 +367,13 @@
             android:id="@+id/tvLegalDisclosure"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/spacing_md"
             android:fontFamily="@font/sora_regular"
             android:gravity="center"
             android:lineSpacingExtra="1dp"
             android:text="@string/pro_legal_disclosure"
             android:textColor="@color/textSecondary"
-            android:textSize="11sp"
+            android:textSize="@dimen/text_caption"
             app:layout_constraintTop_toBottomOf="@id/btnPurchase" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 

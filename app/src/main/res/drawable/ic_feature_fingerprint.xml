@@ -6,7 +6,7 @@
 
     <path
         android:fillColor="@android:color/transparent"
-        android:strokeColor="@color/icon_accent_quotes"
+        android:strokeColor="@color/icon_accent_fingerprint"
         android:strokeWidth="1.65"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

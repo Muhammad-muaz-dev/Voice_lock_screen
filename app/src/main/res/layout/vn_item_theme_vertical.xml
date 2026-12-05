@@ -37,7 +37,7 @@
         android:layout_margin="@dimen/spacing_sm"
         android:background="@drawable/bg_premium_crown"
         android:contentDescription="@string/premium"
-        android:padding="6dp"
+        android:padding="@dimen/spacing_sm"
         android:src="@drawable/ic_crown_simple"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/ivTheme"

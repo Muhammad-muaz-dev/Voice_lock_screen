@@ -4,16 +4,16 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_intruder_sheet"
     android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingTop="16dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="20dp">
+    android:paddingStart="@dimen/spacing_lg"
+    android:paddingTop="@dimen/spacing_lg"
+    android:paddingEnd="@dimen/spacing_lg"
+    android:paddingBottom="@dimen/spacing_xl">
 
     <View
         android:layout_width="88dp"
         android:layout_height="10dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="25dp"
+        android:layout_marginBottom="@dimen/spacing_xxl"
         android:background="@drawable/bg_intruder_handle" />
 
     <TextView
@@ -21,14 +21,14 @@
         android:layout_height="wrap_content"
         android:text="@string/intruder_capture_after_title"
         android:textColor="@color/intruder_text_primary"
-        android:textSize="16sp"
+        android:textSize="@dimen/text_card_title"
         android:fontFamily="@font/sora_bold" />
 
     <RadioGroup
         android:id="@+id/radioGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp">
+        android:layout_marginTop="@dimen/spacing_lg">
 
         <RadioButton
             android:id="@+id/optionOne"
@@ -38,7 +38,7 @@
             android:paddingStart="0dp"
             android:text="@string/intruder_1_time"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="16.7dp"
+            android:textSize="@dimen/text_wheel_option"
             android:fontFamily="@font/sora_medium" />
 
         <RadioButton
@@ -48,7 +48,7 @@
             android:buttonTint="@color/intruder_radio_tint"
             android:text="@string/intruder_2_times"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="16.7dp"
+            android:textSize="@dimen/text_wheel_option"
             android:fontFamily="@font/sora_medium" />
 
         <RadioButton
@@ -58,7 +58,7 @@
             android:buttonTint="@color/intruder_radio_tint"
             android:text="@string/intruder_3_times"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="16.7dp"
+            android:textSize="@dimen/text_wheel_option"
             android:fontFamily="@font/sora_medium"/>
 
         <RadioButton
@@ -68,7 +68,7 @@
             android:buttonTint="@color/intruder_radio_tint"
             android:text="@string/intruder_4_times"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="16.7dp"
+            android:textSize="@dimen/text_wheel_option"
             android:fontFamily="@font/sora_medium" />
 
         <RadioButton
@@ -78,7 +78,7 @@
             android:buttonTint="@color/intruder_radio_tint"
             android:text="@string/intruder_5_times"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="16.7dp"
+            android:textSize="@dimen/text_wheel_option"
             android:fontFamily="@font/sora_medium" />
         <RadioButton
             android:id="@+id/optionSix"
@@ -87,41 +87,41 @@
             android:buttonTint="@color/intruder_radio_tint"
             android:text="@string/intruder_6_times"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="16.7dp"
+            android:textSize="@dimen/text_wheel_option"
             android:fontFamily="@font/sora_medium" />
     </RadioGroup>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="@dimen/spacing_lg"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/btnCancel"
             android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/spacing_md"
             android:gravity="center"
             android:layout_weight="1"
             android:background="@drawable/bg_intruder_button_secondary"
             android:text="@android:string/cancel"
             android:textAllCaps="false"
             android:textColor="@color/textPrimary"
-            android:textSize="14sp" />
+            android:textSize="@dimen/text_bodyL" />
 
         <TextView
             android:id="@+id/btnOkay"
             android:layout_width="0dp"
             android:layout_height="@dimen/spacing_max"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="@dimen/spacing_md"
             android:layout_weight="1"
             android:gravity="center"
             android:background="@drawable/bg_intruder_button_primary"
             android:text="@android:string/ok"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="@dimen/text_bodyL"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

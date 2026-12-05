@@ -15,7 +15,7 @@
     </item>
     <item android:bottom="3dp">
         <shape><solid
-            android:color="#F2FFFFFF"
+            android:color="@color/whiteOverlay95"
             /><corners
             android:topLeftRadius="22dp"
             android:bottomLeftRadius="6dp"

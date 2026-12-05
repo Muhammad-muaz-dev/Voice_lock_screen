@@ -10,8 +10,8 @@
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="@dimen/spacing_lg"
+        android:paddingEnd="@dimen/spacing_lg"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -32,14 +32,14 @@
             android:id="@+id/tvToolbarTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_marginEnd="@dimen/spacing_sm"
             android:ellipsize="end"
             android:fontFamily="@font/sora_semibold"
             android:maxLines="1"
             android:text="@string/intruder_title"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_screen_title"
             app:layout_constraintBottom_toBottomOf="@id/btnBack"
             app:layout_constraintEnd_toStartOf="@id/btnCaptureAfter"
             app:layout_constraintStart_toEndOf="@id/btnBack"
@@ -103,9 +103,9 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="24dp"
+        android:paddingStart="@dimen/spacing_md"
+        android:paddingEnd="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_xxl"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -118,7 +118,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="32dp"
+        android:paddingHorizontal="@dimen/spacing_xxxl"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -129,7 +129,7 @@
             android:id="@+id/ivEmptyIllustration"
             android:layout_width="160dp"
             android:layout_height="160dp"
-            android:layout_marginBottom="28dp"
+            android:layout_marginBottom="@dimen/spacing_xxxl"
             android:contentDescription="@null"
             android:src="@drawable/intruder_selfie_asset" />
 
@@ -141,21 +141,21 @@
             android:gravity="center"
             android:textAlignment="center"
             android:textColor="@color/textPrimary"
-            android:textSize="22sp" />
+            android:textSize="@dimen/text_display_compact" />
 
         <TextView
             android:id="@+id/tvEmptySubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginEnd="@dimen/spacing_lg"
             android:fontFamily="@font/sora_medium"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
             android:textAlignment="center"
             android:textColor="@color/textSecondary"
-            android:textSize="14sp" />
+            android:textSize="@dimen/text_subtitle" />
 
         <Button
             android:id="@+id/btnPrimary"

@@ -2,15 +2,15 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/vn_dp_12"
-    android:paddingEnd="@dimen/vn_dp_12">
+    android:paddingStart="@dimen/spacing_md"
+    android:paddingEnd="@dimen/spacing_md">
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="@dimen/vn_dp_52"
         android:background="@drawable/vn_bg_custom_toast"
-        android:paddingStart="@dimen/vn_dp_16"
-        android:paddingEnd="@dimen/vn_dp_16">
+        android:paddingStart="@dimen/spacing_lg"
+        android:paddingEnd="@dimen/spacing_lg">
 
         <ImageView
             android:id="@+id/ivThumb"
@@ -26,7 +26,7 @@
             style="@style/VN.Text_MD_Regular"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/vn_dp_16"
+            android:layout_marginStart="@dimen/spacing_lg"
             android:maxLines="2"
             android:textColor="@color/vn_neutral01"
             app:layout_constraintBottom_toBottomOf="parent"

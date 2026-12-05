@@ -12,8 +12,8 @@
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="@dimen/spacing_lg"
+        android:paddingEnd="@dimen/spacing_lg"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -34,14 +34,14 @@
             android:id="@+id/tvToolbarTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_marginEnd="@dimen/spacing_md"
             android:ellipsize="end"
             android:fontFamily="@font/sora_semibold"
             android:maxLines="1"
             android:text="@string/intruder_title"
             android:textColor="@color/intruder_text_primary"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_screen_title"
             app:layout_constraintBottom_toBottomOf="@id/btnBack"
             app:layout_constraintEnd_toStartOf="@id/btnDelete"
             app:layout_constraintStart_toEndOf="@id/btnBack"
@@ -63,7 +63,7 @@
             android:id="@+id/btnDownload"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:layout_marginStart="20dp"
+            android:layout_marginStart="@dimen/spacing_xl"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/intruder_save_photo"
             android:src="@drawable/ic_download__3_"
@@ -77,7 +77,7 @@
         android:id="@+id/ivSelfie"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/spacing_lg"
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toTopOf="@+id/tvDetailTitle"
         app:layout_constraintEnd_toEndOf="parent"
@@ -99,13 +99,13 @@
         android:id="@+id/tvDetailTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="30dp"
-        android:layout_marginTop="18dp"
+        android:layout_marginHorizontal="@dimen/spacing_xxxl"
+        android:layout_marginTop="@dimen/spacing_xl"
         android:fontFamily="@font/sora_bold"
         android:text="@string/intruder_detail_title"
         android:textColor="@color/intruder_text_primary"
-        android:textSize="18sp"
-        android:layout_marginBottom="14dp"
+        android:textSize="@dimen/text_titleL"
+        android:layout_marginBottom="@dimen/spacing_lg"
         app:layout_constraintBottom_toTopOf="@+id/tvAttempt"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -115,11 +115,11 @@
         android:id="@+id/tvAttempt"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="30dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="@dimen/spacing_xxxl"
+        android:layout_marginTop="@dimen/spacing_sm"
         android:textColor="@color/intruder_text_secondary"
         android:textSize="@dimen/text_bodyM"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="@dimen/spacing_sm"
         app:layout_constraintBottom_toTopOf="@+id/detailsCard"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -130,15 +130,15 @@
         android:id="@+id/detailsCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginBottom="@dimen/spacing_xxl"
         android:background="@drawable/bg_intruder_card"
         android:elevation="@dimen/elevation_card"
         android:orientation="vertical"
         android:outlineAmbientShadowColor="@color/primaryGlow"
         android:outlineSpotShadowColor="@color/primaryGlow"
-        android:padding="16dp"
+        android:padding="@dimen/spacing_lg"
         app:layout_constraintBottom_toTopOf="@id/actions"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -176,7 +176,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/spacing_sm"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -186,7 +186,7 @@
                         android:fontFamily="@font/sora_medium"
                         android:text="@string/intruder_attempted_app"
                         android:textColor="@color/intruder_text_secondary"
-                        android:textSize="10sp"
+                        android:textSize="@dimen/text_captionXS"
                         android:maxLines="1"
                         android:ellipsize="end" />
 
@@ -196,7 +196,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sora_bold"
                         android:textColor="@color/intruder_text_primary"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/text_bodyS"
                         android:maxLines="1"
                         android:ellipsize="end" />
 
@@ -209,7 +209,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="@dimen/spacing_md"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -224,14 +224,14 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_lock_closed"
-                        app:tint="#84B7FF" />
+                        app:tint="@color/primaryHighlight" />
 
                 </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/spacing_sm"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -241,7 +241,7 @@
                         android:fontFamily="@font/sora_medium"
                         android:text="@string/intruder_unlock_method"
                         android:textColor="@color/intruder_text_secondary"
-                        android:textSize="10sp"
+                        android:textSize="@dimen/text_captionXS"
                         android:maxLines="1"
                         android:ellipsize="end" />
 
@@ -251,7 +251,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sora_bold"
                         android:textColor="@color/intruder_text_primary"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/text_bodyS"
                         android:maxLines="1"
                         android:ellipsize="end" />
 
@@ -266,8 +266,8 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginBottom="@dimen/spacing_md"
             android:background="@drawable/bg_intruder_divider" />
 
         <!-- BOTTOM ROW: TIME -->
@@ -286,22 +286,22 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/spacing_sm"
                 android:fontFamily="@font/sora_medium"
                 android:text="@string/intruder_time"
                 android:textColor="@color/intruder_text_secondary"
-                android:textSize="11sp" />
+                android:textSize="@dimen/text_caption" />
 
             <TextView
                 android:id="@+id/tvTime"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:gravity="end"
                 android:fontFamily="@font/sora_bold"
                 android:textColor="@color/intruder_text_primary"
-                android:textSize="11sp"
+                android:textSize="@dimen/text_caption"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
@@ -314,8 +314,8 @@
         android:id="@+id/actions"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="30dp"
-        android:layout_marginBottom="15dp"
+        android:layout_marginHorizontal="@dimen/spacing_xxxl"
+        android:layout_marginBottom="@dimen/spacing_lg"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -325,7 +325,7 @@
             android:id="@+id/btnDismiss"
             android:layout_width="0dp"
             android:layout_height="@dimen/spacing_max"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/spacing_md"
             android:layout_weight="1"
             android:gravity="center"
             android:background="@drawable/bg_intruder_button_secondary"
@@ -333,13 +333,13 @@
             android:textAllCaps="false"
             android:visibility="visible"
             android:textColor="@color/textPrimary"
-            android:textSize="14sp" />
+            android:textSize="@dimen/text_bodyL" />
 
         <TextView
             android:id="@+id/btnSave"
             android:layout_width="0dp"
             android:layout_height="@dimen/spacing_max"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="@dimen/spacing_md"
             android:layout_weight="1"
             android:gravity="center"
             android:background="@drawable/bg_intruder_button_primary"
@@ -347,7 +347,7 @@
             android:textAllCaps="false"
             android:visibility="visible"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="@dimen/text_bodyL"
             android:textStyle="bold" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

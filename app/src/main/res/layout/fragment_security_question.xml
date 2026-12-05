@@ -41,7 +41,7 @@
                 android:gravity="center"
                 android:text="@string/vn_text_set_up_a_security_question"
                 android:textColor="@color/primary_text"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_screen_title"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

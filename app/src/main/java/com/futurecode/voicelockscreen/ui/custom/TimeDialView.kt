@@ -8,6 +8,7 @@ import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.content.res.ResourcesCompat
 import com.futurecode.voicelockscreen.R
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -19,7 +20,7 @@ class TimeDialView(context: Context, attrs: AttributeSet?) : View(context, attrs
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ink = context.getColor(R.color.textPrimary)
     private val violet = context.getColor(R.color.primary)
-    private val pink = context.getColor(R.color.brand_gradient_end)
+    private val secondaryViolet = context.getColor(R.color.brand_gradient_end)
     private val face = context.getColor(R.color.surfaceElevated)
     private val border = context.getColor(R.color.primaryOutline)
     private var hour = 0
@@ -86,8 +87,8 @@ class TimeDialView(context: Context, attrs: AttributeSet?) : View(context, attrs
         canvas.drawCircle(150f, 150f, 133f, paint)
         paint.style = Paint.Style.FILL
         paint.textAlign = Paint.Align.CENTER
-        paint.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        paint.textSize = 21f
+        paint.typeface = ResourcesCompat.getFont(context, R.font.sora_medium) ?: Typeface.DEFAULT
+        paint.textSize = resources.getDimension(R.dimen.text_dial_label) / resources.displayMetrics.density
         for (step in 0 until 60) {
             val major = step % 5 == 0
             canvas.save()
@@ -108,7 +109,7 @@ class TimeDialView(context: Context, attrs: AttributeSet?) : View(context, attrs
             }
         }
         drawHand(canvas, previewHourAngle ?: hour * 30f, HOUR_HAND_UNITS, 9f, violet)
-        drawHand(canvas, previewMinuteAngle ?: minute * 6f, MINUTE_HAND_UNITS, 5f, pink)
+        drawHand(canvas, previewMinuteAngle ?: minute * 6f, MINUTE_HAND_UNITS, 5f, secondaryViolet)
         paint.color = violet
         canvas.drawCircle(150f, 150f, 17f, paint)
         paint.color = face

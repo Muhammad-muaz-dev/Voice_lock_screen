@@ -31,7 +31,7 @@
                 android:id="@+id/ivUploadArrowHead"
                 android:layout_width="@dimen/vn_dp_24"
                 android:layout_height="@dimen/vn_dp_24"
-                android:layout_margin="@dimen/vn_dp_12"
+                android:layout_margin="@dimen/spacing_md"
                 android:importantForAccessibility="no"
                 android:src="@drawable/vn_ic_upload" />
         </com.google.android.material.card.MaterialCardView>
@@ -41,7 +41,7 @@
             style="@style/VN.Text_SM_Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/vn_dp_10"
+            android:layout_marginTop="@dimen/spacing_md"
             android:text="@string/vn_th_upload_image"
             android:textColor="@color/vn_neutral04" />
     </LinearLayout>

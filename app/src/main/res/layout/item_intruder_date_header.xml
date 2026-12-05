@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="bottom|start"
-    android:paddingBottom="14dp"
+    android:paddingBottom="@dimen/spacing_lg"
     android:textColor="@color/intruder_text_primary"
-    android:textSize="12sp"
+    android:textSize="@dimen/text_bodyS"
     android:textStyle="bold" />
