@@ -30,6 +30,8 @@ object AdsConfig {
     const val ONBOARDING_PAGE_PREFIX = "onboarding_page_"         // onboarding_page_1_enabled … _4_
     const val HOME_BANNER = "home_banner_enabled"
     const val HOME_NATIVE = "native_home"
+    const val SECURITY_QUESTION_NATIVE = "native_security_question"
+    const val INTRUDER_SETTINGS_NATIVE = "native_intruder_settings"
     const val COOLDOWN_INTER = "cooldown_inter_enabled"
     const val COOLDOWN_SECONDS = "inter_cooldown_seconds"
 
@@ -63,6 +65,8 @@ object AdsConfig {
         for (page in 1..ONBOARDING_PAGES) put(pageKey(page), true)
         put(HOME_BANNER, true)
         put(HOME_NATIVE, true)
+        put(SECURITY_QUESTION_NATIVE, true)
+        put(INTRUDER_SETTINGS_NATIVE, true)
         put(COOLDOWN_INTER, true)
         put(COOLDOWN_SECONDS, 30L)
     }
@@ -100,6 +104,8 @@ object AdsConfig {
     val onboardingScreen: Boolean get() = remote.getBoolean(ONBOARDING_SCREEN) && enabledOnboardingPages().isNotEmpty()
     val homeBanner: Boolean get() = adsAllowed && remote.getBoolean(HOME_BANNER)
     val homeNative: Boolean get() = adsAllowed && remote.getBoolean(HOME_NATIVE)
+    val securityQuestionNative: Boolean get() = adsAllowed && remote.getBoolean(SECURITY_QUESTION_NATIVE)
+    val intruderSettingsNative: Boolean get() = adsAllowed && remote.getBoolean(INTRUDER_SETTINGS_NATIVE)
     val cooldownInter: Boolean get() = adsAllowed && remote.getBoolean(COOLDOWN_INTER)
     val cooldownMillis: Long get() = remote.getLong(COOLDOWN_SECONDS).coerceAtLeast(0) * 1000
 

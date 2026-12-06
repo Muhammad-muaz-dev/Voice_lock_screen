@@ -1,273 +1,216 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings: Notifications + Language / Rate, Feedback, Share / Privacy policy. -->
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:clipToPadding="false"
-    android:clipChildren="true"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context=".ui.afterlogin.SettingFragment">
+    android:background="@color/bg"
+    android:fitsSystemWindows="true">
 
-    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
+    <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/ivBack"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:layout_marginStart="@dimen/spacing_sm"
-        android:layout_marginTop="@dimen/spacing_md"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_sm"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/back"
         android:src="@drawable/ic_arrow_back_line"
+        app:tint="@color/primary_text"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvTitle"
-        style="@style/Text.VoiceLock.titleXL"
+        style="@style/Text.VoiceLock.Home.Brand"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/settings_title_horizontal_inset"
-        android:fontFamily="@font/sora_semibold"
-        android:gravity="start"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:layout_marginEnd="@dimen/spacing_lg"
+        android:accessibilityHeading="true"
         android:text="@string/settings_title"
-        android:textColor="@color/primary_text"
-        android:textSize="@dimen/text_screen_title"
         app:layout_constraintBottom_toBottomOf="@id/ivBack"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/ivBack"
         app:layout_constraintTop_toTopOf="@id/ivBack" />
 
     <androidx.core.widget.NestedScrollView
-        android:paddingTop="@dimen/card_shadow_gutter"
-        android:clipChildren="true"
         android:id="@+id/settingsScroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/spacing_sm"
-        android:clipToPadding="false"
         android:overScrollMode="never"
+        android:paddingTop="@dimen/spacing_md"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ivBack">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:clipToPadding="false"
-            android:clipChildren="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/spacing_lg"
             android:paddingBottom="@dimen/spacing_xxl">
 
-            <!-- Card 1: Notifications, Language -->
-            <TextView
-                android:id="@+id/settingsPreferences"
-                style="@style/Text.VoiceLock.titleS"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:accessibilityHeading="true"
-                android:text="@string/settings_section_preferences"
-                android:layout_marginTop="@dimen/spacing_xs"
-                android:textColor="@color/textSecondary"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:elevation="@dimen/elevation_card"
-                android:id="@+id/cardGeneral"
+                android:id="@+id/settingsPremium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_settings_premium_banner"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:minHeight="@dimen/settings_premium_min_height"
+                android:paddingHorizontal="@dimen/spacing_lg"
+                android:paddingVertical="@dimen/spacing_sm"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/premiumIcon"
+                    android:layout_width="@dimen/settings_premium_art_width"
+                    android:layout_height="@dimen/settings_premium_art_height"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_settings_premium_art"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/premiumTitle"
+                    style="@style/Text.VoiceLock.Home.SectionTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:text="@string/settings_get_premium"
+                    android:textColor="@color/white"
+                    app:layout_constraintBottom_toTopOf="@id/premiumDescription"
+                    app:layout_constraintEnd_toStartOf="@id/premiumIcon"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+                <TextView
+                    android:id="@+id/premiumDescription"
+                    style="@style/Text.VoiceLock.Home.HeroSubtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:text="@string/settings_premium_summary"
+                    android:textColor="@color/white"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/premiumIcon"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/premiumTitle" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/settingsLock"
+                style="@style/Text.VoiceLock.Home.HeroSubtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxl"
+                android:accessibilityHeading="true"
+                android:text="@string/settings_manage_lock"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/settingsPremium" />
+
+            <include
+                android:id="@+id/rowLockVoice"
+                layout="@layout/item_settings_row"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:background="@drawable/bg_settings_card"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/settingsPreferences">
+                app:layout_constraintTop_toBottomOf="@id/settingsLock" />
 
-                <include
-                    android:id="@+id/rowNotifications"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <View
-                    android:id="@+id/dividerGeneral"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:background="@color/border"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/rowNotifications" />
-
-                <include
-                    android:id="@+id/rowLockVoice"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dividerGeneral" />
-
-                <View
-                    android:id="@+id/dividerLockVoice"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:background="@color/border"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/rowLockVoice" />
-
-                <include
-                    android:id="@+id/rowVoiceCommand"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dividerLockVoice" />
-
-                <View
-                    android:id="@+id/dividerVoiceCommand"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:background="@color/border"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/rowVoiceCommand" />
-
-                <include
-                    android:id="@+id/rowLanguage"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dividerVoiceCommand" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Card 2: Rate us, Feedback, Share app -->
-            <TextView
-                android:id="@+id/settingsSupport"
-                style="@style/Text.VoiceLock.titleS"
-                android:layout_width="wrap_content"
+            <include
+                android:id="@+id/rowVoiceLanguage"
+                layout="@layout/item_settings_row"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_md"
-                android:accessibilityHeading="true"
-                android:text="@string/settings_section_support"
-                android:textColor="@color/textSecondary"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardGeneral" />
+                app:layout_constraintTop_toBottomOf="@id/rowLockVoice" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:elevation="@dimen/elevation_card"
-                android:id="@+id/cardSupport"
+            <include
+                android:id="@+id/rowSecurityQuestion"
+                layout="@layout/item_settings_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowVoiceLanguage" />
+
+            <TextView
+                android:id="@+id/settingsOther"
+                style="@style/Text.VoiceLock.Home.HeroSubtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxl"
+                android:accessibilityHeading="true"
+                android:text="@string/settings_other_options"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowSecurityQuestion" />
+
+            <include
+                android:id="@+id/rowLanguage"
+                layout="@layout/item_settings_row"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:background="@drawable/bg_settings_card"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/settingsSupport">
+                app:layout_constraintTop_toBottomOf="@id/settingsOther" />
 
-                <include
-                    android:id="@+id/rowRate"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <View
-                    android:id="@+id/dividerRate"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:background="@color/border"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/rowRate" />
-
-                <include
-                    android:id="@+id/rowFeedback"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dividerRate" />
-
-                <View
-                    android:id="@+id/dividerFeedback"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:background="@color/border"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/rowFeedback" />
-
-                <include
-                    android:id="@+id/rowShare"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dividerFeedback" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Legal links -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:elevation="@dimen/elevation_card"
-                android:id="@+id/cardPrivacy"
+            <include
+                android:id="@+id/rowTheme"
+                layout="@layout/item_settings_row"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_lg"
-                android:background="@drawable/bg_settings_card"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardSupport">
+                app:layout_constraintTop_toBottomOf="@id/rowLanguage" />
 
-                <include
-                    android:id="@+id/rowPrivacy"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+            <include
+                android:id="@+id/rowShare"
+                layout="@layout/item_settings_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowTheme" />
 
-                <View
-                    android:id="@+id/dividerLegal"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginHorizontal="@dimen/spacing_lg"
-                    android:background="@color/border"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/rowPrivacy" />
+            <include
+                android:id="@+id/rowRate"
+                layout="@layout/item_settings_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowShare" />
 
-                <include
-                    android:id="@+id/rowTerms"
-                    layout="@layout/item_settings_row"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/dividerLegal" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            <include
+                android:id="@+id/rowPrivacy"
+                layout="@layout/item_settings_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowRate" />
+
+            <TextView
+                android:id="@+id/settingsVersion"
+                style="@style/Text.VoiceLock.Home.HeroSubtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxl"
+                android:gravity="center"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowPrivacy" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

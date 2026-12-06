@@ -58,13 +58,13 @@ object ThemeWallpaperStore {
     fun getSelectedWallpaperRes(context: Context): Int {
         val wallpaperName = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_WALLPAPER_NAME, null)
-            ?: return R.drawable.bg_home_screen
+            ?: return R.drawable.bg_lock_screen_default
 
         val resolvedId = context.resources.getIdentifier(
             wallpaperName,
             "drawable",
             context.packageName
         )
-        return if (resolvedId != 0) resolvedId else R.drawable.bg_home_screen
+        return if (resolvedId != 0) resolvedId else R.drawable.bg_lock_screen_default
     }
 }

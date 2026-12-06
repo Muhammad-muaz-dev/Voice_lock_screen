@@ -10,6 +10,8 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ads.AdPlacement
+import com.futurecode.voicelockscreen.ads.AdsConfig
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.BottomSheetRecoveryQuestionBinding
 import com.futurecode.voicelockscreen.databinding.FragmentSecurityQuestionBinding
@@ -37,6 +39,9 @@ class SecurityQuestionFragment :
         binding.etAnswer.setText(savedInstanceState?.getString(KEY_ANSWER) ?: prefs.getString(PREF_ANSWER, ""))
         setupActions()
         render()
+        if (AdsConfig.securityQuestionNative) {
+            AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.securityQuestionNative)
+        }
     }
 
     override fun onDestroyView() {
@@ -53,6 +58,9 @@ class SecurityQuestionFragment :
 
     private fun setupActions() {
         binding.btnBack.setOnClickListener { findNavController().popBackStack() }
+        binding.btnSkip.setOnClickListener {
+            if (isVoiceSetup()) continueVoiceSetup() else findNavController().popBackStack()
+        }
         binding.questionField.setOnClickListener { showQuestionSheet() }
         binding.etAnswer.doAfterTextChanged { binding.tvError.isVisible = false }
         binding.btnSave.setOnClickListener { save() }
@@ -83,17 +91,22 @@ class SecurityQuestionFragment :
             .putString(PREF_ANSWER, answer)
             .putBoolean(PREF_READY, true)
             .apply()
-        navigateAfterSave()
+        if (isVoiceSetup()) {
+            continueVoiceSetup()
+        } else {
+            showSetupSuccess(R.string.recovery_question_saved) { findNavController().popBackStack() }
+        }
     }
 
-    private fun navigateAfterSave() {
+    private fun isVoiceSetup(): Boolean =
+        arguments?.getBoolean(ARG_EDITING) != true && SecureVoiceStore.hasPhrase(requireContext())
+
+    private fun continueVoiceSetup() {
         val context = requireContext()
-        when {
-            arguments?.getBoolean(ARG_EDITING) == true || !SecureVoiceStore.hasPhrase(context) ->
-                showSetupSuccess(R.string.recovery_question_saved) { findNavController().popBackStack() }
-            VoiceLockSwitchStore.hasRequiredPermissions(context) ->
-                completeVoiceSetup()
-            else -> findNavController().navigate(R.id.permissionFragment, Bundle().apply {
+        if (VoiceLockSwitchStore.hasRequiredPermissions(context)) {
+            completeVoiceSetup()
+        } else {
+            findNavController().navigate(R.id.permissionFragment, Bundle().apply {
                 putString(PermissionFragment.ARG_TARGET, PermissionFragment.TARGET_COMPLETE)
             })
         }
@@ -181,7 +194,7 @@ class SecurityQuestionFragment :
         const val PREF_QUESTION = "security_question"
         const val PREF_ANSWER = "security_answer"
         private const val PREF_READY = "security_ready"
-        private const val ARG_EDITING = "editing"
+        const val ARG_EDITING = "editing"
         private const val MIN_ANSWER = 3
         private const val DISABLED_ALPHA = 0.45f
     }

@@ -26,7 +26,7 @@
 
         <TextView
             android:id="@+id/successToolbarTitle"
-            style="@style/Text.VoiceLock.Home.SectionTitle"
+            style="@style/Text.VoiceLock.Home.Brand"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_sm"

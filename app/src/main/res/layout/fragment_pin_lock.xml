@@ -9,6 +9,7 @@
     android:id="@+id/pinRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context=".ui.afterlogin.PinLockFragment">
 
     <!-- ===================== Setup flow (system-bar insets applied in code) ===================== -->
@@ -26,29 +27,26 @@
 
         <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
             android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_marginStart="@dimen/spacing_sm"
-            android:layout_marginTop="@dimen/spacing_md"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
-            android:padding="@dimen/spacing_md"
+            app:tint="@color/black"
             android:src="@drawable/ic_arrow_back_line"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tvToolbarTitle"
-            style="@style/Text.VoiceLock.titleXL"
+            style="@style/Text.VoiceLock.Home.Brand"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_sm"
-            android:layout_marginEnd="@dimen/spacing_max"
             android:fontFamily="@font/sora_semibold"
             android:gravity="start"
             android:text="@string/pin_setup_title"
             android:textColor="@color/primary_text"
-            android:textSize="@dimen/text_screen_title"
             app:layout_constraintBottom_toBottomOf="@id/btnBack"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/btnBack"

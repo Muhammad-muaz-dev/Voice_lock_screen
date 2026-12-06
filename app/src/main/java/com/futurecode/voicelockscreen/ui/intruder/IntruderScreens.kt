@@ -21,6 +21,8 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ads.AdPlacement
+import com.futurecode.voicelockscreen.ads.AdsConfig
 import com.futurecode.voicelockscreen.databinding.BottomSheetIntruderOptionsBinding
 import com.futurecode.voicelockscreen.databinding.ItemIntruderOptionBinding
 import com.futurecode.voicelockscreen.databinding.FragmentIntruderOnboardingBinding
@@ -245,6 +247,9 @@ class IntruderSettingsFragment : Fragment(R.layout.fragment_intruder_settings) {
             chooseAlert(binding, voice = false)
         }
         renderChoices(binding)
+        if (AdsConfig.intruderSettingsNative) {
+            AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.intruderSettingsNative)
+        }
     }
 
     private fun bindAction(row: ItemIntruderSettingsRowBinding, title: Int, icon: Int, open: () -> Unit) {

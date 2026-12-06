@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="80dp"
+    android:viewportWidth="96"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="@color/primary_light"
+        android:pathData="M48,5C55,11 66,14 76,16V36C76,51 65,64 48,73C31,64 20,51 20,36V16C30,14 41,11 48,5Z" />
+    <path
+        android:fillColor="@color/primary_dark"
+        android:pathData="M48,10C54,15 64,18 71,20V36C71,49 62,59 48,67C34,59 25,49 25,36V20C32,18 42,15 48,10Z" />
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M48,13C54,17 62,20 68,22V36C68,47 60,57 48,64Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/primaryHighlight"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M21,33C5,40 3,52 15,55C32,59 69,46 82,35C91,27 87,22 76,23" />
+    <path
+        android:fillColor="@color/badge_pro_bg"
+        android:strokeColor="@color/premium_gold"
+        android:strokeWidth="1.2"
+        android:strokeLineJoin="round"
+        android:pathData="M29,27L39,34L48,22L57,34L67,27L63,47H33ZM33,49H63V53H33Z" />
+    <path
+        android:fillColor="@color/premium_gold"
+        android:pathData="M39,36L48,26L57,36L54,46H42Z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M48,18a3,3 0,1 0,0 6a3,3 0,1 0,0 -6zM29,23a2.5,2.5 0,1 0,0 5a2.5,2.5 0,1 0,0 -5zM67,23a2.5,2.5 0,1 0,0 5a2.5,2.5 0,1 0,0 -5z" />
+    <path
+        android:fillColor="@color/badge_pro_bg"
+        android:strokeColor="@color/premium_gold"
+        android:strokeWidth="1.2"
+        android:pathData="M76,48a13,13 0,1 0,0 26a13,13 0,1 0,0 -26z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/primary_dark"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M69,61L81,56V66L69,63ZM70,63L71,67M68,54L84,69" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M13,8L15,13L20,15L15,17L13,22L11,17L6,15L11,13ZM87,39L89,43L93,45L89,47L87,51L85,47L81,45L85,43ZM14,61L16,65L20,67L16,69L14,73L12,69L8,67L12,65Z" />
+</vector>

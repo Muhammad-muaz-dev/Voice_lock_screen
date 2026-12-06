@@ -62,6 +62,16 @@
       "description": "Banner at the bottom of Home",
       "valueType": "BOOLEAN"
     },
+    "native_security_question": {
+      "defaultValue": { "value": "true" },
+      "description": "Native ad below the answer on the Security Question screen",
+      "valueType": "BOOLEAN"
+    },
+    "native_intruder_settings": {
+      "defaultValue": { "value": "true" },
+      "description": "Native ad below the alert options on the Intruder Settings screen",
+      "valueType": "BOOLEAN"
+    },
     "cooldown_inter_enabled": {
       "defaultValue": { "value": "true" },
       "description": "Interstitial on feature clicks and back presses, limited by cooldown",

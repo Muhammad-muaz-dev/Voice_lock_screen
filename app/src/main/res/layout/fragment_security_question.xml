@@ -4,7 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
-
     <ImageView
         android:id="@+id/btnBack"
         android:layout_width="@dimen/spacing_max"
@@ -16,7 +15,21 @@
         android:src="@drawable/ic_arrow_back_line"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
+    <TextView
+        android:id="@+id/btnSkip"
+        style="@style/Text.VoiceLock.buttonL"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/spacing_max"
+        android:layout_marginEnd="@dimen/spacing_sm"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:minWidth="@dimen/spacing_max"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:text="@string/onboarding_skip"
+        android:textColor="@color/primary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
     <androidx.core.widget.NestedScrollView
         android:id="@+id/recoveryScroll"
         android:layout_width="0dp"
@@ -35,13 +48,12 @@
 
             <TextView
                 android:id="@+id/tvToolbarTitle"
-                style="@style/Text.VoiceLock.titleXL"
+                style="@style/Text.VoiceLock.Home.Brand"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/vn_text_set_up_a_security_question"
                 android:textColor="@color/primary_text"
-                android:textSize="@dimen/text_screen_title"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -118,6 +130,7 @@
                 android:padding="@dimen/spacing_lg"
                 android:textColor="@color/primary_text"
                 android:textColorHint="@color/primary"
+                android:textCursorDrawable="@drawable/vn_bg_text_cursor_black"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvQuestion" />
@@ -134,9 +147,18 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/etAnswer" />
+
+            <FrameLayout
+                android:id="@+id/securityQuestionNative"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvError" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
-
     <TextView
         android:id="@+id/btnSave"
         style="@style/Text.VoiceLock.buttonL"

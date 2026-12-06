@@ -699,6 +699,16 @@
     <string name="settings_premium_description">Unlock all app features &amp; more</string>
     <string name="settings_rate_description">Rate our app on the app store</string>
     <string name="settings_section_preferences">Preferences</string>
+    <string name="settings_get_premium">Get Premium!</string>
+    <string name="settings_premium_summary">Enjoy an ad-free experience and premium features</string>
+    <string name="settings_disable_voice_lock">Disable Voice Lock</string>
+    <string name="settings_manage_security_questions">Manage Security Questions</string>
+    <string name="settings_manage_lock">Manage Lock System</string>
+    <string name="settings_other_options">Other Options</string>
+    <string name="settings_voice_language">Change Voice Language</string>
+    <string name="settings_app_language">App Language</string>
+    <string name="settings_change_theme">Change Theme</string>
+    <string name="settings_version">Version %1$s</string>
     <string name="settings_section_support">Support &amp; privacy</string>
     <string name="settings_terms_of_service">Terms of Service</string>
     <string name="settings_terms_unavailable">Terms of Service are unavailable right now.</string>

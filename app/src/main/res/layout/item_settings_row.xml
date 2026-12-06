@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One settings row: outline icon, title and an optional trailing switch. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:minHeight="64dp"
+    android:minHeight="@dimen/settings_row_min_height"
     android:paddingVertical="@dimen/spacing_xs"
-    android:paddingStart="@dimen/spacing_lg"
-    android:paddingEnd="@dimen/spacing_lg">
+    android:paddingStart="@dimen/spacing_md"
+    android:paddingEnd="@dimen/spacing_sm">
 
     <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
         android:id="@+id/ivIcon"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="@drawable/bg_credential_info"
+        android:layout_width="@dimen/spacing_huge"
+        android:layout_height="@dimen/spacing_huge"
+        android:background="@drawable/bg_settings_icon_ring"
         android:padding="@dimen/spacing_sm"
         android:importantForAccessibility="no"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -25,43 +24,46 @@
 
     <TextView
         android:id="@+id/tvTitle"
-        style="@style/Text.VoiceLock.bodyL"
+        style="@style/Text.VoiceLock.Home.VoiceTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginStart="@dimen/spacing_md"
         android:layout_marginEnd="@dimen/spacing_sm"
-        android:fontFamily="@font/sora_medium"
-        android:textColor="@color/primary_text"
-        android:textSize="@dimen/text_titleS"
+        android:ellipsize="end"
+        android:maxLines="1"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/trailingStart"
         app:layout_constraintStart_toEndOf="@id/ivIcon"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="@string/settings_notifications" />
 
-    <com.google.android.material.materialswitch.MaterialSwitch
-        android:id="@+id/switchRow"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minWidth="48dp"
-        android:minHeight="48dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:thumbTint="@drawable/selector_permission_thumb_card"
-        app:trackDecorationTint="@android:color/transparent"
-        app:trackTint="@drawable/selector_permission_track_card"
-        tools:visibility="visible" />
-
-    <com.futurecode.voicelockscreen.ui.view.BrandGradientImageView
+    <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivChevron"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="@dimen/spacing_lg"
+        android:layout_height="@dimen/spacing_lg"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_chevron_right"
+        app:tint="@color/primary_text"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvValue"
+        style="@style/Text.VoiceLock.Home.HeroSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/spacing_sm"
+        android:background="@drawable/bg_settings_value"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:maxWidth="@dimen/settings_value_max_width"
+        android:paddingHorizontal="@dimen/spacing_sm"
+        android:paddingVertical="@dimen/spacing_xs"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/ivChevron"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.constraintlayout.widget.Barrier
@@ -70,5 +72,5 @@
         android:layout_height="wrap_content"
         app:barrierAllowsGoneWidgets="false"
         app:barrierDirection="start"
-        app:constraint_referenced_ids="switchRow,ivChevron" />
+        app:constraint_referenced_ids="ivChevron,tvValue" />
 </androidx.constraintlayout.widget.ConstraintLayout>

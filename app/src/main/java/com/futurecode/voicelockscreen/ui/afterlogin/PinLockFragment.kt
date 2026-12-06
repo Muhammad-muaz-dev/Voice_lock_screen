@@ -96,7 +96,7 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
     private fun setupMenu() {
         bindOption(
             binding.cardPinSetup,
-            R.drawable.ic_pin,
+            R.drawable.ic_home_proto_pin,
             R.string.pin_setup_title,
             R.string.pin_setup_card_desc,
             R.string.pin_setup_now

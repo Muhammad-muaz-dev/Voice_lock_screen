@@ -17,17 +17,16 @@
         android:scaleType="centerCrop"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:src="@drawable/ic_pin" />
+        tools:src="@drawable/ic_home_proto_pin" />
 
     <TextView
         android:id="@+id/tvOptionTitle"
-        style="@style/Text.VoiceLock.titleXL"
+        style="@style/Text.VoiceLock.Home.SectionTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/spacing_md"
         android:fontFamily="@font/sora_semibold"
         android:textColor="@color/primary_text"
-        android:textSize="@dimen/text_card_title"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/ivOptionIcon"
         app:layout_constraintTop_toTopOf="parent"
@@ -35,7 +34,7 @@
 
     <TextView
         android:id="@+id/tvOptionDesc"
-        style="@style/Text.VoiceLock.bodyM"
+        style="@style/Text.VoiceLock.Home.SmartSubtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/spacing_xs"

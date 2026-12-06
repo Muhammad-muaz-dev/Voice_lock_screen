@@ -41,6 +41,8 @@ Field meaning:
 | `onboarding_enabled` | bool | true | Onboarding on first launch |
 | `onboarding_page_1_enabled` … `onboarding_page_4_enabled` | bool | true | Individual onboarding pages |
 | `home_banner_enabled` | bool | true | Banner at the bottom of Home |
+| `native_security_question` | bool | true | Native ad below the answer on the Security Question screen |
+| `native_intruder_settings` | bool | true | Native ad below the alert options on the Intruder Settings screen |
 | `cooldown_inter_enabled` | bool | true | Cooldown interstitial |
 | `inter_cooldown_seconds` | number | 30 | Minimum time between full-screen ads |
 

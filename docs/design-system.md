@@ -37,6 +37,8 @@ Every app screen canvas uses `bg`, matching the Home background. Standard cards,
 choice rows, and shared sheet panels use `surface`, matching the Home method cards.
 Selected wallpapers, user photos, and live camera imagery remain content inside
 their screens; they do not replace the app canvas color.
+The lock screen uses a black canvas by default, with selected wallpapers and
+custom photos rendered over it.
 
 ## Typography
 
@@ -102,6 +104,10 @@ icon, Home typography, a primary pill button, and a secondary text action.
 The shared success screen centers a static green seal and the next action.
 Its bottom native ad stacks media, attribution and headline, and a full-width
 CTA. Ad eligibility follows the existing account settings.
+
+Settings uses the Home title and row typography, a violet premium banner,
+and flat rows with circular icon surfaces. Language and theme values appear
+in compact pills at the end of their rows.
 
 For any shared-token change, check its consumers across Home, setup, settings,
 themes, premium, camera, lock, onboarding, and intruder-selfie screens. Update

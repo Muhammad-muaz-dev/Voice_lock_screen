@@ -1,18 +1,16 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
-import android.Manifest
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.core.app.NotificationManagerCompat
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
+import com.futurecode.voicelockscreen.BuildConfig
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.FragmentSettingBinding
@@ -22,70 +20,87 @@ import com.futurecode.voicelockscreen.ui.prelogin.LanguageFragment
 import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecureVoiceStore
 import com.futurecode.voicelockscreen.service.LockService
-import com.futurecode.voicelockscreen.utils.LockPermissionHelper
+import com.futurecode.voicelockscreen.utils.ThemeWallpaperStore
+import com.futurecode.voicelockscreen.utils.VoiceLanguagePicker
+import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
+import java.util.Locale
 
-/** Settings: Notifications + Language, Rate us / Feedback / Share app, Privacy policy. */
 class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBinding::inflate) {
-
-    private val notificationPermission = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (!granted) openNotificationSettings()
-        renderNotificationToggle()
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         VoiceLockUi.lightStatusBar(this)
         binding.ivBack.setOnClickListener { findNavController().popBackStack() }
+        binding.settingsPremium.isVisible = !prefManager.isPro
+        binding.settingsPremium.setOnClickListener { findNavController().navigate(R.id.premiumFragment) }
+        binding.settingsVersion.text = getString(R.string.settings_version, BuildConfig.VERSION_NAME)
         setupRows()
     }
 
     override fun onResume() {
         super.onResume()
-        renderNotificationToggle()
-        renderLockVoiceToggle()
+        renderLockVoiceAction()
+        renderSettingsValues()
     }
 
     private fun setupRows() {
-        bindRow(binding.rowNotifications, R.drawable.ic_settings_bell, R.string.settings_notifications) {
-            onNotificationsTapped()
+        bindRow(binding.rowLockVoice, R.drawable.ic_settings_disable_lock, R.string.home_voice_title) {
+            onLockVoiceTapped()
         }
-        binding.rowNotifications.switchRow.isVisible = true
-        binding.rowNotifications.ivChevron.isVisible = false
-        binding.rowNotifications.switchRow.contentDescription = getString(R.string.settings_notifications)
-        binding.rowNotifications.switchRow.setOnClickListener { onNotificationsTapped() }
+        binding.rowLockVoice.ivChevron.visibility = View.INVISIBLE
 
-        bindRow(binding.rowLockVoice, R.drawable.ic_settings_mic, R.string.home_voice_title) { onLockVoiceTapped() }
-        binding.rowLockVoice.switchRow.isVisible = true
-        binding.rowLockVoice.ivChevron.isVisible = false
-        binding.rowLockVoice.switchRow.contentDescription = getString(R.string.home_voice_title)
-        binding.rowLockVoice.switchRow.setOnClickListener { onLockVoiceTapped() }
-
-        bindRow(binding.rowVoiceCommand, R.drawable.ic_camera_reset, R.string.change_voice_command) {
-            findNavController().navigate(R.id.voiceSetupFragment)
+        bindRow(binding.rowVoiceLanguage, R.drawable.ic_settings_mic, R.string.settings_voice_language) {
+            VoiceLanguagePicker.show(requireContext(), ::renderSettingsValues)
         }
-        bindRow(binding.rowLanguage, R.drawable.ic_settings_translate, R.string.settings_language) {
+        bindRow(binding.rowSecurityQuestion, R.drawable.ic_security_question, R.string.settings_manage_security_questions) {
+            findNavController().navigate(
+                R.id.securityQuestionFragment,
+                Bundle().apply { putBoolean(SecurityQuestionFragment.ARG_EDITING, true) }
+            )
+        }
+        bindRow(binding.rowLanguage, R.drawable.ic_settings_translate, R.string.settings_app_language) {
             findNavController().navigate(
                 R.id.languageFragment,
                 Bundle().apply { putBoolean(LanguageFragment.ARG_RETURN_TO_SETTINGS, true) }
             )
         }
+        bindRow(binding.rowTheme, R.drawable.ic_settings_palette, R.string.settings_change_theme) {
+            findNavController().navigate(R.id.themesFragment)
+        }
         bindRow(binding.rowRate, R.drawable.ic_settings_star, R.string.settings_rate_us) {
             VoiceLockUi.showRate(requireContext(), onNotReally = { sendFeedback() }, onLoveIt = { openStore() })
         }
-        bindRow(binding.rowFeedback, R.drawable.ic_settings_feedback, R.string.settings_feedback) { sendFeedback() }
         bindRow(binding.rowShare, R.drawable.ic_settings_share, R.string.settings_share_app) { shareApp() }
         bindRow(binding.rowPrivacy, R.drawable.ic_settings_privacy, R.string.settings_privacy_policy) { openPrivacyPolicy() }
-        bindRow(binding.rowTerms, R.drawable.vn_ic_note, R.string.settings_terms_of_service) {
-            val uri = Uri.parse(prefManager.termsOfService.trim())
-            if (uri.scheme !in listOf("https", "http") || uri.host.isNullOrBlank()) {
-                Toast.makeText(requireContext(), R.string.settings_terms_unavailable, Toast.LENGTH_SHORT).show()
-            } else {
-                openIntent(Intent(Intent.ACTION_VIEW, uri), getString(R.string.no_app_found))
-            }
+        listOf(binding.rowShare, binding.rowRate, binding.rowPrivacy).forEach {
+            it.ivChevron.setImageResource(R.drawable.ic_settings_external)
         }
+    }
+
+    private fun renderSettingsValues() {
+        val screen = bindingOrNull ?: return
+        val context = requireContext()
+        val displayLocale = resources.configuration.locales[0]
+        val appLanguage = AppCompatDelegate.getApplicationLocales()[0] ?: displayLocale
+        val usingDefaultWallpaper = VoiceLockFeatureStore.customThemeUri(context) == null &&
+            ThemeWallpaperStore.getSelectedWallpaperRes(context) == R.drawable.bg_lock_screen_default
+        screen.rowVoiceLanguage.showValue(
+            Locale.forLanguageTag(VoiceLanguagePicker.selected(context)).getDisplayLanguage(displayLocale)
+                .replaceFirstChar { it.titlecase(displayLocale) }
+        )
+        screen.rowLanguage.showValue(
+            appLanguage.getDisplayLanguage(displayLocale)
+                .replaceFirstChar { it.titlecase(displayLocale) }
+        )
+        screen.rowTheme.showValue(
+            getString(if (usingDefaultWallpaper) R.string.language_system_default else R.string.theme_applied)
+        )
+    }
+
+    private fun ItemSettingsRowBinding.showValue(value: String) {
+        tvValue.text = value
+        tvValue.isVisible = value.isNotBlank()
     }
 
     private fun bindRow(row: ItemSettingsRowBinding, @DrawableRes icon: Int, @StringRes title: Int, action: () -> Unit) {
@@ -96,9 +111,12 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
 
     // region Lock screen by voice
 
-    private fun renderLockVoiceToggle() {
+    private fun renderLockVoiceAction() {
         val row = bindingOrNull?.rowLockVoice ?: return
-        row.switchRow.isChecked = VoiceLockSwitchStore.isUnlockEffective(requireContext())
+        val enabled = VoiceLockSwitchStore.isUnlockEffective(requireContext())
+        row.tvTitle.setText(
+            if (enabled) R.string.settings_disable_voice_lock else R.string.enable_voice_lock_title
+        )
     }
 
     private fun onLockVoiceTapped() {
@@ -114,36 +132,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
             )
             else -> LockService.startIfNeeded(context)
         }
-        renderLockVoiceToggle()
-    }
-
-    // endregion
-
-    // region Notifications
-
-    private fun notificationsEnabled(): Boolean =
-        LockPermissionHelper.hasNotificationPermission(requireContext()) &&
-            NotificationManagerCompat.from(requireContext()).areNotificationsEnabled()
-
-    private fun renderNotificationToggle() {
-        val row = bindingOrNull?.rowNotifications ?: return
-        row.switchRow.isChecked = notificationsEnabled()
-    }
-
-    private fun onNotificationsTapped() {
-        val needsRuntimePermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            !LockPermissionHelper.hasNotificationPermission(requireContext())
-        if (needsRuntimePermission) {
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-        } else {
-            // Turning notifications on or off after that happens in the system settings.
-            openNotificationSettings()
-        }
-        renderNotificationToggle()
-    }
-
-    private fun openNotificationSettings() {
-        openIntent(LockPermissionHelper.appNotificationSettingsIntent(requireContext()), getString(R.string.no_app_found))
+        renderLockVoiceAction()
     }
 
     // endregion

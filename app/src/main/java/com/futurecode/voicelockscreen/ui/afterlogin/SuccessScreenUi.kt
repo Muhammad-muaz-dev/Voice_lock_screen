@@ -1,13 +1,18 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
-import android.graphics.drawable.ColorDrawable
+import android.graphics.Color
+import android.os.Build
+import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.view.WindowManager
 import androidx.activity.ComponentDialog
 import androidx.annotation.StringRes
-import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -18,6 +23,7 @@ import com.futurecode.voicelockscreen.ads.AdPlacement
 import com.futurecode.voicelockscreen.ads.AdsConfig
 import com.futurecode.voicelockscreen.databinding.ViewSuccessPageBinding
 import com.futurecode.voicelockscreen.service.LockService
+import com.futurecode.voicelockscreen.utils.SystemBars
 
 internal fun Fragment.showSetupSuccess(
     @StringRes title: Int,
@@ -34,9 +40,10 @@ internal fun Fragment.showSetupSuccess(
     val owner = viewLifecycleOwner
     val entry = findNavController().currentBackStackEntry
     val page = ViewSuccessPageBinding.inflate(layoutInflater)
-    val dialog = ComponentDialog(requireContext())
+    val dialog = ComponentDialog(requireContext(), R.style.Theme_VoiceLockScreen)
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
     dialog.setContentView(page.root)
+    dialog.window?.configureSuccessWindow(page.root)
     dialog.setCanceledOnTouchOutside(false)
     sourceView.setTag(R.id.successMark, dialog)
 
@@ -75,24 +82,44 @@ internal fun Fragment.showSetupSuccess(
     }
 
     dialog.show()
-    dialog.window?.let { window ->
-        val background = ContextCompat.getColor(requireContext(), R.color.bg)
-        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        window.setBackgroundDrawable(ColorDrawable(background))
-        window.statusBarColor = background
-        window.navigationBarColor = background
-        window.setWindowAnimations(0)
-        WindowCompat.getInsetsController(window, page.root).apply {
-            isAppearanceLightStatusBars = true
-            isAppearanceLightNavigationBars = true
-        }
-    }
+    dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+    SystemBars.hide(dialog)
+    ViewCompat.requestApplyInsets(page.root)
     AdPlacement.loadAndShowNative(
         dialog,
         page.successNativeAd,
         R.layout.layout_native_ad_success,
         R.layout.layout_native_ad_shimmer_success
     )
+}
+
+@Suppress("DEPRECATION")
+private fun Window.configureSuccessWindow(root: View) {
+    clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+    setWindowAnimations(0)
+    WindowCompat.setDecorFitsSystemWindows(this, false)
+    statusBarColor = Color.TRANSPARENT
+    navigationBarColor = Color.TRANSPARENT
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        isStatusBarContrastEnforced = false
+        isNavigationBarContrastEnforced = false
+    }
+    WindowCompat.getInsetsController(this, root).apply {
+        isAppearanceLightStatusBars = true
+        isAppearanceLightNavigationBars = true
+    }
+    ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+        val safeArea = insets.getInsets(
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        )
+        view.updatePadding(
+            left = safeArea.left,
+            top = safeArea.top,
+            right = safeArea.right,
+            bottom = safeArea.bottom
+        )
+        insets
+    }
 }
 
 internal fun Fragment.completeVoiceSetup() {

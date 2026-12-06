@@ -171,4 +171,9 @@
     <dimen name="setup_success_mark_size">80dp</dimen>
     <dimen name="setup_success_ad_media_height">128dp</dimen>
     <dimen name="native_ad_language_media_size">140dp</dimen>
+    <dimen name="settings_value_max_width">104dp</dimen>
+    <dimen name="settings_row_min_height">60dp</dimen>
+    <dimen name="settings_premium_min_height">96dp</dimen>
+    <dimen name="settings_premium_art_width">96dp</dimen>
+    <dimen name="settings_premium_art_height">80dp</dimen>
 </resources>
