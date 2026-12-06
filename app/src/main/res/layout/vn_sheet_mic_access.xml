@@ -2,7 +2,14 @@
 <androidx.constraintlayout.widget.ConstraintLayout android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content"
  
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="bottom|center" android:id="@+id/ivThumb" android:layout_width="@dimen/vn_dp_98" android:layout_height="@dimen/vn_dp_98" android:layout_marginBottom="@dimen/mic_access_hero_overlap_offset" android:src="@drawable/vn_ic_microphone_permission" android:translationZ="@dimen/vn_dp_10" app:layout_constraintBottom_toTopOf="@+id/cl" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_gravity="bottom|center"
+        android:id="@+id/ivThumb"
+        android:layout_width="@dimen/vn_dp_98"
+        android:layout_height="@dimen/vn_dp_98"
+        android:layout_marginBottom="@dimen/mic_access_hero_overlap_offset"
+        android:src="@drawable/vn_ic_microphone_permission"
+        android:translationZ="@dimen/vn_dp_10" app:layout_constraintBottom_toTopOf="@+id/cl" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
     <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/cl" android:background="@drawable/vn_bg_bottom_sheet_dialog" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
         <TextView style="@style/VN.Headline_XSM_Medium" android:textColor="@color/vn_neutral01" android:gravity="center" android:id="@+id/text_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_xxl" android:layout_marginTop="@dimen/permission_sheet_hero_top_spacing" android:layout_marginRight="@dimen/spacing_xxl" android:text="@string/vn_text_microphone_access" android:layout_marginHorizontal="@dimen/spacing_xxl" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
         <TextView style="@style/VN.Text_MD_Regular" android:textColor="@color/vn_neutral05" android:gravity="center" android:id="@+id/tv_desc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_xxl" android:layout_marginTop="@dimen/spacing_sm" android:layout_marginRight="@dimen/spacing_xxl" android:text="@string/vn_text_microphone_permission_desc" android:layout_marginHorizontal="@dimen/spacing_xxl" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/text_title" />
