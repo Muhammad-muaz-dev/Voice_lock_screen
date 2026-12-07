@@ -71,7 +71,7 @@
 
         <TextView
             android:id="@+id/cameraStatus"
-            style="@style/Text.VoiceLock.bodyM"
+            style="@style/Text.VoiceLock.Home.Status"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/spacing_lg"
@@ -85,12 +85,11 @@
 
         <TextView
             android:id="@+id/cameraPhoto"
-            style="@style/Text.VoiceLock.buttonS"
+            style="@style/Text.VoiceLock.Home.MethodLabel"
             android:layout_width="88dp"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/spacing_max"
             android:gravity="center"
-            android:fontFamily="@font/sora_semibold"
             android:text="@string/voice_camera_photo"
             android:textColor="@color/white"
             android:background="@drawable/bg_voice_camera_mode"
@@ -105,12 +104,11 @@
 
         <TextView
             android:id="@+id/cameraVideo"
-            style="@style/Text.VoiceLock.buttonS"
+            style="@style/Text.VoiceLock.Home.MethodLabel"
             android:layout_width="88dp"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/spacing_max"
             android:gravity="center"
-            android:fontFamily="@font/sora_semibold"
             android:text="@string/voice_camera_video"
             android:textColor="@color/white"
             android:background="@drawable/bg_voice_camera_mode"

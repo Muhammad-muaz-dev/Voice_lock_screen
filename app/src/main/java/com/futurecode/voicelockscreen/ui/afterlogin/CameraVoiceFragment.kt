@@ -47,15 +47,15 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
- * Open Camera by Voice: permissions -> confirm voice (2 recordings) -> how it works
+ * Open Camera by Voice: confirm voice (2 recordings) -> permissions -> how it works
  * -> main ON/OFF toggle (with first-run coach mark) -> all set.
  */
 class CameraVoiceFragment :
     BaseFragment<FragmentCameraVoiceBinding>(FragmentCameraVoiceBinding::inflate) {
 
-    private enum class Step { PERMISSIONS, RECORD, HOW_IT_WORKS, MAIN }
+    private enum class Step { RECORD, PERMISSIONS, HOW_IT_WORKS, MAIN }
 
-    private var step = Step.PERMISSIONS
+    private var step = Step.RECORD
     private var recordings = 0
     private var listening = false
     /** Where back goes for screens opened from the main screen (help, reset, all set). */
@@ -139,16 +139,21 @@ class CameraVoiceFragment :
 
     private fun restoreState(savedInstanceState: Bundle?) {
         if (savedInstanceState != null) {
-            step = Step.valueOf(savedInstanceState.getString(KEY_STEP, Step.PERMISSIONS.name))
+            step = Step.valueOf(savedInstanceState.getString(KEY_STEP, Step.RECORD.name))
             recordings = savedInstanceState.getInt(KEY_RECORDINGS)
             returnToMain = savedInstanceState.getBoolean(KEY_RETURN_TO_MAIN)
+            if (step == Step.PERMISSIONS && !VoiceLockFeatureStore.isCameraVoiceReady(requireContext())) {
+                step = Step.RECORD
+            } else if (step == Step.RECORD && recordings >= REQUIRED_RECORDINGS) {
+                step = stepAfterRecording()
+            }
             return
         }
         val context = requireContext()
         step = when {
-            VoiceLockFeatureStore.isCameraVoiceReady(context) -> Step.MAIN
+            !VoiceLockFeatureStore.isCameraVoiceReady(context) -> Step.RECORD
             !hasAllPermissions() -> Step.PERMISSIONS
-            else -> Step.RECORD
+            else -> Step.MAIN
         }
     }
 
@@ -237,8 +242,7 @@ class CameraVoiceFragment :
             !hasPermission(Manifest.permission.CAMERA) -> requestCameraPermission()
             !hasPermission(Manifest.permission.RECORD_AUDIO) -> requestMicrophonePermission()
             !LockPermissionHelper.hasOverlayPermission(context) -> requestOverlayPermission()
-            VoiceLockFeatureStore.isCameraVoiceReady(context) -> goTo(Step.MAIN)
-            else -> goTo(Step.RECORD)
+            else -> goTo(if (returnToMain) Step.MAIN else Step.HOW_IT_WORKS)
         }
     }
 
@@ -420,7 +424,7 @@ class CameraVoiceFragment :
             VoiceLockFeatureStore.setCameraVoiceReady(requireContext(), true)
             binding.progressRing.setProgress(1f, animate = false)
             binding.progressRing.postDelayed({
-                if (bindingOrNull != null && step == Step.RECORD) goTo(Step.HOW_IT_WORKS)
+                if (bindingOrNull != null && step == Step.RECORD) goTo(stepAfterRecording())
             }, RECORD_DONE_MS)
         } else {
             renderRecording(animate = true)
@@ -430,6 +434,8 @@ class CameraVoiceFragment :
     // endregion
 
     // region Rendering
+
+    private fun stepAfterRecording() = if (hasAllPermissions()) Step.HOW_IT_WORKS else Step.PERMISSIONS
 
     private fun goTo(next: Step) {
         step = next

@@ -12,10 +12,9 @@
 
     <TextView
         android:id="@+id/tvCommand"
-        style="@style/Text.VoiceLock.bodyM"
+        style="@style/Text.VoiceLock.Home.HeroSubtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/sora_regular"
         android:paddingVertical="@dimen/spacing_md"
         android:textColor="@color/textSecondary"
         app:layout_constraintBottom_toBottomOf="parent"

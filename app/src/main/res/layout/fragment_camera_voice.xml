@@ -32,16 +32,13 @@
 
     <TextView
         android:id="@+id/tvTitle"
-        style="@style/Text.VoiceLock.titleXL"
+        style="@style/Text.VoiceLock.Home.Brand"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/spacing_md"
         android:layout_marginEnd="@dimen/spacing_lg"
-        android:fontFamily="@font/sora_medium"
-        android:includeFontPadding="false"
         android:maxLines="2"
         android:textColor="@color/primary_text"
-        android:textSize="@dimen/text_screen_title"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/btnBack"
@@ -159,12 +156,11 @@
 
                         <TextView
                             android:id="@+id/tvCameraPermissionTitle"
-                            style="@style/Text.VoiceLock.titleS"
+                            style="@style/Text.VoiceLock.Home.SmartTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/spacing_md"
                             android:layout_marginEnd="@dimen/spacing_sm"
-                            android:fontFamily="@font/sora_medium"
                             android:text="@string/camera_access"
                             android:textColor="@color/primary_text"
                             app:layout_constraintBottom_toTopOf="@id/tvCameraPermissionDesc"
@@ -175,11 +171,10 @@
 
                         <TextView
                             android:id="@+id/tvCameraPermissionDesc"
-                            style="@style/Text.VoiceLock.bodyS"
+                            style="@style/Text.VoiceLock.Home.SmartSubtitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xs"
-                            android:fontFamily="@font/sora_regular"
                             android:text="@string/camera_access_row_desc"
                             android:textColor="@color/textSecondary"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -233,12 +228,11 @@
 
                         <TextView
                             android:id="@+id/tvMicrophonePermissionTitle"
-                            style="@style/Text.VoiceLock.titleS"
+                            style="@style/Text.VoiceLock.Home.SmartTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/spacing_md"
                             android:layout_marginEnd="@dimen/spacing_sm"
-                            android:fontFamily="@font/sora_medium"
                             android:text="@string/microphone_access"
                             android:textColor="@color/primary_text"
                             app:layout_constraintBottom_toTopOf="@id/tvMicrophonePermissionDesc"
@@ -249,11 +243,10 @@
 
                         <TextView
                             android:id="@+id/tvMicrophonePermissionDesc"
-                            style="@style/Text.VoiceLock.bodyS"
+                            style="@style/Text.VoiceLock.Home.SmartSubtitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xs"
-                            android:fontFamily="@font/sora_regular"
                             android:text="@string/camera_microphone_access_desc"
                             android:textColor="@color/textSecondary"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -308,12 +301,11 @@
 
                         <TextView
                             android:id="@+id/tvDisplayPermissionTitle"
-                            style="@style/Text.VoiceLock.titleS"
+                            style="@style/Text.VoiceLock.Home.SmartTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/spacing_md"
                             android:layout_marginEnd="@dimen/spacing_sm"
-                            android:fontFamily="@font/sora_medium"
                             android:text="@string/display_over_other_apps"
                             android:textColor="@color/primary_text"
                             app:layout_constraintBottom_toTopOf="@id/tvDisplayPermissionDesc"
@@ -324,11 +316,10 @@
 
                         <TextView
                             android:id="@+id/tvDisplayPermissionDesc"
-                            style="@style/Text.VoiceLock.bodyS"
+                            style="@style/Text.VoiceLock.Home.SmartSubtitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xs"
-                            android:fontFamily="@font/sora_regular"
                             android:text="@string/camera_display_access_desc"
                             android:textColor="@color/textSecondary"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -380,10 +371,9 @@
 
                     <TextView
                         android:id="@+id/tvPrompt"
-                        style="@style/Text.VoiceLock.bodyM"
+                        style="@style/Text.VoiceLock.Home.HeroSubtitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sora_regular"
                         android:textColor="@color/textSecondary"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@id/btnHearPhrase"
@@ -417,12 +407,10 @@
 
                 <TextView
                     android:id="@+id/tvRecordingTitle"
-                    style="@style/Text.VoiceLock.titleL"
-                    android:textSize="@dimen/text_screen_title"
+                    style="@style/Text.VoiceLock.Home.HeroTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xxl"
-                    android:fontFamily="@font/sora_semibold"
                     android:gravity="center"
                     android:textColor="@color/primary_text"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -432,11 +420,10 @@
 
                 <TextView
                     android:id="@+id/tvRecordingDescription"
-                    style="@style/Text.VoiceLock.bodyM"
+                    style="@style/Text.VoiceLock.Home.HeroSubtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
-                    android:fontFamily="@font/sora_medium"
                     android:gravity="center"
                     android:textColor="@color/textSecondary"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -463,11 +450,10 @@
 
                 <TextView
                     android:id="@+id/tvHowDescription"
-                    style="@style/Text.VoiceLock.bodyL"
+                    style="@style/Text.VoiceLock.Home.HeroSubtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/spacing_xxxl"
-                    android:fontFamily="@font/sora_regular"
                     android:gravity="center"
                     android:text="@string/camera_how_description"
                     android:textColor="@color/textSecondary"
@@ -490,11 +476,10 @@
 
                     <TextView
                         android:id="@+id/tvStepOneBadge"
-                        style="@style/Text.VoiceLock.buttonS"
+                        style="@style/Text.VoiceLock.Home.MethodLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:background="@drawable/bg_camera_step_pill"
-                        android:fontFamily="@font/sora_semibold"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/spacing_md"
                         android:text="@string/camera_step_one"
@@ -505,13 +490,12 @@
 
                     <TextView
                         android:id="@+id/btnHearWake"
-                        style="@style/Text.VoiceLock.bodyM"
+                        style="@style/Text.VoiceLock.Home.MethodLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:background="@drawable/bg_camera_hear_pill"
                         android:drawableEnd="@drawable/ic_camera_speaker"
                         android:drawablePadding="@dimen/spacing_sm"
-                        android:fontFamily="@font/sora_medium"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/spacing_lg"
                         android:text="@string/tap_to_hear"
@@ -521,12 +505,10 @@
 
                     <TextView
                         android:id="@+id/tvWakeTitle"
-                        style="@style/Text.VoiceLock.titleS"
-                        android:textSize="@dimen/text_screen_title"
+                        style="@style/Text.VoiceLock.Home.SectionTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_lg"
-                        android:fontFamily="@font/sora_bold"
                         android:text="@string/camera_wake_heading"
                         android:textColor="@color/primary_text"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -535,11 +517,10 @@
 
                     <TextView
                         android:id="@+id/tvWakeDescription"
-                        style="@style/Text.VoiceLock.bodyM"
+                        style="@style/Text.VoiceLock.Home.HeroSubtitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
-                        android:fontFamily="@font/sora_regular"
                         android:textColor="@color/textSecondary"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -563,11 +544,10 @@
 
                     <TextView
                         android:id="@+id/tvStepTwoBadge"
-                        style="@style/Text.VoiceLock.buttonS"
+                        style="@style/Text.VoiceLock.Home.MethodLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:background="@drawable/bg_camera_step_pill"
-                        android:fontFamily="@font/sora_semibold"
                         android:gravity="center"
                         android:paddingHorizontal="@dimen/spacing_md"
                         android:text="@string/camera_step_two"
@@ -577,11 +557,10 @@
 
                     <TextView
                         android:id="@+id/tvCommandsHeading"
-                        style="@style/Text.VoiceLock.titleS"
+                        style="@style/Text.VoiceLock.Home.SectionTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/spacing_md"
-                        android:fontFamily="@font/sora_bold"
                         android:text="@string/camera_give_command"
                         android:textColor="@color/primary_text"
                         app:layout_constraintBottom_toBottomOf="@id/tvStepTwoBadge"
@@ -601,11 +580,10 @@
 
                     <TextView
                         android:id="@+id/tvPhotoMode"
-                        style="@style/Text.VoiceLock.titleS"
+                        style="@style/Text.VoiceLock.Home.SmartTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/spacing_md"
-                        android:fontFamily="@font/sora_bold"
                         android:text="@string/camera_photo_mode"
                         android:textColor="@color/primary_text"
                         app:layout_constraintBottom_toBottomOf="@id/ivPhotoMode"
@@ -645,11 +623,10 @@
 
                     <TextView
                         android:id="@+id/tvVideoMode"
-                        style="@style/Text.VoiceLock.titleS"
+                        style="@style/Text.VoiceLock.Home.SmartTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/spacing_md"
-                        android:fontFamily="@font/sora_bold"
                         android:text="@string/camera_video_mode"
                         android:textColor="@color/primary_text"
                         app:layout_constraintBottom_toBottomOf="@id/ivVideoMode"
@@ -718,27 +695,24 @@
 
                 <TextView
                     android:id="@+id/tvMainTitle"
-                    style="@style/Text.VoiceLock.titleXL"
+                    style="@style/Text.VoiceLock.Home.HeroTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_lg"
-                    android:fontFamily="@font/sora_medium"
                     android:gravity="center"
                     android:text="@string/open_camera_by_voice"
                     android:textColor="@color/primary_text"
-                    android:textSize="@dimen/text_screen_title"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/mainHero" />
 
                 <TextView
                     android:id="@+id/tvMainDescription"
-                    style="@style/Text.VoiceLock.bodyL"
+                    style="@style/Text.VoiceLock.Home.HeroSubtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
                     android:layout_marginHorizontal="@dimen/spacing_sm"
-                    android:fontFamily="@font/sora_regular"
                     android:gravity="center"
                     android:text="@string/camera_main_description"
                     android:textColor="@color/textSecondary"
@@ -778,14 +752,12 @@
 
             <TextView
                 android:id="@+id/tvRecordPrompt"
-                style="@style/Text.VoiceLock.titleL"
+                style="@style/Text.VoiceLock.Home.SectionTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/spacing_lg"
-                android:fontFamily="@font/sora_regular"
                 android:gravity="center"
                 android:textColor="@color/textSecondary"
-                android:textSize="@dimen/text_screen_title"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -819,16 +791,14 @@
 
             <TextView
                 android:id="@+id/tvRecordHint"
-                style="@style/Text.VoiceLock.titleL"
+                style="@style/Text.VoiceLock.Home.VoiceTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/spacing_lg"
                 android:layout_marginTop="@dimen/spacing_xl"
-                android:fontFamily="@font/sora_medium"
                 android:gravity="center"
                 android:text="@string/tap_to_record"
                 android:textColor="@color/textSecondary"
-                android:textSize="@dimen/text_screen_title"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -873,13 +843,11 @@
 
                 <TextView
                     android:id="@+id/tvToggleLabel"
-                    style="@style/Text.VoiceLock.titleXL"
+                    style="@style/Text.VoiceLock.Home.VoiceTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/sora_medium"
                     android:text="@string/camera_toggle_off"
                     android:textColor="@color/primary_text"
-                    android:textSize="@dimen/text_display_compact"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="1"
@@ -902,32 +870,29 @@
 
             <TextView
                 android:id="@+id/btnResetVoice"
-                style="@style/Text.VoiceLock.titleS"
+                style="@style/Text.VoiceLock.Home.VoiceTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:layout_marginTop="@dimen/spacing_xxl"
                 android:background="?attr/selectableItemBackground"
                 android:drawableStart="@drawable/ic_camera_reset"
                 android:drawablePadding="@dimen/spacing_md"
-                android:fontFamily="@font/sora_semibold"
                 android:gravity="center"
                 android:paddingHorizontal="@dimen/spacing_lg"
                 android:text="@string/camera_reset_voice"
                 android:textColor="@color/primary"
-                android:textSize="@dimen/text_titleL"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/ivTapHand" />
 
             <TextView
                 android:id="@+id/btnTryVoiceCamera"
-                style="@style/Text.VoiceLock.buttonS"
+                style="@style/Text.VoiceLock.Home.VoiceTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/spacing_max"
                 android:paddingHorizontal="@dimen/spacing_lg"
                 android:background="?attr/selectableItemBackground"
-                android:fontFamily="@font/sora_semibold"
                 android:gravity="center"
                 android:text="@string/voice_camera_try"
                 android:textColor="@color/primary_dark"
@@ -938,7 +903,7 @@
 
         <TextView
             android:id="@+id/btnPrimary"
-            style="@style/Text.VoiceLock.buttonL"
+            style="@style/Text.VoiceLock.Home.AdCTA"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_marginHorizontal="@dimen/spacing_lg"
@@ -946,7 +911,6 @@
             android:background="@drawable/bg_cta_gradient"
             android:clickable="true"
             android:focusable="true"
-            android:fontFamily="@font/sora_semibold"
             android:gravity="center"
             android:text="@string/continue_text"
             android:textColor="@color/white"
@@ -1004,25 +968,22 @@
 
         <TextView
             android:id="@+id/tvCoachMessage"
-            style="@style/Text.VoiceLock.titleS"
+            style="@style/Text.VoiceLock.Home.HeroSubtitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/sora_medium"
             android:text="@string/camera_guideline_tip"
             android:textColor="@color/primary_text"
-            android:textSize="@dimen/text_subtitle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/btnCoachOk"
-            style="@style/Text.VoiceLock.buttonL"
+            style="@style/Text.VoiceLock.Home.AdCTA"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:layout_marginTop="@dimen/spacing_lg"
             android:background="@drawable/bg_camera_step_pill"
-            android:fontFamily="@font/sora_semibold"
             android:gravity="center"
             android:minWidth="96dp"
             android:paddingHorizontal="@dimen/spacing_xl"
