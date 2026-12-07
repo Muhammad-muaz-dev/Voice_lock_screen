@@ -14,6 +14,7 @@ import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.futurecode.voicelockscreen.R
+import com.futurecode.voicelockscreen.ads.AdPlacement
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.activity.OverlayGuideActivity
 import com.futurecode.voicelockscreen.base.BaseFragment
@@ -48,6 +49,14 @@ class PermissionFragment : BaseFragment<FragmentPermissionBinding>(FragmentPermi
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         target = arguments?.getString(ARG_TARGET).orEmpty().ifBlank { TARGET_VOICE }
+        if (Need.MICROPHONE in needs()) {
+            AdPlacement.loadAndShowNative(
+                viewLifecycleOwner,
+                binding.permissionNativeAd,
+                R.layout.layout_native_ad_small,
+                R.layout.layout_native_ad_shimmer_small
+            )
+        }
         setupRows()
         binding.ivBack.setOnClickListener { findNavController().popBackStack() }
         binding.btnContinue.setOnClickListener { onContinue() }

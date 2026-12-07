@@ -152,6 +152,7 @@
     <!-- Premium Screen -->
     <string name="voice_lock">Voice Lock</string>
     <string name="premium_title">Premium</string>
+    <string name="home_vip_badge" translatable="false">VIP</string>
     <string name="choose_your_plan">CHOOSE YOUR PLAN</string>
     <string name="weekly">Weekly</string>
     <string name="seven_day_access">7-day access</string>
@@ -468,6 +469,8 @@
     <string name="camera_recording_second">Recording 2 of 2</string>
     <string name="camera_recording_second_desc">Say “Open Camera” once more to confirm your voice.</string>
     <string name="camera_voice_progress">Voice recording progress</string>
+    <string name="camera_recording_step_complete">Step %1$d complete</string>
+    <string name="camera_recording_step_pending">Step %1$d pending</string>
     <string name="camera_how_description">Control your camera effortlessly in 2 easy steps</string>
     <string name="camera_step_one">STEP 1</string>
     <string name="camera_step_two">STEP 2</string>

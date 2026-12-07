@@ -29,7 +29,7 @@ Field meaning:
 | `NativeEnable` / `BannerEnable` | Bottom ad. Native wins when both are 1. |
 | `SplashConsentTimeout` | Longest the splash waits for its full-screen ad (ms, clamped 1000–20000). |
 | `NativeFormat` | `1` compact (icon, headline, button) · `2` large with media. |
-| `AdCtaColor` / `AdCtaTextColor` | Native button colours (`#RRGGBB`). |
+| `AdCtaColor` / `AdCtaTextColor` | Legacy fields. Native buttons use the shared navy background and white text. |
 | `CtaTextStyle` | `bold`, `semibold`, `medium` or `normal`. |
 
 ## Screen and placement switches

@@ -21,6 +21,8 @@ import androidx.core.view.updatePadding
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.FragmentHomeBinding
@@ -32,10 +34,13 @@ import com.futurecode.voicelockscreen.security.SecureVoiceStore
 import com.futurecode.voicelockscreen.service.CameraVoiceService
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.utils.DarkDialogs
+import com.futurecode.voicelockscreen.utils.CameraSpeech
+import com.futurecode.voicelockscreen.utils.LockPermissionHelper
 import com.futurecode.voicelockscreen.utils.LockMethod
 import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
 import com.futurecode.voicelockscreen.ui.intruder.IntruderSettings
+import kotlinx.coroutines.launch
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
 
@@ -215,7 +220,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     }
 
     private fun setupFeatureActions() {
-        bindNavigation(binding.cardCamera, R.id.action_homeFragment_to_cameraVoiceFragment)
+        binding.cardCamera.setOnClickListener { toggleCameraVoice() }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                CameraVoiceService.runningStatus.collect { renderSmartFeatureState() }
+            }
+        }
 
         bindManagedBackupMethod(
             binding.pinLock, LockMethod.PIN, R.string.home_pin, R.drawable.ic_home_proto_pin,
@@ -239,6 +249,34 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             findNavController().navigate(R.id.intruderSelfieListFragment)
         }
         renderBackupMethodEnabledState()
+    }
+
+    private fun toggleCameraVoice() {
+        val context = requireContext()
+        val hasCameraPermissions = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+            PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED &&
+            LockPermissionHelper.hasOverlayPermission(context)
+
+        when {
+            VoiceLockFeatureStore.isCameraEnabled(context) && CameraVoiceService.isRunning -> {
+                VoiceLockFeatureStore.setCameraEnabled(context, false)
+                CameraVoiceService.stop(context)
+            }
+            !VoiceLockFeatureStore.isCameraVoiceReady(context) || !hasCameraPermissions ->
+                findNavController().navigate(R.id.action_homeFragment_to_cameraVoiceFragment)
+            !CameraSpeech.hasInternet(context) ->
+                Toast.makeText(context, R.string.camera_voice_internet_required, Toast.LENGTH_SHORT).show()
+            else -> {
+                VoiceLockFeatureStore.setCameraEnabled(context, true)
+                if (!CameraVoiceService.start(context)) {
+                    VoiceLockFeatureStore.setCameraEnabled(context, false)
+                    Toast.makeText(context, R.string.camera_voice_unavailable, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+        renderSmartFeatureState()
     }
 
     private fun bindBackupMethod(view: View, open: () -> Unit) {

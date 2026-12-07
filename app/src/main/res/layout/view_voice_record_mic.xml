@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/vn_dp_70"
+    android:layout_height="@dimen/vn_dp_70">
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:visibility="gone"
+        android:layout_width="@dimen/vn_dp_70"
+        android:layout_height="@dimen/vn_dp_70"
+        android:layout_gravity="center"
+        android:max="100"
+        android:progress="0"
+        android:indeterminate="false"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:progressDrawable="@drawable/voice_recording_progress" />
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivRecord"
+        android:layout_width="@dimen/vn_dp_70"
+        android:layout_height="@dimen/vn_dp_70"
+        android:layout_gravity="center"
+        android:contentDescription="@string/tap_to_record"
+        android:src="@drawable/ic_home_proto_mic"
+        android:scaleType="centerCrop" />
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivRecording"
+        android:visibility="gone"
+        android:layout_width="@dimen/vn_dp_70"
+        android:layout_height="@dimen/vn_dp_70"
+        android:layout_gravity="center"
+        android:contentDescription="@string/voice_camera_stop_recording"
+        android:src="@drawable/vn_ic_bg_recording"
+        android:scaleType="centerCrop" />
+    <com.futurecode.voicelockscreen.ui.view.BrandGradientLottieView
+        android:id="@+id/animRecording"
+        android:visibility="gone"
+        android:layout_width="@dimen/vn_dp_48"
+        android:layout_height="@dimen/vn_dp_48"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/vn_wave_animation" />
+</FrameLayout>

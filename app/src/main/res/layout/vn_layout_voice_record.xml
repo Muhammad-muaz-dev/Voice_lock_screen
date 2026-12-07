@@ -55,54 +55,16 @@
         app:layout_constraintEnd_toEndOf="@+id/tvRecorded"
         app:layout_constraintStart_toStartOf="@+id/tvRecorded" />
     <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_SM_Regular" android:textColor="@color/vn_warning" android:gravity="center" android:id="@+id/tvWarning" android:visibility="invisible" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/spacing_max" android:layout_marginTop="@dimen/spacing_sm" android:layout_marginRight="@dimen/spacing_max" android:text="@string/vn_text_warning_no_voice_detected" android:layout_marginHorizontal="@dimen/spacing_max" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvRecorded" />
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:visibility="gone"
-        android:layout_width="@dimen/vn_dp_70"
-        android:layout_height="@dimen/vn_dp_70"
-        android:max="100"
-        android:progress="0"
-        android:indeterminate="false"
-        app:layout_constraintBottom_toBottomOf="@+id/ivRecording"
-        app:layout_constraintEnd_toEndOf="@+id/ivRecording"
-        app:layout_constraintStart_toStartOf="@+id/ivRecording"
-        app:layout_constraintTop_toTopOf="@+id/ivRecording"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:progressDrawable="@drawable/voice_recording_progress" />
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivRecord"
+    <include
+        android:id="@+id/recordMic"
+        layout="@layout/view_voice_record_mic"
         android:layout_width="@dimen/vn_dp_70"
         android:layout_height="@dimen/vn_dp_70"
         android:layout_marginTop="@dimen/spacing_xs"
-        android:src="@drawable/ic_home_proto_mic"
-        android:scaleType="centerCrop"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvWarning" />
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivRecording"
-        android:visibility="gone"
-        android:layout_width="@dimen/vn_dp_70"
-        android:layout_height="@dimen/vn_dp_70"
-        android:layout_marginTop="@dimen/spacing_xs"
-        android:src="@drawable/vn_ic_bg_recording"
-        android:scaleType="centerCrop"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvWarning" />
-    <com.futurecode.voicelockscreen.ui.view.BrandGradientLottieView
-        android:id="@+id/animRecording"
-        android:visibility="gone"
-        android:layout_width="@dimen/vn_dp_48"
-        android:layout_height="@dimen/vn_dp_48"
-        app:layout_constraintBottom_toBottomOf="@+id/ivRecording"
-        app:layout_constraintEnd_toEndOf="@+id/ivRecording"
-        app:layout_constraintStart_toStartOf="@+id/ivRecording"
-        app:layout_constraintTop_toTopOf="@+id/ivRecording"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        app:lottie_rawRes="@raw/vn_wave_animation" />
-    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvTapToRecord" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:text="@string/vn_text_tap_to_record" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/ivRecord" />
+        app:layout_constraintTop_toBottomOf="@id/tvWarning" />
+    <androidx.appcompat.widget.AppCompatTextView style="@style/VN.Text_LG_Medium" android:textColor="@color/vn_neutral01" android:id="@+id/tvTapToRecord" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:text="@string/vn_text_tap_to_record" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/recordMic" />
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvExplainRecord"
         style="@style/VN.Text_SM_Regular"

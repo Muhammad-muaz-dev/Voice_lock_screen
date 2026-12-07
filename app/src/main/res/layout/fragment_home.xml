@@ -38,16 +38,24 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <androidx.appcompat.widget.AppCompatImageButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/ivPremium"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            style="@style/Text.VoiceLock.overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/home_proto_compact_gap"
             android:background="@drawable/bg_home_proto_pro"
             android:contentDescription="@string/premium_title"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_home_proto_crown"
-            app:tint="@color/badge_pro_text"
-            android:layout_marginEnd="@dimen/home_proto_compact_gap"
+            android:drawableStart="@drawable/ic_home_proto_crown"
+            android:drawablePadding="@dimen/spacing_xs"
+            android:gravity="center"
+            android:minHeight="@dimen/home_proto_header_touch_size"
+            android:minWidth="@dimen/home_proto_header_touch_size"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:text="@string/home_vip_badge"
+            android:textColor="@color/badge_pro_text"
+            app:backgroundTint="@null"
+            app:drawableTint="@color/badge_pro_text"
             app:layout_constraintEnd_toStartOf="@id/ivSettings"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />

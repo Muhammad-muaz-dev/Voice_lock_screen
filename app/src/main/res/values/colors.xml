@@ -4,6 +4,7 @@
     <!-- Voice Lock shared visual system — Primary palette                         -->
     <!-- ========================================================================= -->
     <color name="primary">#7454C8</color>
+    <color name="native_ad_cta">#173A6A</color>
     <color name="primary_light">#F0EBFA</color>
     <color name="primary_dark">#6345AF</color>
     <color name="primaryHighlight">#C7AEF2</color>

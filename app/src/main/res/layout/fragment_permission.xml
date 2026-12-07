@@ -67,6 +67,15 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/spacing_lg">
 
+            <FrameLayout
+                android:id="@+id/permissionNativeAd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <ImageView
                 android:id="@+id/ivShield"
                 android:layout_width="156dp"
@@ -77,7 +86,7 @@
                 android:src="@drawable/ic_permission_hero"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toBottomOf="@id/permissionNativeAd" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:elevation="@dimen/elevation_card"

@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.SpeechRecognizer
 import android.view.View
-import android.view.animation.LinearInterpolator
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isInvisible
@@ -59,8 +58,8 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
                     bindingOrNull?.record?.tvSpeechLanguage?.text = VoiceLanguagePicker.label(requireContext())
                 }
             }
-            ivRecord.setOnClickListener { requestListening() }
-            ivRecording.setOnClickListener { stopListening() }
+            recordMic.ivRecord.setOnClickListener { requestListening() }
+            recordMic.ivRecording.setOnClickListener { stopListening() }
         }
         renderRecord(warning = false)
         AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.voiceSetupNativeAdContainer)
@@ -96,12 +95,8 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
         r.llChooseLanguage.isVisible = empty && !listening
         r.tvExplainLanguage.isVisible = empty && !listening
         r.tvWarning.isInvisible = !warning
-        r.ivRecord.isInvisible = listening
-        r.ivRecording.isVisible = listening
-        r.animRecording.isVisible = listening
-        r.progressBar.isVisible = listening
+        r.recordMic.renderListening(listening)
         back.isEnabled = listening || review
-        if (listening) r.animRecording.playAnimation() else r.animRecording.cancelAnimation()
     }
 
     private fun requestListening() {
@@ -139,20 +134,7 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
     /** Keep recordings to five seconds so the setup stays quick. */
     private fun startProgress() {
         progressAnimator?.cancel()
-        val bar = binding.record.progressBar
-        bar.max = 100
-        bar.progress = 0
-        progressAnimator = ValueAnimator.ofInt(0, 100).apply {
-            duration = MAX_RECORD_MS
-            interpolator = LinearInterpolator()
-            addUpdateListener { bar.progress = it.animatedValue as Int }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: android.animation.Animator) {
-                    if (listening && bar.progress >= 100) stopListening()
-                }
-            })
-            start()
-        }
+        progressAnimator = binding.record.recordMic.startRecordingProgress(::stopListening)
     }
 
     private fun finishListening() {
@@ -264,7 +246,6 @@ class VoiceSetupFragment : BaseFragment<FragmentVoiceSetupBinding>(FragmentVoice
 
     companion object {
         private const val KEY_PHRASE = "phrase"
-        private const val MAX_RECORD_MS = 5000L
         const val VOICE_PREFS = "voice_setup_prefs"
         const val KEY_VOICE_PHRASE = "voice_phrase"
         const val KEY_VOICE_PHRASE_NORMALIZED = "voice_phrase_normalized"

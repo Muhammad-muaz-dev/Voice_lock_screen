@@ -65,14 +65,8 @@ object AdViews {
         container.isVisible = true
     }
 
-    /** Remote CTA styling: background colour, text colour and weight. */
+    /** Applies the configured text weight to the shared native CTA design. */
     private fun styleCta(cta: Button, config: ScreenAdConfig) {
-        cta.background = android.graphics.drawable.GradientDrawable().apply {
-            setColor(config.ctaColor)
-            cornerRadius = cta.resources.getDimension(R.dimen.radius_xl)
-        }
-        cta.backgroundTintList = null
-        cta.setTextColor(config.ctaTextColor)
         val font = when (config.ctaTextStyle) {
             "bold" -> R.font.sora_bold
             "semibold" -> R.font.sora_semibold
