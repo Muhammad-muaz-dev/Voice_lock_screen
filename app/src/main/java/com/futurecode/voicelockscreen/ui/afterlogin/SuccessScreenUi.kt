@@ -7,16 +7,19 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import androidx.activity.ComponentDialog
+import androidx.activity.addCallback
 import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.navOptions
 import com.futurecode.voicelockscreen.R
 import com.futurecode.voicelockscreen.activity.HomeActivity
 import com.futurecode.voicelockscreen.ads.AdPlacement
@@ -38,7 +41,8 @@ internal fun Fragment.showSetupSuccess(
     if (sourceView.getTag(R.id.successMark) != null) return
 
     val owner = viewLifecycleOwner
-    val entry = findNavController().currentBackStackEntry
+    val nav = findNavController()
+    val entry = nav.currentBackStackEntry
     val page = ViewSuccessPageBinding.inflate(layoutInflater)
     val dialog = ComponentDialog(requireContext(), R.style.Theme_VoiceLockScreen)
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -46,10 +50,11 @@ internal fun Fragment.showSetupSuccess(
     dialog.window?.configureSuccessWindow(page.root)
     dialog.setCanceledOnTouchOutside(false)
     sourceView.setTag(R.id.successMark, dialog)
+    var finishing = false
 
     val cleanup = object : DefaultLifecycleObserver {
         override fun onDestroy(owner: LifecycleOwner) {
-            dialog.dismiss()
+            if (!finishing) dialog.dismiss()
         }
     }
     owner.lifecycle.addObserver(cleanup)
@@ -59,17 +64,37 @@ internal fun Fragment.showSetupSuccess(
     }
 
     fun finish(next: () -> Unit) {
-        if (sourceView.getTag(R.id.successMark) !== dialog) return
-        sourceView.setTag(R.id.successMark, null)
-        dialog.dismiss()
-        if (findNavController().currentBackStackEntry !== entry) return
-        val host = activity as? HomeActivity
-        if (host != null) host.finishSetupNavigation(next) else next()
+        if (finishing || sourceView.getTag(R.id.successMark) !== dialog) return
+        val host = activity
+        val hostView = host?.window?.decorView
+        if (nav.currentBackStackEntry !== entry || hostView?.isAttachedToWindow != true) {
+            dialog.dismiss()
+            return
+        }
+        finishing = true
+        val dismissOnDetach = object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(view: View) = Unit
+            override fun onViewDetachedFromWindow(view: View) {
+                view.removeOnAttachStateChangeListener(this)
+                dialog.dismiss()
+            }
+        }
+        hostView.addOnAttachStateChangeListener(dismissOnDetach)
+        // Keep the success page covering the host until the destination's first frame.
+        hostView.doOnPreDraw {
+            hostView.post {
+                hostView.removeOnAttachStateChangeListener(dismissOnDetach)
+                dialog.dismiss()
+            }
+        }
+        if (host is HomeActivity) host.finishSetupNavigation(next) else next()
+        hostView.invalidate()
     }
 
     page.successToolbarTitle.text = toolbarTitle?.let { getString(it) } ?: entry?.destination?.label
-    page.successBack.setOnClickListener { dialog.cancel() }
-    dialog.setOnCancelListener { finish(onBack ?: onComplete) }
+    val backAction = onBack ?: onComplete
+    page.successBack.setOnClickListener { finish(backAction) }
+    dialog.onBackPressedDispatcher.addCallback { finish(backAction) }
     page.successPro.isVisible = onPro != null && AdsConfig.adsAllowed
     page.successPro.setOnClickListener { onPro?.let { finish(it) } }
 
@@ -125,18 +150,15 @@ private fun Window.configureSuccessWindow(root: View) {
 internal fun Fragment.completeVoiceSetup() {
     LockService.enableAndStart(requireContext())
     val nav = findNavController()
+    val returnToHome = navOptions { popUpTo(R.id.homeFragment) }
     showSetupSuccess(
         title = R.string.vn_text_congratulations,
         description = R.string.setup_success_voice_description,
         action = R.string.setup_success_check_preview,
         toolbarTitle = R.string.voice_setup,
         onBack = { nav.popBackStack(R.id.homeFragment, false) },
-        onPro = {
-            nav.popBackStack(R.id.homeFragment, false)
-            nav.navigate(R.id.premiumFragment)
-        }
+        onPro = { nav.navigate(R.id.premiumFragment, null, returnToHome) }
     ) {
-        nav.popBackStack(R.id.homeFragment, false)
-        nav.navigate(R.id.screenPreviewFragment)
+        nav.navigate(R.id.screenPreviewFragment, null, returnToHome)
     }
 }

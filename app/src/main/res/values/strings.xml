@@ -705,7 +705,16 @@
     <string name="settings_manage_security_questions">Manage Security Questions</string>
     <string name="settings_manage_lock">Manage Lock System</string>
     <string name="settings_other_options">Other Options</string>
-    <string name="settings_voice_language">Change Voice Language</string>
+    <string name="settings_enable_screen_lock">Enable Screen Lock</string>
+    <string name="settings_change_voice_lock">Change Voice Lock</string>
+    <string name="manage_backup_lock_description">Verify your current lock to make changes.</string>
+    <string name="manage_backup_lock_change">Change</string>
+    <string name="manage_backup_lock_disable">Disable</string>
+    <string name="verify_existing_pin">Enter your current PIN</string>
+    <string name="verify_existing_pattern">Draw your current pattern</string>
+    <string name="verify_pin_title">Verify PIN</string>
+    <string name="verify_pattern_title">Verify Pattern</string>
+    <string name="verify_fingerprint_title">Verify Fingerprint</string>
     <string name="settings_app_language">App Language</string>
     <string name="settings_change_theme">Change Theme</string>
     <string name="settings_version">Version %1$s</string>

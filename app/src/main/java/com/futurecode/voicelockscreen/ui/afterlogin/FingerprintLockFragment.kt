@@ -1,7 +1,9 @@
 package com.futurecode.voicelockscreen.ui.afterlogin
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
@@ -17,6 +19,8 @@ import com.futurecode.voicelockscreen.service.LockService
 
 class FingerprintLockFragment : BaseFragment<FragmentFingerprintLockBinding>(FragmentFingerprintLockBinding::inflate) {
 
+    private enum class Action { ENABLE, CHANGE, DISABLE }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -26,6 +30,14 @@ class FingerprintLockFragment : BaseFragment<FragmentFingerprintLockBinding>(Fra
 
         renderFingerprintEnabled()
         AdPlacement.loadAndShowNative(viewLifecycleOwner, binding.fingerprintNativeAdContainer)
+        if (isFingerprintEnabled() && arguments?.containsKey(ManageBackupLockDialog.ARG_DISABLE) == true) {
+            val action = if (requireArguments().getBoolean(ManageBackupLockDialog.ARG_DISABLE)) {
+                Action.DISABLE
+            } else {
+                Action.CHANGE
+            }
+            checkSupportAndAuthenticate(action)
+        }
     }
 
     private fun renderFingerprintEnabled() {
@@ -39,20 +51,13 @@ class FingerprintLockFragment : BaseFragment<FragmentFingerprintLockBinding>(Fra
     }
 
     private fun onFingerprintToggled(checked: Boolean) {
-        if (checked) {
-            renderFingerprintEnabled()
-            checkSupportAndAuthenticate()
-        } else {
-            val context = requireContext()
-            saveFingerprintEnabled(false)
-            renderFingerprintEnabled()
-            if (!AppLockState.hasAnyLockEnabled(context)) LockService.stop(context)
-        }
+        renderFingerprintEnabled()
+        checkSupportAndAuthenticate(if (checked) Action.ENABLE else Action.DISABLE)
     }
 
-    private fun checkSupportAndAuthenticate() {
+    private fun checkSupportAndAuthenticate(action: Action) {
         when (BiometricManager.from(requireContext()).canAuthenticate(AUTHENTICATORS)) {
-            BiometricManager.BIOMETRIC_SUCCESS -> startBiometricPrompt()
+            BiometricManager.BIOMETRIC_SUCCESS -> startBiometricPrompt(action)
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> showStatus(R.string.fingerprint_not_supported)
             BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> showStatus(R.string.fingerprint_hardware_unavailable)
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> showStatus(R.string.fingerprint_none_enrolled)
@@ -60,16 +65,21 @@ class FingerprintLockFragment : BaseFragment<FragmentFingerprintLockBinding>(Fra
         }
     }
 
-    private fun startBiometricPrompt() {
+    private fun startBiometricPrompt(action: Action) {
+        val title = if (action == Action.ENABLE) {
+            R.string.fingerprint_prompt_title
+        } else {
+            R.string.verify_fingerprint_title
+        }
+        if (action != Action.ENABLE) binding.tvTitle.setText(title)
         val prompt = BiometricPrompt(
             this,
             ContextCompat.getMainExecutor(requireContext()),
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                    saveFingerprintEnabled(true)
-                    renderFingerprintEnabled()
-                    LockService.enableAndStart(requireContext())
-                    showSetupSuccess(R.string.fingerprint_enabled) { findNavController().popBackStack() }
+                    val screen = bindingOrNull ?: return
+                    screen.tvTitle.setText(R.string.fingerprint_lock)
+                    applyVerifiedAction(action)
                 }
 
                 override fun onAuthenticationFailed() {
@@ -77,6 +87,7 @@ class FingerprintLockFragment : BaseFragment<FragmentFingerprintLockBinding>(Fra
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    bindingOrNull?.tvTitle?.setText(R.string.fingerprint_lock)
                     renderStatus(errString, isError = true)
                 }
             }
@@ -84,12 +95,34 @@ class FingerprintLockFragment : BaseFragment<FragmentFingerprintLockBinding>(Fra
 
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
-                .setTitle(getString(R.string.fingerprint_prompt_title))
+                .setTitle(getString(title))
                 .setSubtitle(getString(R.string.fingerprint_prompt_subtitle))
                 .setNegativeButtonText(getString(android.R.string.cancel))
                 .setAllowedAuthenticators(AUTHENTICATORS)
                 .build()
         )
+    }
+
+    private fun applyVerifiedAction(action: Action) {
+        val context = requireContext()
+        when (action) {
+            Action.ENABLE -> {
+                saveFingerprintEnabled(true)
+                renderFingerprintEnabled()
+                LockService.enableAndStart(context)
+                showSetupSuccess(R.string.fingerprint_enabled) { findNavController().popBackStack() }
+            }
+            Action.CHANGE -> runCatching { startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) }
+                .onFailure { showStatus(R.string.system_lock_settings_unavailable) }
+            Action.DISABLE -> {
+                saveFingerprintEnabled(false)
+                renderFingerprintEnabled()
+                if (!AppLockState.hasAnyLockEnabled(context)) LockService.stop(context)
+                if (arguments?.getBoolean(ManageBackupLockDialog.ARG_DISABLE) == true) {
+                    findNavController().popBackStack()
+                }
+            }
+        }
     }
 
     private fun showStatus(messageRes: Int) {

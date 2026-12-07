@@ -66,11 +66,24 @@
         app:layout_constraintEnd_toStartOf="@id/ivChevron"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/switchRow"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/spacing_max"
+        android:minWidth="@dimen/spacing_max"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:thumbTint="@drawable/selector_permission_thumb_card"
+        app:trackDecorationTint="@android:color/transparent"
+        app:trackTint="@drawable/selector_permission_track_card" />
+
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/trailingStart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:barrierAllowsGoneWidgets="false"
         app:barrierDirection="start"
-        app:constraint_referenced_ids="ivChevron,tvValue" />
+        app:constraint_referenced_ids="ivChevron,tvValue,switchRow" />
 </androidx.constraintlayout.widget.ConstraintLayout>

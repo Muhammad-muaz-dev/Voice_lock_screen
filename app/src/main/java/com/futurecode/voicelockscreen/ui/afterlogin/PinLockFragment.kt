@@ -20,6 +20,7 @@ import com.futurecode.voicelockscreen.base.BaseFragment
 import com.futurecode.voicelockscreen.databinding.FragmentPinLockBinding
 import com.futurecode.voicelockscreen.databinding.ItemPinOptionCardBinding
 import com.futurecode.voicelockscreen.security.SecurePinStore
+import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.service.LockService
 import com.futurecode.voicelockscreen.utils.FullBleed
 import com.futurecode.voicelockscreen.utils.ThemeWallpaperStore
@@ -27,11 +28,12 @@ import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 
 class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBinding::inflate) {
 
-    private enum class Step { MENU, ENTER, CONFIRM, TEST }
+    private enum class Step { MENU, VERIFY, ENTER, CONFIRM, TEST }
 
     private var step = Step.MENU
     private var pinLength = DEFAULT_PIN_LENGTH
     private var firstPin: String? = null
+    private var currentPinVerified = false
     /** The PIN saved in this session, used by the test screen (keeps real lockout counters untouched). */
     private var savedPin: String? = null
     private val pinInput = StringBuilder()
@@ -54,7 +56,13 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
         setupPinInput()
         setupTestKeypad()
         setupBackHandling()
-        render()
+        if (arguments?.containsKey(ManageBackupLockDialog.ARG_DISABLE) == true ||
+            (step != Step.MENU && step != Step.TEST && !currentPinVerified && SecurePinStore.hasPin(requireContext()))
+        ) {
+            beginPinSetup()
+        } else {
+            render()
+        }
     }
 
     override fun onDestroyView() {
@@ -101,8 +109,7 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
             R.string.pin_setup_card_desc,
             R.string.pin_setup_now
         ) {
-            pinLength = DEFAULT_PIN_LENGTH
-            goTo(Step.ENTER)
+            beginPinSetup()
         }
         bindOption(
             binding.cardRecovery,
@@ -112,6 +119,21 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
             R.string.recovery_set_question
         ) {
             findNavController().navigate(R.id.securityQuestionFragment, Bundle().apply { putBoolean("editing", true) })
+        }
+    }
+
+    private fun beginPinSetup() {
+        val context = requireContext()
+        currentPinVerified = false
+        firstPin = null
+        if (SecurePinStore.hasPin(context)) {
+            pinLength = SecurePinStore.getPinLength(context)
+            goTo(Step.VERIFY)
+        } else if (arguments?.getBoolean(ManageBackupLockDialog.ARG_DISABLE) == true) {
+            findNavController().popBackStack()
+        } else {
+            pinLength = DEFAULT_PIN_LENGTH
+            goTo(Step.ENTER)
         }
     }
 
@@ -196,6 +218,7 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
 
     private fun onPinEntered(pin: String) {
         when (step) {
+            Step.VERIFY -> verifyCurrentPin(pin)
             Step.ENTER -> {
                 firstPin = pin
                 goTo(Step.CONFIRM)
@@ -206,6 +229,10 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
                     renderPinDots()
                     renderPinPrompt(isError = true)
                     shake(binding.pinEntry.pinEntryDots)
+                    return
+                }
+                if (SecurePinStore.hasPin(requireContext()) && !currentPinVerified) {
+                    beginPinSetup()
                     return
                 }
                 SecurePinStore.savePin(requireContext(), pin)
@@ -219,6 +246,25 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
                 ) { goTo(Step.TEST) }
             }
             else -> Unit
+        }
+    }
+
+    private fun verifyCurrentPin(pin: String) {
+        val context = requireContext()
+        if (!SecurePinStore.verifyPin(context, pin)) {
+            pinInput.clear()
+            renderPinDots()
+            renderPinPrompt(isError = true)
+            shake(binding.pinEntry.pinEntryDots)
+            return
+        }
+        if (arguments?.getBoolean(ManageBackupLockDialog.ARG_DISABLE) == true) {
+            SecurePinStore.clear(context)
+            if (!AppLockState.hasAnyLockEnabled(context)) LockService.stop(context)
+            findNavController().popBackStack()
+        } else {
+            currentPinVerified = true
+            goTo(Step.ENTER)
         }
     }
 
@@ -244,7 +290,14 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
     private fun navigateBack() {
         when (step) {
             Step.MENU -> findNavController().popBackStack()
-            Step.ENTER -> goTo(Step.MENU)
+            Step.VERIFY, Step.ENTER -> {
+                currentPinVerified = false
+                if (arguments?.containsKey(ManageBackupLockDialog.ARG_DISABLE) == true) {
+                    findNavController().popBackStack()
+                } else {
+                    goTo(Step.MENU)
+                }
+            }
             Step.CONFIRM -> {
                 firstPin = null
                 goTo(Step.ENTER)
@@ -273,17 +326,23 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
 
     private fun render() {
         val isMenu = step == Step.MENU
-        val isEntry = step == Step.ENTER || step == Step.CONFIRM
+        val isEntry = step == Step.VERIFY || step == Step.ENTER || step == Step.CONFIRM
 
         binding.cardPinSetup.root.isVisible = isMenu
         binding.cardRecovery.root.isVisible = isMenu
         binding.pinMenuAdSlot.isVisible = isMenu
         binding.pinEntry.root.isVisible = isEntry
         binding.clTest.isVisible = step == Step.TEST
-        binding.tvToolbarTitle.setText(if (isEntry) R.string.pin_setup_screen_title else R.string.pin_setup_title)
+        binding.tvToolbarTitle.setText(
+            when (step) {
+                Step.VERIFY -> R.string.verify_pin_title
+                Step.ENTER, Step.CONFIRM -> R.string.pin_setup_screen_title
+                else -> R.string.pin_setup_title
+            }
+        )
 
         when (step) {
-            Step.ENTER, Step.CONFIRM -> renderPinStep()
+            Step.VERIFY, Step.ENTER, Step.CONFIRM -> renderPinStep()
             Step.TEST -> renderTest()
             Step.MENU -> Unit
         }
@@ -302,6 +361,13 @@ class PinLockFragment : BaseFragment<FragmentPinLockBinding>(FragmentPinLockBind
     private fun renderPinPrompt(isError: Boolean = false) {
         binding.pinEntry.pinPrompt.apply {
             text = when {
+                step == Step.VERIFY -> getString(
+                    when {
+                        SecurePinStore.getLockoutRemainingTime(context) > 0 -> R.string.lockout_too_many_attempts
+                        isError -> R.string.pin_wrong
+                        else -> R.string.verify_existing_pin
+                    }
+                )
                 isError -> getString(R.string.pin_mismatch)
                 step == Step.CONFIRM -> getString(R.string.pin_setup_confirm_prompt)
                 else -> getString(R.string.pin_setup_enter_prompt, pinLength)

@@ -67,6 +67,10 @@ object SecurePatternStore {
             .contains(KEY_PATTERN_HASH)
     }
 
+    fun clear(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply()
+    }
+
     private fun hash(sequence: String, salt: ByteArray): ByteArray {
         // Using a simple iterative hash to slow down brute force (simulating PBKDF2-like behavior without adding external deps)
         var result = salt + sequence.toByteArray(Charsets.UTF_8)

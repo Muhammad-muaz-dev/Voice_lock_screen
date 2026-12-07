@@ -217,24 +217,18 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun setupFeatureActions() {
         bindNavigation(binding.cardCamera, R.id.action_homeFragment_to_cameraVoiceFragment)
 
-        bindBackupMethod(binding.pinLock) {
-            openFeatureWithPermission(
-                PermissionFragment.TARGET_PIN,
-                R.id.action_homeFragment_to_pinLockFragment
-            )
-        }
-        bindBackupMethod(binding.patternLock) {
-            openFeatureWithPermission(
-                PermissionFragment.TARGET_PATTERN,
-                R.id.action_homeFragment_to_patternLockFragment
-            )
-        }
-        bindBackupMethod(binding.fingerLock) {
-            openFeatureWithPermission(
-                PermissionFragment.TARGET_FINGERPRINT,
-                R.id.action_homeFragment_to_fingerprintLockFragment
-            )
-        }
+        bindManagedBackupMethod(
+            binding.pinLock, LockMethod.PIN, R.string.home_pin, R.drawable.ic_home_proto_pin,
+            PermissionFragment.TARGET_PIN, R.id.action_homeFragment_to_pinLockFragment
+        )
+        bindManagedBackupMethod(
+            binding.patternLock, LockMethod.PATTERN, R.string.home_pattern, R.drawable.ic_home_proto_pattern,
+            PermissionFragment.TARGET_PATTERN, R.id.action_homeFragment_to_patternLockFragment
+        )
+        bindManagedBackupMethod(
+            binding.fingerLock, LockMethod.FINGERPRINT, R.string.home_fingerprint, R.drawable.ic_home_proto_fingerprint,
+            PermissionFragment.TARGET_FINGERPRINT, R.id.action_homeFragment_to_fingerprintLockFragment
+        )
 
         bindNavigation(binding.themesBanner, R.id.action_homeFragment_to_themesFragment)
         bindBackupMethod(binding.timeLock) {
@@ -249,15 +243,38 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun bindBackupMethod(view: View, open: () -> Unit) {
         view.setOnClickListener {
-            if (SecureVoiceStore.hasPhrase(requireContext())) {
-                open()
-            } else {
-                val manager = childFragmentManager
-                val tag = EnableVoiceLockDialog.RESULT
-                if (!manager.isStateSaved && manager.findFragmentByTag(tag) == null) {
-                    EnableVoiceLockDialog().showNow(manager, tag)
-                }
+            if (SecureVoiceStore.hasPhrase(requireContext())) open()
+            else showBackupDialog(EnableVoiceLockDialog.RESULT) { EnableVoiceLockDialog() }
+        }
+    }
+
+    private fun bindManagedBackupMethod(
+        view: View,
+        method: LockMethod,
+        title: Int,
+        icon: Int,
+        permissionTarget: String,
+        @IdRes destination: Int
+    ) {
+        val request = "manage_backup_lock_${method.name}"
+        childFragmentManager.setFragmentResultListener(request, viewLifecycleOwner) { _, args ->
+            findNavController().navigate(destination, args)
+        }
+        view.setOnClickListener {
+            when {
+                AppLockState.isUnlockMethodEnabled(requireContext(), method) ->
+                    showBackupDialog(request) { ManageBackupLockDialog.newInstance(request, title, icon) }
+                SecureVoiceStore.hasPhrase(requireContext()) ->
+                    openFeatureWithPermission(permissionTarget, destination)
+                else -> showBackupDialog(EnableVoiceLockDialog.RESULT) { EnableVoiceLockDialog() }
             }
+        }
+    }
+
+    private fun showBackupDialog(tag: String, create: () -> androidx.fragment.app.DialogFragment) {
+        val manager = childFragmentManager
+        if (!manager.isStateSaved && manager.findFragmentByTag(tag) == null) {
+            create().showNow(manager, tag)
         }
     }
 

@@ -41,8 +41,10 @@
         android:paddingTop="@dimen/spacing_md"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivBack">
+        app:layout_constraintTop_toBottomOf="@id/ivBack"
+        app:layout_constraintVertical_bias="0.0">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -50,58 +52,18 @@
             android:paddingHorizontal="@dimen/spacing_lg"
             android:paddingBottom="@dimen/spacing_xxl">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <ImageView
                 android:id="@+id/settingsPremium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_settings_premium_banner"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/settings_get_premium"
                 android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:minHeight="@dimen/settings_premium_min_height"
-                android:paddingHorizontal="@dimen/spacing_lg"
-                android:paddingVertical="@dimen/spacing_sm"
+                android:scaleType="fitCenter"
+                android:src="@drawable/setting_probadge"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/premiumIcon"
-                    android:layout_width="@dimen/settings_premium_art_width"
-                    android:layout_height="@dimen/settings_premium_art_height"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_settings_premium_art"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/premiumTitle"
-                    style="@style/Text.VoiceLock.Home.SectionTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/spacing_sm"
-                    android:text="@string/settings_get_premium"
-                    android:textColor="@color/white"
-                    app:layout_constraintBottom_toTopOf="@id/premiumDescription"
-                    app:layout_constraintEnd_toStartOf="@id/premiumIcon"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/premiumDescription"
-                    style="@style/Text.VoiceLock.Home.HeroSubtitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xs"
-                    android:layout_marginEnd="@dimen/spacing_sm"
-                    android:text="@string/settings_premium_summary"
-                    android:textColor="@color/white"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/premiumIcon"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/premiumTitle" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/settingsLock"
@@ -126,7 +88,7 @@
                 app:layout_constraintTop_toBottomOf="@id/settingsLock" />
 
             <include
-                android:id="@+id/rowVoiceLanguage"
+                android:id="@+id/rowChangeVoiceLock"
                 layout="@layout/item_settings_row"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -141,7 +103,7 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rowVoiceLanguage" />
+                app:layout_constraintTop_toBottomOf="@id/rowChangeVoiceLock" />
 
             <TextView
                 android:id="@+id/settingsOther"
@@ -166,22 +128,13 @@
                 app:layout_constraintTop_toBottomOf="@id/settingsOther" />
 
             <include
-                android:id="@+id/rowTheme"
-                layout="@layout/item_settings_row"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rowLanguage" />
-
-            <include
                 android:id="@+id/rowShare"
                 layout="@layout/item_settings_row"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rowTheme" />
+                app:layout_constraintTop_toBottomOf="@id/rowLanguage" />
 
             <include
                 android:id="@+id/rowRate"
@@ -201,6 +154,15 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/rowRate" />
 
+            <include
+                android:id="@+id/rowTerms"
+                layout="@layout/item_settings_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rowPrivacy" />
+
             <TextView
                 android:id="@+id/settingsVersion"
                 style="@style/Text.VoiceLock.Home.HeroSubtitle"
@@ -210,7 +172,7 @@
                 android:gravity="center"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rowPrivacy" />
+                app:layout_constraintTop_toBottomOf="@id/rowTerms" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

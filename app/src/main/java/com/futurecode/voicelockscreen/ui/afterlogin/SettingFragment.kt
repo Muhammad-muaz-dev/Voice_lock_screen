@@ -20,11 +20,7 @@ import com.futurecode.voicelockscreen.ui.prelogin.LanguageFragment
 import com.futurecode.voicelockscreen.security.AppLockState
 import com.futurecode.voicelockscreen.security.SecureVoiceStore
 import com.futurecode.voicelockscreen.service.LockService
-import com.futurecode.voicelockscreen.utils.ThemeWallpaperStore
-import com.futurecode.voicelockscreen.utils.VoiceLanguagePicker
-import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
-import java.util.Locale
 
 class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBinding::inflate) {
 
@@ -45,13 +41,18 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
     }
 
     private fun setupRows() {
-        bindRow(binding.rowLockVoice, R.drawable.ic_settings_disable_lock, R.string.home_voice_title) {
+        bindRow(binding.rowLockVoice, R.drawable.ic_settings_disable_lock, R.string.settings_enable_screen_lock) {
             onLockVoiceTapped()
         }
-        binding.rowLockVoice.ivChevron.visibility = View.INVISIBLE
+        binding.rowLockVoice.ivChevron.isVisible = false
+        binding.rowLockVoice.switchRow.apply {
+            isVisible = true
+            contentDescription = getString(R.string.home_voice_title)
+            setOnClickListener { onLockVoiceTapped() }
+        }
 
-        bindRow(binding.rowVoiceLanguage, R.drawable.ic_settings_mic, R.string.settings_voice_language) {
-            VoiceLanguagePicker.show(requireContext(), ::renderSettingsValues)
+        bindRow(binding.rowChangeVoiceLock, R.drawable.ic_settings_mic, R.string.settings_change_voice_lock) {
+            findNavController().navigate(R.id.voiceSetupFragment)
         }
         bindRow(binding.rowSecurityQuestion, R.drawable.ic_security_question, R.string.settings_manage_security_questions) {
             findNavController().navigate(
@@ -65,36 +66,26 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
                 Bundle().apply { putBoolean(LanguageFragment.ARG_RETURN_TO_SETTINGS, true) }
             )
         }
-        bindRow(binding.rowTheme, R.drawable.ic_settings_palette, R.string.settings_change_theme) {
-            findNavController().navigate(R.id.themesFragment)
-        }
         bindRow(binding.rowRate, R.drawable.ic_settings_star, R.string.settings_rate_us) {
             VoiceLockUi.showRate(requireContext(), onNotReally = { sendFeedback() }, onLoveIt = { openStore() })
         }
         bindRow(binding.rowShare, R.drawable.ic_settings_share, R.string.settings_share_app) { shareApp() }
         bindRow(binding.rowPrivacy, R.drawable.ic_settings_privacy, R.string.settings_privacy_policy) { openPrivacyPolicy() }
-        listOf(binding.rowShare, binding.rowRate, binding.rowPrivacy).forEach {
+        bindRow(binding.rowTerms, R.drawable.vn_ic_note, R.string.settings_terms_of_service) {
+            openTermsOfService()
+        }
+        listOf(binding.rowShare, binding.rowRate, binding.rowPrivacy, binding.rowTerms).forEach {
             it.ivChevron.setImageResource(R.drawable.ic_settings_external)
         }
     }
 
     private fun renderSettingsValues() {
         val screen = bindingOrNull ?: return
-        val context = requireContext()
         val displayLocale = resources.configuration.locales[0]
         val appLanguage = AppCompatDelegate.getApplicationLocales()[0] ?: displayLocale
-        val usingDefaultWallpaper = VoiceLockFeatureStore.customThemeUri(context) == null &&
-            ThemeWallpaperStore.getSelectedWallpaperRes(context) == R.drawable.bg_lock_screen_default
-        screen.rowVoiceLanguage.showValue(
-            Locale.forLanguageTag(VoiceLanguagePicker.selected(context)).getDisplayLanguage(displayLocale)
-                .replaceFirstChar { it.titlecase(displayLocale) }
-        )
         screen.rowLanguage.showValue(
             appLanguage.getDisplayLanguage(displayLocale)
                 .replaceFirstChar { it.titlecase(displayLocale) }
-        )
-        screen.rowTheme.showValue(
-            getString(if (usingDefaultWallpaper) R.string.language_system_default else R.string.theme_applied)
         )
     }
 
@@ -114,8 +105,9 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
     private fun renderLockVoiceAction() {
         val row = bindingOrNull?.rowLockVoice ?: return
         val enabled = VoiceLockSwitchStore.isUnlockEffective(requireContext())
+        row.switchRow.isChecked = enabled
         row.tvTitle.setText(
-            if (enabled) R.string.settings_disable_voice_lock else R.string.enable_voice_lock_title
+            if (enabled) R.string.settings_disable_voice_lock else R.string.settings_enable_screen_lock
         )
     }
 
@@ -161,6 +153,15 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>(FragmentSettingBind
             }
         }
         openIntent(intent, getString(R.string.no_app_found))
+    }
+
+    private fun openTermsOfService() {
+        val uri = Uri.parse(prefManager.termsOfService.trim())
+        if (uri.scheme !in listOf("https", "http") || uri.host.isNullOrBlank()) {
+            Toast.makeText(requireContext(), R.string.settings_terms_unavailable, Toast.LENGTH_SHORT).show()
+            return
+        }
+        openIntent(Intent(Intent.ACTION_VIEW, uri), getString(R.string.no_app_found))
     }
 
     private fun openPrivacyPolicy() {
