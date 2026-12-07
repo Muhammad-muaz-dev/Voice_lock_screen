@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Open Camera by Voice flow. One screen, five states driven by CameraVoiceFragment:
-    permissions -> confirm voice (2 recordings) -> how it works -> main toggle -> all set.
--->
 <androidx.constraintlayout.widget.ConstraintLayout
     android:clipToPadding="false"
     android:clipChildren="true"
@@ -16,19 +12,18 @@
 
     <!-- ===================== Header ===================== -->
 
-    <ImageView
+    <ImageButton
         android:id="@+id/btnBack"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_marginStart="@dimen/spacing_lg"
-        android:layout_marginTop="@dimen/spacing_md"
-        android:background="@drawable/bg_camera_back"
+        android:layout_marginEnd="@dimen/spacing_md"
+        android:backgroundTint="@android:color/transparent"
         android:contentDescription="@string/back"
         android:padding="@dimen/spacing_md"
-        android:src="@drawable/ic_back_blue"
+        android:src="@drawable/ic_pin_back"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/primary_text" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvTitle"
@@ -47,21 +42,6 @@
         app:layout_constraintStart_toEndOf="@id/btnBack"
         app:layout_constraintTop_toTopOf="@id/btnBack"
         tools:text="@string/permissions_required" />
-
-    <ImageView
-        android:id="@+id/btnHelp"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginEnd="@dimen/spacing_lg"
-        android:background="@drawable/bg_camera_help"
-        android:contentDescription="@string/camera_help"
-        android:padding="@dimen/spacing_md"
-        android:src="@drawable/ic_camera_help"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/btnBack"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBack"
-        tools:visibility="visible" />
 
     <!-- ===================== Scrollable content ===================== -->
 
@@ -103,6 +83,15 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:visibility="visible">
 
+                <FrameLayout
+                    android:id="@+id/permissionNativeAd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
                 <ImageView
                     android:id="@+id/permissionHero"
                     android:layout_width="156dp"
@@ -113,7 +102,7 @@
                     android:src="@drawable/ic_permission_hero"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@id/permissionNativeAd" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:elevation="@dimen/elevation_card"
@@ -365,55 +354,60 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/promptPill"
+                <FrameLayout
+                    android:id="@+id/recordingNativeAd"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xl"
-                    android:background="@drawable/bg_camera_prompt"
-                    android:minHeight="52dp"
-                    android:paddingStart="@dimen/spacing_lg"
-                    android:paddingEnd="@dimen/spacing_xs"
+                    android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/recordingSteps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/recordingNativeAd">
 
                     <TextView
-                        android:id="@+id/tvPrompt"
-                        style="@style/Text.VoiceLock.bodyM"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/sora_regular"
-                        android:textColor="@color/textSecondary"
+                        android:id="@+id/recordStep1"
+                        style="@style/Text.VoiceLock.titleL"
+                        android:layout_width="@dimen/spacing_max"
+                        android:layout_height="@dimen/spacing_max"
+                        android:background="@drawable/bg_voice_step_inactive"
+                        android:gravity="center"
+                        android:textColor="@color/primary"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toStartOf="@id/btnHearPhrase"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="Say “Open Camera” to test your voice" />
+                        tools:text="1" />
 
-                    <ImageView
-                        android:id="@+id/btnHearPhrase"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/tap_to_hear"
-                        android:padding="@dimen/spacing_md"
-                        android:src="@drawable/ic_camera_speaker"
+                    <View
+                        android:layout_width="@dimen/spacing_max"
+                        android:layout_height="@dimen/spacing_xs"
+                        android:background="@color/border"
+                        android:importantForAccessibility="no"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/recordStep2"
+                        app:layout_constraintStart_toEndOf="@id/recordStep1"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/recordStep2"
+                        style="@style/Text.VoiceLock.titleL"
+                        android:layout_width="@dimen/spacing_max"
+                        android:layout_height="@dimen/spacing_max"
+                        android:background="@drawable/bg_voice_step_inactive"
+                        android:gravity="center"
+                        android:textColor="@color/primary"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="2" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <com.futurecode.voicelockscreen.ui.view.CameraProgressView
-                    android:id="@+id/progressRing"
-                    android:layout_width="96dp"
-                    android:layout_height="96dp"
-                    android:layout_marginTop="@dimen/spacing_xxl"
-                    android:contentDescription="@string/camera_voice_progress"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/promptPill"
-                    app:layout_goneMarginTop="@dimen/spacing_huge" />
 
                 <TextView
                     android:id="@+id/tvRecordingTitle"
@@ -427,7 +421,7 @@
                     android:textColor="@color/primary_text"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/progressRing"
+                    app:layout_constraintTop_toBottomOf="@id/recordingSteps"
                     tools:text="@string/camera_recording_initial" />
 
                 <TextView
@@ -690,66 +684,6 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- ===== State: Open Camera by Voice (main) ===== -->
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clMain"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/spacing_lg"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/mainHero"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_marginHorizontal="@dimen/spacing_xxl"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/img_camera_main"
-                    app:layout_constraintDimensionRatio="460:380"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvMainTitle"
-                    style="@style/Text.VoiceLock.titleXL"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_lg"
-                    android:fontFamily="@font/sora_medium"
-                    android:gravity="center"
-                    android:text="@string/open_camera_by_voice"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/text_screen_title"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/mainHero" />
-
-                <TextView
-                    android:id="@+id/tvMainDescription"
-                    style="@style/Text.VoiceLock.bodyL"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:layout_marginHorizontal="@dimen/spacing_sm"
-                    android:fontFamily="@font/sora_regular"
-                    android:gravity="center"
-                    android:text="@string/camera_main_description"
-                    android:textColor="@color/textSecondary"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvMainTitle" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- ===== State: You're All Set ===== -->
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -791,31 +725,15 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Say “Open Camera”" />
 
-            <FrameLayout
-                android:id="@+id/btnRecord"
-                android:layout_width="88dp"
-                android:layout_height="88dp"
+            <include
+                android:id="@+id/recordMic"
+                layout="@layout/view_voice_record_mic"
+                android:layout_width="@dimen/vn_dp_70"
+                android:layout_height="@dimen/vn_dp_70"
                 android:layout_marginTop="@dimen/spacing_xl"
-                android:background="@drawable/bg_camera_mic_halo"
-                android:clickable="true"
-                android:contentDescription="@string/tap_to_record"
-                android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvRecordPrompt">
-
-                <ImageView
-                    android:id="@+id/ivRecordMic"
-                    android:layout_width="74dp"
-                    android:layout_height="74dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_camera_mic_circle"
-                    android:elevation="2dp"
-                    android:importantForAccessibility="no"
-                    android:padding="@dimen/spacing_xxl"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/vn_ic_mic_white" />
-            </FrameLayout>
+                app:layout_constraintTop_toBottomOf="@id/tvRecordPrompt" />
 
             <TextView
                 android:id="@+id/tvRecordHint"
@@ -832,108 +750,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnRecord" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Main controls (Open Camera by Voice) -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/mainControls"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:paddingBottom="@dimen/spacing_xxl"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/cameraToggle"
-                android:layout_width="136dp"
-                android:layout_height="64dp"
-                android:layout_marginTop="@dimen/spacing_sm"
-                android:background="@drawable/bg_camera_toggle_off"
-                android:clickable="true"
-                android:elevation="6dp"
-                android:focusable="true"
-                android:paddingHorizontal="@dimen/spacing_lg"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <View
-                    android:id="@+id/toggleKnob"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:background="@drawable/bg_camera_toggle_knob_off"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvToggleLabel"
-                    style="@style/Text.VoiceLock.titleXL"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/sora_medium"
-                    android:text="@string/camera_toggle_off"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/text_display_compact"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="1"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <ImageView
-                android:id="@+id/ivTapHand"
-                android:layout_width="60dp"
-                android:layout_height="54dp"
-                android:layout_marginStart="@dimen/spacing_xl"
-                android:layout_marginTop="@dimen/spacing_lg"
-                android:importantForAccessibility="no"
-                android:scaleType="fitCenter"
-                android:src="@drawable/img_camera_tap_hand"
-                app:layout_constraintEnd_toEndOf="@id/cameraToggle"
-                app:layout_constraintStart_toStartOf="@id/cameraToggle"
-                app:layout_constraintTop_toBottomOf="@id/cameraToggle" />
-
-            <TextView
-                android:id="@+id/btnResetVoice"
-                style="@style/Text.VoiceLock.titleS"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_marginTop="@dimen/spacing_xxl"
-                android:background="?attr/selectableItemBackground"
-                android:drawableStart="@drawable/ic_camera_reset"
-                android:drawablePadding="@dimen/spacing_md"
-                android:fontFamily="@font/sora_semibold"
-                android:gravity="center"
-                android:paddingHorizontal="@dimen/spacing_lg"
-                android:text="@string/camera_reset_voice"
-                android:textColor="@color/primary"
-                android:textSize="@dimen/text_titleL"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ivTapHand" />
-
-            <TextView
-                android:id="@+id/btnTryVoiceCamera"
-                style="@style/Text.VoiceLock.buttonS"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/spacing_max"
-                android:paddingHorizontal="@dimen/spacing_lg"
-                android:background="?attr/selectableItemBackground"
-                android:fontFamily="@font/sora_semibold"
-                android:gravity="center"
-                android:text="@string/voice_camera_try"
-                android:textColor="@color/primary_dark"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnResetVoice" />
+                app:layout_constraintTop_toBottomOf="@id/recordMic" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
@@ -957,79 +774,4 @@
             tools:visibility="visible" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- ===================== First-run coach mark ===================== -->
-
-    <View
-        android:id="@+id/coachScrim"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/scrim"
-        android:clickable="true"
-        android:elevation="12dp"
-        android:focusable="true"
-        android:outlineProvider="none"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:id="@+id/coachArrow"
-        android:layout_width="20dp"
-        android:layout_height="10dp"
-        android:layout_marginTop="@dimen/spacing_md"
-        android:layout_marginEnd="@dimen/spacing_lg"
-        android:elevation="14dp"
-        android:importantForAccessibility="no"
-        android:outlineProvider="none"
-        android:src="@drawable/ic_camera_tooltip_arrow"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="@id/btnHelp"
-        app:layout_constraintTop_toBottomOf="@id/btnHelp" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/coachTooltip"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/camera_coach_tooltip_start_inset"
-        android:background="@drawable/bg_camera_tooltip"
-        android:elevation="14dp"
-        android:padding="@dimen/spacing_xl"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="@id/btnHelp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/coachArrow"
-        tools:visibility="visible">
-
-        <TextView
-            android:id="@+id/tvCoachMessage"
-            style="@style/Text.VoiceLock.titleS"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/sora_medium"
-            android:text="@string/camera_guideline_tip"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/text_subtitle"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/btnCoachOk"
-            style="@style/Text.VoiceLock.buttonL"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_marginTop="@dimen/spacing_lg"
-            android:background="@drawable/bg_camera_step_pill"
-            android:fontFamily="@font/sora_semibold"
-            android:gravity="center"
-            android:minWidth="96dp"
-            android:paddingHorizontal="@dimen/spacing_xl"
-            android:text="@string/camera_ok"
-            android:textColor="@color/white"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvCoachMessage" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
