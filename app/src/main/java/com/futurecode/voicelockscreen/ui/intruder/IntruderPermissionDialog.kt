@@ -15,7 +15,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
 /**
- * App-styled explanation shown on the Intruder Selfie home screen before any system
+ * App-styled explanation shown from the Home Intruder Selfie card before a system
  * permission prompt. In settings mode (camera permanently denied) the primary action
  * opens the app's system settings instead.
  */

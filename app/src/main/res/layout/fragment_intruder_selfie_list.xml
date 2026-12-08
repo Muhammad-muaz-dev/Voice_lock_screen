@@ -46,29 +46,14 @@
             app:layout_constraintTop_toTopOf="@id/btnBack" />
         <ImageButton
             android:id="@+id/btnCaptureAfter"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:backgroundTint="@android:color/transparent"
+            android:layout_width="@dimen/spacing_max"
+            android:layout_height="@dimen/spacing_max"
+            android:background="@null"
             android:src="@drawable/ic_settings"
-            android:visibility="visible"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/switchIntruderSelfie"
-    app:tint="@color/primary"/>
-
-        <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/switchIntruderSelfie"
-            style="@style/Widget.MaterialComponents.CompoundButton.Switch"
-            android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:checked="false"
-            android:contentDescription="@string/home_intruder_selfie"
-            android:textOff=""
-            android:textOn=""
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnToolbarDelete"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/primary" />
 
         <ImageButton
             android:id="@+id/btnToolbarDelete"

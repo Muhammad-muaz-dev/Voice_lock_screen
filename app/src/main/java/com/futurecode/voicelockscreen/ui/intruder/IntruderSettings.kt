@@ -41,7 +41,7 @@ internal class IntruderSettings(private val context: Context) {
         get() = prefs.getInt("sound_option", 0)
         set(value) { prefs.edit().putInt("sound_option", value).apply() }
 
-    /** True once the camera prompt has been launched from the Intruder home screen. */
+    /** True once the user has requested camera permission for Intruder Selfie. */
     var cameraAsked: Boolean
         get() = prefs.getBoolean("camera_asked", false)
         set(value) { prefs.edit().putBoolean("camera_asked", value).apply() }

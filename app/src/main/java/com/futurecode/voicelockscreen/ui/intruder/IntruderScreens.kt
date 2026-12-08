@@ -76,37 +76,6 @@ class IntruderOnboardingFragment : Fragment(R.layout.fragment_intruder_onboardin
 }
 
 class IntruderSelfieListFragment : Fragment(R.layout.fragment_intruder_selfie_list) {
-    private val settings get() = IntruderSettings(requireContext())
-    /** The explanation sheet is offered once per visit to this screen (kept across rotation). */
-    private var promptOffered = false
-    /** User went to system settings from the sheet; enable the feature if they grant camera there. */
-    private var enableAfterSettings = false
-    private var askedBeforeRequest = false
-    private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val context = context ?: return@registerForActivityResult
-        val intruder = IntruderSettings(context)
-        if (intruder.hasCameraPermission()) {
-            intruder.onboarded = true
-            intruder.enabled = true
-        } else if (askedBeforeRequest && !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
-            // "Don't ask again" / permanently denied: the system no longer shows its prompt.
-            showPermissionDialog(settingsMode = true)
-        }
-        view?.let { renderSwitch(FragmentIntruderSelfieListBinding.bind(it)) }
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        promptOffered = savedInstanceState?.getBoolean(KEY_PROMPT_OFFERED) ?: false
-        enableAfterSettings = savedInstanceState?.getBoolean(KEY_ENABLE_AFTER_SETTINGS) ?: false
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putBoolean(KEY_PROMPT_OFFERED, promptOffered)
-        outState.putBoolean(KEY_ENABLE_AFTER_SETTINGS, enableAfterSettings)
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentIntruderSelfieListBinding.bind(view)
         binding.btnBack.setOnClickListener { findNavController().popBackStack() }
@@ -118,65 +87,11 @@ class IntruderSelfieListFragment : Fragment(R.layout.fragment_intruder_selfie_li
         }
         binding.btnCaptureAfter.contentDescription = getString(R.string.intruder_settings_title)
         binding.btnCaptureAfter.setOnClickListener { findNavController().navigate(R.id.intruderSettingsFragment) }
-        childFragmentManager.setFragmentResultListener(IntruderPermissionDialog.RESULT_KEY, viewLifecycleOwner) { _, result ->
-            if (!result.getBoolean(IntruderPermissionDialog.RESULT_ALLOW)) return@setFragmentResultListener
-            if (result.getBoolean(IntruderPermissionDialog.RESULT_SETTINGS)) {
-                enableAfterSettings = true
-                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", requireContext().packageName, null)))
-            } else {
-                requestIntruderPermissions()
-            }
-        }
     }
 
     override fun onResume() {
         super.onResume()
-        val binding = FragmentIntruderSelfieListBinding.bind(requireView())
-        if (enableAfterSettings && settings.hasCameraPermission()) {
-            settings.onboarded = true
-            settings.enabled = true
-        }
-        if (settings.hasCameraPermission()) enableAfterSettings = false
-        renderSwitch(binding)
-        loadPhotos(binding)
-        if (!promptOffered && !settings.hasCameraPermission()) {
-            promptOffered = true
-            showPermissionDialog(isCameraPermanentlyDenied())
-        }
-    }
-
-    private fun renderSwitch(binding: FragmentIntruderSelfieListBinding) {
-        binding.switchIntruderSelfie.setOnCheckedChangeListener(null)
-        binding.switchIntruderSelfie.isChecked = settings.enabled && settings.hasCameraPermission()
-        binding.switchIntruderSelfie.setOnCheckedChangeListener { _, enabled ->
-            if (enabled && !settings.hasCameraPermission()) {
-                // Stay off until the user agrees in the sheet and grants camera.
-                renderSwitch(binding)
-                showPermissionDialog(isCameraPermanentlyDenied())
-            } else {
-                settings.enabled = enabled
-            }
-        }
-    }
-
-    private fun requestIntruderPermissions() {
-        val intruder = settings
-        askedBeforeRequest = intruder.cameraAsked
-        intruder.cameraAsked = true
-        val request = buildList {
-            add(Manifest.permission.CAMERA)
-            if (Build.VERSION.SDK_INT >= 33 && !intruder.hasNotificationPermission()) add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-        permissions.launch(request.toTypedArray())
-    }
-
-    private fun isCameraPermanentlyDenied() = settings.cameraAsked && !settings.hasCameraPermission() &&
-        !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
-
-    private fun showPermissionDialog(settingsMode: Boolean) {
-        if (!isAdded || childFragmentManager.isStateSaved) return
-        if (childFragmentManager.findFragmentByTag(IntruderPermissionDialog.TAG) != null) return
-        IntruderPermissionDialog.newInstance(settingsMode).show(childFragmentManager, IntruderPermissionDialog.TAG)
+        loadPhotos(FragmentIntruderSelfieListBinding.bind(requireView()))
     }
 
     private fun loadPhotos(binding: FragmentIntruderSelfieListBinding) {
@@ -206,11 +121,6 @@ class IntruderSelfieListFragment : Fragment(R.layout.fragment_intruder_selfie_li
                 }
             }
         }
-    }
-
-    private companion object {
-        const val KEY_PROMPT_OFFERED = "intruder_prompt_offered"
-        const val KEY_ENABLE_AFTER_SETTINGS = "intruder_enable_after_settings"
     }
 }
 

@@ -38,36 +38,26 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <androidx.appcompat.widget.AppCompatButton
+        <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/ivPremium"
-            style="@style/Text.VoiceLock.overline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/home_proto_compact_gap"
-            android:background="@drawable/bg_home_proto_pro"
+            android:layout_width="@dimen/home_proto_header_touch_size"
+            android:layout_height="@dimen/home_proto_header_touch_size"
+            android:background="@null"
             android:contentDescription="@string/premium_title"
-            android:drawableStart="@drawable/ic_home_proto_crown"
-            android:drawablePadding="@dimen/spacing_xs"
-            android:gravity="center"
-            android:minHeight="@dimen/home_proto_header_touch_size"
-            android:minWidth="@dimen/home_proto_header_touch_size"
-            android:paddingHorizontal="@dimen/spacing_md"
-            android:text="@string/home_vip_badge"
-            android:textColor="@color/badge_pro_text"
-            app:backgroundTint="@null"
-            app:drawableTint="@color/badge_pro_text"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_home_proto_crown"
+            app:tint="@color/badge_pro_text"
             app:layout_constraintEnd_toStartOf="@id/ivSettings"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/ivSettings"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="@dimen/home_proto_header_touch_size"
+            android:layout_height="@dimen/home_proto_header_touch_size"
             android:background="@android:color/transparent"
             android:contentDescription="@string/settings"
-            android:scaleType="fitCenter"
-            android:padding="5dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_home_proto_settings"
             app:tint="@color/primary_text"
             app:layout_constraintEnd_toEndOf="parent"
@@ -565,6 +555,18 @@
                         android:focusable="false"
                         android:importantForAccessibility="no"
                         android:saveEnabled="false"
+                        app:layout_constraintEnd_toStartOf="@id/intruderSelfieGallery"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatImageButton
+                        android:id="@+id/intruderSelfieGallery"
+                        android:layout_width="@dimen/spacing_max"
+                        android:layout_height="@dimen/spacing_max"
+                        android:background="@null"
+                        android:contentDescription="@string/intruder_open_gallery"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_camera_photo_mode"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />

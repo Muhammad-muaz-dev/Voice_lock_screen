@@ -5,10 +5,13 @@ import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
@@ -40,6 +43,7 @@ import com.futurecode.voicelockscreen.utils.LockMethod
 import com.futurecode.voicelockscreen.utils.VoiceLockFeatureStore
 import com.futurecode.voicelockscreen.utils.VoiceLockSwitchStore
 import com.futurecode.voicelockscreen.ui.intruder.IntruderSettings
+import com.futurecode.voicelockscreen.ui.intruder.IntruderPermissionDialog
 import kotlinx.coroutines.launch
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
@@ -49,6 +53,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     }
 
     private var voiceRippleAnimator: AnimatorSet? = null
+    private val intruderSettings get() = IntruderSettings(requireContext())
+
+    private val intruderPermissions = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { enableIntruderSelfieIfPermitted() }
+
+    private val intruderAppSettings = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { enableIntruderSelfieIfPermitted() }
 
     private val notificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -244,11 +257,65 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         bindBackupMethod(binding.timeLock) {
             openFeatureWithPermission(PermissionFragment.TARGET_TIME, R.id.timeLockFragment)
         }
-        binding.intruderSelfie.setOnClickListener {
-            // Always open the Intruder home screen; it explains and requests permissions itself.
-            findNavController().navigate(R.id.intruderSelfieListFragment)
-        }
+        setupIntruderSelfieActions()
         renderBackupMethodEnabledState()
+    }
+
+    private fun setupIntruderSelfieActions() {
+        binding.intruderSelfie.setOnClickListener { toggleIntruderSelfie() }
+        bindNavigation(binding.intruderSelfieGallery, R.id.intruderSelfieListFragment)
+        childFragmentManager.setFragmentResultListener(
+            IntruderPermissionDialog.RESULT_KEY,
+            viewLifecycleOwner
+        ) { _, result ->
+            if (!result.getBoolean(IntruderPermissionDialog.RESULT_ALLOW)) return@setFragmentResultListener
+            if (result.getBoolean(IntruderPermissionDialog.RESULT_SETTINGS)) {
+                val appUri = Uri.fromParts("package", requireContext().packageName, null)
+                intruderAppSettings.launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, appUri))
+            } else {
+                requestIntruderSelfiePermissions()
+            }
+        }
+    }
+
+    private fun toggleIntruderSelfie() {
+        val settings = intruderSettings
+        if (settings.hasCameraPermission()) {
+            settings.enabled = !settings.enabled
+            if (settings.enabled) settings.onboarded = true
+            renderSmartFeatureState()
+            return
+        }
+
+        settings.enabled = false
+        if (childFragmentManager.isStateSaved ||
+            childFragmentManager.findFragmentByTag(IntruderPermissionDialog.TAG) != null
+        ) return
+        val openSettings = settings.cameraAsked &&
+            !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
+        IntruderPermissionDialog.newInstance(openSettings)
+            .show(childFragmentManager, IntruderPermissionDialog.TAG)
+    }
+
+    private fun requestIntruderSelfiePermissions() {
+        val settings = intruderSettings
+        settings.cameraAsked = true
+        val permissions = buildList {
+            add(Manifest.permission.CAMERA)
+            if (Build.VERSION.SDK_INT >= 33 && !settings.hasNotificationPermission()) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        intruderPermissions.launch(permissions.toTypedArray())
+    }
+
+    private fun enableIntruderSelfieIfPermitted() {
+        val settings = intruderSettings
+        if (settings.hasCameraPermission()) {
+            settings.onboarded = true
+            settings.enabled = true
+        }
+        if (bindingOrNull != null) renderSmartFeatureState()
     }
 
     private fun toggleCameraVoice() {
@@ -396,7 +463,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun renderSmartFeatureState() {
         val context = requireContext()
-        val intruder = IntruderSettings(context)
+        val intruder = intruderSettings
         val intruderEnabled = intruder.enabled && intruder.hasCameraPermission()
         val timeLockEnabled = AppLockState.isUnlockMethodEnabled(context, LockMethod.TIME)
         val cameraEnabled = VoiceLockFeatureStore.isCameraEnabled(context) && CameraVoiceService.isRunning

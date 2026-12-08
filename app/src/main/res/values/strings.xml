@@ -899,6 +899,7 @@
     <string name="intruder_selfie">Intruder Selfie</string>
     <string name="intruder_selfie_description">Capture photos on wrong attempts</string>
     <string name="intruder_title">Intruder Selfie</string>
+    <string name="intruder_open_gallery">View intruder selfies</string>
     <string name="intruder_permission_dialog_title">Permission Required</string>
     <string name="intruder_permission_dialog_reason">Allow camera access to capture failed unlock attempts and notifications to stay informed.</string>
     <string name="intruder_onboarding_title">Catch intruders in action</string>
